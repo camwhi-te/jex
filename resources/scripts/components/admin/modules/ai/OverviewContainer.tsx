@@ -4,12 +4,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import Input from '@/elements/Input';
 import { SparklesIcon, XCircleIcon } from '@heroicons/react/outline';
-import { useStoreState } from '@/state/hooks';
 import { KeyboardEvent as ReactKeyboardEvent, useState } from 'react';
 import { handleQuery } from '@/api/routes/admin/ai';
 import { useFlashKey } from '@/plugins/useFlash';
 import Spinner from '@/elements/Spinner';
 import { Alert } from '@/elements/alert';
+import { colors } from '@/lib/theme';
 
 interface Props {
     primary: string;
@@ -55,7 +55,7 @@ function DisplayMessage({ primary, result, loading }: Props) {
 export default () => {
     const [result, setResult] = useState<string>();
     const [loading, setLoading] = useState<boolean>(false);
-    const { primary } = useStoreState(s => s.theme.data!.colors);
+    const { primary } = colors;
     const { clearFlashes, clearAndAddHttpError } = useFlashKey('admin:ai');
 
     const submit = (e: ReactKeyboardEvent<HTMLInputElement>) => {
@@ -84,7 +84,7 @@ export default () => {
                         <DisplayMessage primary={primary} loading={loading} result={result} />
                     </div>
                 </div>
-                <div className={'w-full bg-zinc-800 rounded-b px-4 py-2 inline-flex'}>
+                <div className={'w-full bg-black/20 rounded-b px-4 py-2 inline-flex'}>
                     <FontAwesomeIcon icon={faChevronRight} className={'my-auto mr-4'} />
                     <Input className={'font-mono'} placeholder={'Ask JexpanelAI a question'} onKeyDown={submit} />
                 </div>

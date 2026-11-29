@@ -7,7 +7,6 @@ import tw from 'twin.macro';
 import Spinner from '@/elements/Spinner';
 import { breakpoint } from '@/assets/theme';
 import FadeTransition from '@/elements/transitions/FadeTransition';
-import { useStoreState } from '@/state/hooks';
 
 export interface RequiredModalProps {
     children?: ReactNode;
@@ -27,7 +26,7 @@ export interface ModalProps extends RequiredModalProps {
 
 export const ModalMask = styled.div`
     ${tw`fixed z-50 overflow-auto flex w-full inset-0 transition-all duration-300 backdrop-blur-sm`};
-    background: rgba(0, 0, 0, 0.7);
+    background: rgb(var(--theme-background-rgb, 0 0 0) / 0.6);
 `;
 
 const ModalContainer = styled.div<{ alignTop?: boolean }>`
@@ -72,8 +71,6 @@ function Modal({
     children,
 }: ModalProps) {
     const [render, setRender] = useState(visible);
-
-    const { colors } = useStoreState(state => state.theme.data!);
 
     const isDismissable = useMemo(() => {
         return (dismissable || true) && !(showSpinnerOverlay || false);
@@ -135,15 +132,16 @@ function Modal({
 
                     <FadeTransition duration="duration-150" show={showSpinnerOverlay ?? false} appear>
                         <div
-                            css={tw`absolute w-full h-full rounded flex items-center justify-center`}
-                            style={{ background: colors.secondary, zIndex: 9999 }}
+                            css={tw`absolute w-full h-full rounded-2xl flex items-center justify-center backdrop-blur-sm`}
+                            style={{ background: 'rgb(var(--theme-secondary-rgb) / 0.7)', zIndex: 9999 }}
                         >
                             <Spinner />
                         </div>
                     </FadeTransition>
 
                     <div
-                        css={tw`p-3 sm:p-4 md:p-6 rounded-2xl shadow-2xl ring-1 ring-white/10 overflow-y-scroll transition-all duration-150 opacity-100 bg-black/80 backdrop-blur-xl`}
+                        className={'glass-strong'}
+                        css={tw`p-3 sm:p-4 md:p-6 rounded-2xl overflow-y-auto transition-all duration-150 opacity-100`}
                     >
                         {children}
                     </div>

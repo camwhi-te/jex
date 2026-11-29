@@ -13,8 +13,9 @@ import SelectFileCheckbox from '@server/files/SelectFileCheckbox';
 import { usePermissions } from '@/plugins/usePermissions';
 import { ServerContext } from '@/state/server';
 import styles from './style.module.css';
-import { useStoreState } from '@/state/hooks';
+import classNames from 'classnames';
 import { encodePathSegments } from '@/lib/helpers';
+import { colors } from '@/lib/theme';
 
 function Clickable({ file, children }: { file: FileObject; children: ReactNode }) {
     const [canRead] = usePermissions(['file.read']);
@@ -37,13 +38,10 @@ function Clickable({ file, children }: { file: FileObject; children: ReactNode }
 const MemoizedClickable = memo(Clickable, isEqual);
 
 function FileObjectRow({ file }: { file: FileObject }) {
-    const colors = useStoreState(state => state.theme.data!.colors);
-
     return (
         <div
-            className={styles.file_row}
+            className={classNames(styles.file_row, 'glass-row')}
             key={file.name}
-            style={{ backgroundColor: colors.secondary }}
             onContextMenu={e => {
                 e.preventDefault();
                 window.dispatchEvent(new CustomEvent(`pterodactyl:files:ctx:${file.key}`, { detail: e.clientX }));

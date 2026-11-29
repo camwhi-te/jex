@@ -25,11 +25,11 @@ import Input from '@/elements/Input';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import { getNodeUtilization, NodeUtilization } from '@/api/routes/admin/nodes';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 const Code = ({ className, children }: { className?: string; children: ReactNode }) => {
     return (
-        <code css={tw`text-sm font-mono bg-neutral-900 rounded`} style={{ padding: '2px 6px' }} className={className}>
+        <code css={tw`text-sm font-mono bg-black/30 rounded`} style={{ padding: '2px 6px' }} className={className}>
             {children}
         </code>
     );
@@ -64,8 +64,6 @@ const ResourceBox = ({
 );
 
 const AllocatedBox = ({ title, percent }: { title: string; percent?: number }) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
         <div className={'w-full grid grid-cols-[1fr_auto]'}>
             <Label>{title}</Label>
@@ -76,7 +74,7 @@ const AllocatedBox = ({ title, percent }: { title: string; percent?: number }) =
                 {percent}%
             </Label>
 
-            <div className="col-span-2 w-full rounded-full h-2.5" style={{ backgroundColor: colors.headers }}>
+            <div className="col-span-2 w-full rounded-full h-2.5 bg-white/10">
                 <div
                     className="h-2.5 rounded-full"
                     style={{ width: `${percent ?? 0}%`, backgroundColor: colors.primary }}

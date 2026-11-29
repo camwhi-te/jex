@@ -11,7 +11,6 @@ import type { ApplicationStore } from '@/state';
 import AdminBox from '@/elements/AdminBox';
 import { object, string, number } from 'yup';
 import { faArrowLeft, faBell, faMicrochip, faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
-import { useStoreState } from '@/state/hooks';
 import { createProduct, updateProduct } from '@/api/routes/admin/billing';
 import ProductDeleteButton from './ProductDeleteButton';
 import { CubeIcon } from '@heroicons/react/outline';
@@ -30,7 +29,6 @@ export default ({ product }: { product?: Product }) => {
     const { clearFlashes, clearAndAddHttpError } = useStoreActions(
         (actions: Actions<ApplicationStore>) => actions.flashes,
     );
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
 
     const submit = (values: ProductValues, { setSubmitting }: FormikHelpers<ProductValues>) => {
         clearFlashes('admin:billing:product:create');
@@ -255,7 +253,7 @@ export default ({ product }: { product?: Product }) => {
                                         abuse.
                                     </Alert>
                                 )}
-                                <div css={tw`rounded shadow-md mt-4 py-2 pr-6`} style={{ backgroundColor: secondary }}>
+                                <div className={'glass'} css={tw`rounded-xl mt-4 py-2 pr-6`}>
                                     <div css={tw`text-right`}>
                                         {product && <ProductDeleteButton product={product} />}
                                         <Button type={'submit'} disabled={isSubmitting || !isValid}>

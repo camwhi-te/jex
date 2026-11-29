@@ -1,6 +1,5 @@
 import { getLinks, type Values, Context as LinksContext } from '@/api/routes/admin/links';
 import { CustomLink } from '@definitions/admin';
-import { useStoreState } from '@/state/hooks';
 import AdminTable, {
     ContentWrapper,
     Loading,
@@ -19,6 +18,7 @@ import Pill from '@/elements/Pill';
 import { Button } from '@/elements/button';
 import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { colors } from '@/lib/theme';
 
 interface Props {
     setOpen: Dispatch<SetStateAction<VisibleDialog>>;
@@ -27,7 +27,6 @@ interface Props {
 
 const LinksTable = ({ setOpen, setLink }: Props) => {
     const { data: links, error, isValidating } = getLinks();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, sort, sortDirection, setSort, setFilters } = useContext(LinksContext);
 
     const length = links?.items?.length || 0;
@@ -84,9 +83,7 @@ const LinksTable = ({ setOpen, setLink }: Props) => {
                                     links.items.map(link => (
                                         <TableRow key={link.id}>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
-                                                    {link.id}
-                                                </code>
+                                                <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>{link.id}</code>
                                             </td>
                                             <td
                                                 css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap font-bold hover:brightness-125`}

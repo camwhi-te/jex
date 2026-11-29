@@ -1,10 +1,10 @@
-import { useStoreState } from '@/state/hooks';
 import { Dispatch, SetStateAction } from 'react';
 import GreyRowBox from '@/elements/GreyRowBox';
 import Money from '@/elements/billing/Money';
 import { CheckCircleIcon, ServerIcon } from '@heroicons/react/solid';
 import classNames from 'classnames';
 import { type Node } from '@definitions/account/billing';
+import { colors } from '@/lib/theme';
 
 interface Props {
     node: Node;
@@ -14,8 +14,6 @@ interface Props {
 }
 
 export default ({ node, selected, setSelected, disabled }: Props) => {
-    const { colors } = useStoreState(s => s.theme.data!);
-
     return (
         <div
             onClick={() => !disabled && setSelected(Number(node.id))}

@@ -1,4 +1,3 @@
-import { useStoreState } from '@/state/hooks';
 import { UsePaginationResult } from '@/plugins/usePagination';
 import { Button } from './button';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/outline';
@@ -10,11 +9,9 @@ const PaginatedFooter = ({
     pagination: UsePaginationResult<any>;
     noBackground?: boolean;
 }) => {
-    const { colors } = useStoreState(s => s.theme.data!);
-
     return (
         <div
-            style={{ backgroundColor: !noBackground ? colors.secondary : 'transparent' }}
+            style={{ backgroundColor: !noBackground ? 'rgb(var(--theme-secondary-rgb) / 0.55)' : 'transparent' }}
             className={'rounded-b-xl py-2 px-4'}
         >
             <div className={'flex justify-between space-x-2'}>

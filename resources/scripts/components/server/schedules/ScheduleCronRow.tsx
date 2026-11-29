@@ -1,5 +1,4 @@
 import { type Schedule } from '@definitions/server';
-import { useStoreState } from '@/state/hooks';
 import classNames from 'classnames';
 
 interface Props {
@@ -8,10 +7,8 @@ interface Props {
 }
 
 const ScheduleCronRow = ({ cron, className }: Props) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
-        <div className={classNames('flex', className)} style={{ backgroundColor: colors.secondary }}>
+        <div className={classNames('glass-row flex', className)}>
             <div className={'w-1/5 text-center sm:w-auto'}>
                 <p className={'font-medium'}>{cron.minute}</p>
                 <p className={'text-2xs uppercase text-neutral-500'}>Minute</p>

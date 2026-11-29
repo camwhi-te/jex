@@ -5,7 +5,7 @@ import { useFitText } from '@flyyer/use-fit-text';
 import CopyOnClick from '@/elements/CopyOnClick';
 import Icon from '@/elements/Icon';
 import styles from './style.module.css';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 interface StatBlockProps {
     title: string;
@@ -18,16 +18,12 @@ interface StatBlockProps {
 }
 
 function StatBlock({ title, copyOnClick, icon, color, dark, className, children }: StatBlockProps) {
-    const colors = useStoreState(state => state.theme.data!.colors);
     const { fontSize, ref } = useFitText({ minFontSize: 8, maxFontSize: 500 });
 
     return (
         <CopyOnClick text={copyOnClick}>
-            <div
-                className={classNames(styles.stat_block, className)}
-                style={{ backgroundColor: dark ? colors.headers : colors.secondary }}
-            >
-                <div className={classNames(styles.status_bar || 'bg-slate-700')} />
+            <div className={classNames(styles.stat_block, dark ? 'glass glass-inset' : 'glass', className)}>
+                <div className={classNames(styles.status_bar || 'bg-white/5')} />
                 {icon && (
                     <div className={classNames(styles.icon, 'bg-black/50')}>
                         <Icon icon={icon} style={{ color: color ?? colors.primary }} />

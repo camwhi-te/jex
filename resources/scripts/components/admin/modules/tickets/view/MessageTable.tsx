@@ -18,17 +18,16 @@ import {
     TicketMessageFilters,
 } from '@/api/routes/admin/tickets';
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
-import { useStoreState } from '@/state/hooks';
 import { useContext, useState } from 'react';
 import CopyOnClick from '@/elements/CopyOnClick';
 import { Button } from '@/elements/button';
 import { Dialog } from '@/elements/dialog';
 import { Alert } from '@/elements/alert';
+import { colors } from '@/lib/theme';
 
 const MessagesTable = ({ ticketId }: { ticketId: number }) => {
     const { data: messages, error } = getTicketMessages(ticketId);
     const [visible, setVisible] = useState<string | null>(null);
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, sort, setSort, sortDirection } = useContext(TicketMessageContext);
 
     if (error) return <Alert type={'danger'}>Unable to render messages: {error}</Alert>;
@@ -68,7 +67,7 @@ const MessagesTable = ({ ticketId }: { ticketId: number }) => {
                                                         css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}
                                                     >
                                                         <CopyOnClick text={message.id}>
-                                                            <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                            <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                                 {message.id}
                                                             </code>
                                                         </CopyOnClick>

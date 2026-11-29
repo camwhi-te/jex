@@ -5,7 +5,7 @@ import Input from '@/elements/Input';
 
 export const TableCheckbox = styled(Input)`
     && {
-        ${tw`border-neutral-500 bg-transparent`};
+        ${tw`border-white/20 bg-transparent`};
 
         &:not(:checked) {
             ${tw`hover:border-neutral-300`};

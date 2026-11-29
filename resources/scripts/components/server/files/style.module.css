@@ -16,7 +16,7 @@
 
 .file_row {
     @apply relative w-full h-full items-center cursor-pointer rounded-sm mb-px text-sm no-underline;
-    @apply hover:text-neutral-100 hover:bg-neutral-600;
+    @apply hover:text-neutral-100 hover:bg-white/10;
 
     & > .details {
         @apply flex flex-1 items-center text-neutral-300 no-underline px-4 py-2 overflow-hidden truncate;

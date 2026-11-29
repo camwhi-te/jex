@@ -4,10 +4,11 @@ import { useStoreActions, useStoreState } from '@/state/hooks';
 import { Button } from '@/elements/button';
 import { PanelMode } from '@/state/settings';
 import { updateModeSettings } from '@/api/routes/admin/settings';
+import { colors } from '@/lib/theme';
 
 export default () => {
     const { mode } = useStoreState(state => state.settings.data!);
-    const { primary } = useStoreState(state => state.theme.data!.colors);
+    const { primary } = colors;
 
     const updateSettings = useStoreActions(actions => actions.settings.updateSettings);
 

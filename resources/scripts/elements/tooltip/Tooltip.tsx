@@ -92,7 +92,7 @@ export default ({ children, ...props }: Props) => {
                         {...getFloatingProps({
                             ref: floating,
                             className:
-                                'z-50 bg-slate-900 text-sm text-slate-200 px-3 py-2 rounded pointer-events-none max-w-[24rem] normal-case',
+                                'z-50 bg-theme-headers text-sm text-neutral-100 px-3 py-2 rounded-lg shadow-lg ring-1 ring-white/10 pointer-events-none max-w-[24rem] normal-case',
                             style: {
                                 position: strategy,
                                 top: `${y || 0}px`,
@@ -109,7 +109,7 @@ export default ({ children, ...props }: Props) => {
                                         ay || 0,
                                     )}px) rotate(45deg)`,
                                 }}
-                                className={classNames('absolute h-3 w-3 bg-slate-900 z-50', side)}
+                                className={classNames('absolute h-3 w-3 bg-theme-headers z-50', side)}
                             />
                         )}
                     </motion.div>

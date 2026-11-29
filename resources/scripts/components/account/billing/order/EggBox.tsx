@@ -1,9 +1,9 @@
-import { useStoreState } from '@/state/hooks';
 import { Dispatch, SetStateAction } from 'react';
 import GreyRowBox from '@/elements/GreyRowBox';
 import { CheckCircleIcon, CubeIcon } from '@heroicons/react/solid';
 import classNames from 'classnames';
 import { type Egg } from '@definitions/account/billing';
+import { colors } from '@/lib/theme';
 
 interface Props {
     egg: Egg;
@@ -12,8 +12,6 @@ interface Props {
 }
 
 export default ({ egg, selected, setSelected }: Props) => {
-    const { colors } = useStoreState(s => s.theme.data!);
-
     return (
         <div onClick={() => setSelected(egg.id)} className={'relative'}>
             <GreyRowBox>

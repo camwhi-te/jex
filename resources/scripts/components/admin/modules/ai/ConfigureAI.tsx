@@ -15,8 +15,6 @@ export default () => {
     const [loading, setLoading] = useState<boolean>(false);
     const { clearFlashes, clearAndAddHttpError } = useFlashKey('admin:ai');
 
-    const theme = useStoreState(s => s.theme.data!.colors);
-
     const submit = () => {
         clearFlashes();
         setLoading(true);
@@ -38,7 +36,7 @@ export default () => {
         <Dialog open onClose={() => undefined} preventExternalClose hideCloseIcon title={'Configure JexpanelAI'}>
             <SpinnerOverlay visible={loading} />
             <p className={'text-gray-400'}>
-                In order to use <span style={{ color: theme.primary }}>JexpanelAI</span>, you must get a Gemini API key
+                In order to use <span className={'text-theme-primary'}>JexpanelAI</span>, you must get a Gemini API key
                 from Google.
             </p>
             <p className={'text-gray-400 my-2'}>

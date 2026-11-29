@@ -23,6 +23,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ReactElement, useEffect, useState } from 'react';
 import { cycleSuffix, priceFor } from '@/lib/billing';
+import { colors } from '@/lib/theme';
 
 interface LimitProps {
     icon: IconDefinition;
@@ -39,7 +40,6 @@ const LimitBox = ({ icon, limit }: LimitProps) => (
 export default () => {
     const settings = useStoreState(state => state.everest.data!.billing);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
-    const { colors } = useStoreState(state => state.theme.data!);
     const server = ServerContext.useStoreState(state => state.server.data!);
 
     const [open, setOpen] = useState<Product | null>();
@@ -149,7 +149,7 @@ export default () => {
                                 <LimitBox icon={faMicrochip} limit={<>{product.limits.cpu}% CPU</>} />
                                 <LimitBox icon={faMemory} limit={<>{product.limits.memory / 1024} GiB of RAM</>} />
                                 <LimitBox icon={faHdd} limit={<>{product.limits.disk / 1024} GiB of Storage</>} />
-                                <div className={'border border-dashed border-gray-500 my-4'} />
+                                <div className={'border border-dashed border-white/20 my-4'} />
                                 {product.limits.backup ? (
                                     <LimitBox icon={faArchive} limit={<>{product.limits.backup} backup slots</>} />
                                 ) : (

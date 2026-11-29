@@ -18,12 +18,11 @@ import { useGetApiKeys, Context as ApiContext, ContextFilters } from '@/api/rout
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import DeleteApiKeyButton from './DeleteApiKeyButton';
 import FlashMessageRender from '@/elements/FlashMessageRender';
-import { useStoreState } from '@/state/hooks';
 import { PlusIcon } from '@heroicons/react/outline';
+import { colors } from '@/lib/theme';
 
 function ApiContainer() {
     const { data: apiKeys } = useGetApiKeys();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(ApiContext);
 
     const onSearch = (query: string): Promise<void> => {
@@ -76,7 +75,7 @@ function ApiContainer() {
                                             <TableRow key={key.id}>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={key.id}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {key.id}
                                                         </code>
                                                     </CopyOnClick>

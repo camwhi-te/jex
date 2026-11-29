@@ -14,16 +14,15 @@ import AdminTable, {
 } from '@/elements/AdminTable';
 import CopyOnClick from '@/elements/CopyOnClick';
 import useFlash from '@/plugins/useFlash';
-import { useStoreState } from '@/state/hooks';
 import { ServerPresetFilters } from '@/api/routes/admin/servers';
 import { CheckCircleIcon, XCircleIcon } from '@heroicons/react/outline';
+import { colors } from '@/lib/theme';
 
 interface Props {
     filters?: ServerPresetFilters;
 }
 
 function ServerPresetsTable({ filters }: Props) {
-    const { colors } = useStoreState(state => state.theme.data!);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
 
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(ServerPresetsContext);
@@ -93,10 +92,10 @@ function ServerPresetsTable({ filters }: Props) {
                                     !isValidating &&
                                     length > 0 &&
                                     presets.items.map(preset => (
-                                        <tr key={preset.id} css={tw`h-14 hover:bg-neutral-600`}>
+                                        <tr key={preset.id} css={tw`h-14 hover:bg-white/5`}>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={preset.id}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {preset.id}
                                                     </code>
                                                 </CopyOnClick>

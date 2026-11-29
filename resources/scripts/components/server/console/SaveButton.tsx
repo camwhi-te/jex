@@ -50,7 +50,7 @@ export default () => {
         <div
             className={classNames(
                 'hidden md:flex px-4 py-2 inline-flex items-center justify-center',
-                'font-semibold hover:bg-slate-700 rounded duration-300 cursor-pointer',
+                'font-semibold hover:bg-white/5 rounded duration-300 cursor-pointer',
             )}
             onClick={submit}
         >

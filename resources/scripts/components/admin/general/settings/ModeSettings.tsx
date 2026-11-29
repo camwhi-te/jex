@@ -10,13 +10,14 @@ import ServerSvg from '@/assets/images/themed/ServerSvg';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import { updateModeSettings } from '@/api/routes/admin/settings';
+import { colors } from '@/lib/theme';
 
 export default () => {
     const [warning, setWarning] = useState<boolean>(false);
     const { addFlash, clearFlashes, clearAndAddHttpError } = useFlash();
 
     const settings = useStoreState(state => state.settings.data!);
-    const primary = useStoreState(state => state.theme.data!.colors.primary);
+    const primary = colors.primary;
     const updateSettings = useStoreActions(actions => actions.settings.updateSettings);
 
     const updateMode = (mode: PanelMode) => {
@@ -65,7 +66,7 @@ export default () => {
                     </Button>
                 </p>
             </FeatureContainer>
-            <div className={'h-px bg-gray-700 rounded-full my-4'} />
+            <div className={'h-px bg-white/5 rounded-full my-4'} />
             <FeatureContainer
                 noHeight
                 icon={faMoon}
@@ -80,7 +81,7 @@ export default () => {
                     </Button>
                 </p>
             </FeatureContainer>
-            <div className={'h-px bg-gray-700 rounded-full my-4'} />
+            <div className={'h-px bg-white/5 rounded-full my-4'} />
             <FeatureContainer noHeight icon={faTerminal} title={'Debug Mode'} image={<ServerSvg color={primary} />}>
                 When Jexpanelis in Debug mode, all HTTP request data is exposed and errors are reported including
                 sensitive details. Use this mode with caution, and especially{' '}

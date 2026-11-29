@@ -1,6 +1,5 @@
 import { createStore } from 'easy-peasy';
 import user, { UserStore } from '@/state/user';
-import theme, { ThemeStore } from '@/state/theme';
 import flashes, { FlashStore } from '@/state/flashes';
 import everest, { EverestStore } from '@/state/everest';
 import settings, { SettingsStore } from '@/state/settings';
@@ -14,7 +13,6 @@ export interface ApplicationStore {
     settings: SettingsStore;
     progress: ProgressStore;
     everest: EverestStore;
-    theme: ThemeStore;
 }
 
 const state: ApplicationStore = {
@@ -24,7 +22,6 @@ const state: ApplicationStore = {
     settings,
     progress,
     everest,
-    theme,
 };
 
 export const store = createStore(state);

@@ -35,7 +35,7 @@ function statusToColor(status: ServerStatus): string {
         case 'stopping':
             return 'border-yellow-500';
         default:
-            return 'border-gray-500';
+            return 'border-white/20';
     }
 }
 
@@ -47,7 +47,6 @@ function ServerRouter() {
     const [error, setError] = useState('');
 
     const user = useStoreState(state => state.user.data!);
-    const theme = useStoreState(state => state.theme.data!);
     const name = useStoreState(state => state.settings.data!.name);
     const logo = useStoreState(state => state.settings.data!.logo);
     const inConflictState = ServerContext.useStoreState(state => state.server.inConflictState);
@@ -114,7 +113,7 @@ function ServerRouter() {
                         <MobileSidebar.Link icon={CogIcon} text={'Admin'} linkTo={'/admin'} />
                     )}
                 </MobileSidebar>
-                <Sidebar className={'flex-none'} $collapsed={collapsed} theme={theme}>
+                <Sidebar className={'flex-none glass-nav'} $collapsed={collapsed}>
                     <div
                         className={
                             'h-16 w-full flex flex-col items-center justify-center mt-1 mb-3 select-none cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95'
@@ -131,7 +130,7 @@ function ServerRouter() {
                             />
                         )}
                     </div>
-                    <Sidebar.Wrapper theme={theme} className={'mb-auto'}>
+                    <Sidebar.Wrapper className={'mb-auto'}>
                         <NavLink to={'/'} end className={'mb-[18px]'}>
                             <DesktopComputerIcon />
                             <span>Dashboard</span>

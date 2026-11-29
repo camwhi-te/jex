@@ -6,7 +6,12 @@ import InputSpinner from '@/elements/InputSpinner';
 import Label from '@/elements/Label';
 
 const Dropdown = styled.div<{ expanded: boolean }>`
-    ${tw`absolute z-10 w-full mt-1 rounded-lg shadow-xl ring-1 ring-white/10 bg-neutral-900/95 backdrop-blur-md`};
+    ${tw`absolute z-10 w-full mt-1 rounded-lg overflow-hidden`};
+    /* Mirrors .glass-popover in assets/tailwind.css. */
+    background-color: rgb(var(--theme-secondary-rgb) / 0.92);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6);
     ${props => !props.expanded && tw`hidden`};
 `;
 
@@ -51,8 +56,8 @@ export const Option = <T extends IdObj>({
                 id={selectId + '-select-item-' + id}
                 role="option"
                 css={[
-                    tw`relative py-2 pl-3 cursor-pointer select-none text-neutral-200 pr-9 hover:bg-neutral-700`,
-                    isHighlighted ? tw`bg-neutral-700` : null,
+                    tw`relative py-2 pl-3 cursor-pointer select-none text-neutral-200 pr-9 hover:bg-white/10`,
+                    isHighlighted ? tw`bg-white/10` : null,
                 ]}
                 onClick={onClick(item)}
             >
@@ -62,7 +67,7 @@ export const Option = <T extends IdObj>({
 
                 <span css={tw`absolute inset-y-0 right-0 flex items-center pr-4`}>
                     <svg
-                        css={tw`w-5 h-5 text-primary-400`}
+                        css={tw`w-5 h-5 text-theme-primary`}
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
                         fill="currentColor"
@@ -84,8 +89,8 @@ export const Option = <T extends IdObj>({
             id={selectId + 'select-item-' + id}
             role="option"
             css={[
-                tw`relative py-2 pl-3 cursor-pointer select-none text-neutral-200 pr-9 hover:bg-neutral-700`,
-                isHighlighted ? tw`bg-neutral-700` : null,
+                tw`relative py-2 pl-3 cursor-pointer select-none text-neutral-200 pr-9 hover:bg-white/10`,
+                isHighlighted ? tw`bg-white/10` : null,
             ]}
             onClick={onClick(item)}
         >

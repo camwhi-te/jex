@@ -138,7 +138,7 @@ export default () => {
                     <div>
                         <label css={tw`block text-sm font-medium mb-2`}>Target Node</label>
                         <select
-                            css={tw`shadow-none block p-3 pr-8 rounded border w-full text-sm transition-colors duration-150 ease-linear border-neutral-500 text-neutral-200 bg-neutral-800 outline-none`}
+                            css={tw`shadow-none block p-3 pr-8 rounded border w-full text-sm transition-colors duration-150 ease-linear border-white/20 text-neutral-200 bg-black/20 outline-none`}
                             value={selectedNodeId?.toString() || ''}
                             onChange={e => setSelectedNodeId(e.target.value ? parseInt(e.target.value) : null)}
                         >
@@ -155,7 +155,7 @@ export default () => {
                         <div>
                             <label css={tw`block text-sm font-medium mb-2`}>Target Allocation</label>
                             <select
-                                css={tw`shadow-none block p-3 pr-8 rounded border w-full text-sm transition-colors duration-150 ease-linear border-neutral-500 text-neutral-200 bg-neutral-800 outline-none disabled:opacity-50`}
+                                css={tw`shadow-none block p-3 pr-8 rounded border w-full text-sm transition-colors duration-150 ease-linear border-white/20 text-neutral-200 bg-black/20 outline-none disabled:opacity-50`}
                                 value={selectedAllocationId?.toString() || ''}
                                 onChange={e =>
                                     setSelectedAllocationId(e.target.value ? parseInt(e.target.value) : null)

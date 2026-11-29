@@ -15,7 +15,6 @@ import NodeSettingsContainer from '@admin/management/nodes/NodeSettingsContainer
 import { Button } from '@/elements/button';
 import type { ApplicationStore } from '@/state';
 import { useEffect } from 'react';
-import { useStoreState } from '@/state/hooks';
 import NodeBillingContainer from './NodeBillingContainer';
 
 interface Values {
@@ -55,7 +54,6 @@ export default () => {
 
     const node = Context.useStoreState(state => state.node);
     const setNode = Context.useStoreActions(actions => actions.setNode);
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
 
     if (node === undefined) {
         return <></>;
@@ -144,7 +142,7 @@ export default () => {
                                 <NodeBillingContainer />
                             </div>
 
-                            <div css={tw`rounded shadow-md mt-4 py-2 px-6`} style={{ backgroundColor: secondary }}>
+                            <div className={'glass'} css={tw`rounded-xl mt-4 py-2 px-6`}>
                                 <div css={tw`flex flex-row`}>
                                     <NodeDeleteButton nodeId={node?.id} onDeleted={() => navigate('/admin/nodes')} />
                                     <Button type={'submit'} css={tw`ml-auto`} disabled={isSubmitting || !isValid}>

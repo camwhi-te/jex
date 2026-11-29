@@ -14,7 +14,7 @@ export default () => {
     return (
         <AdminContentBlock title={data.name || 'View Category'}>
             <CategoryForm category={data} />
-            <div className={'h-px border-2 border-gray-700 rounded-full w-full mt-12 mb-4'} />
+            <div className={'h-px border-2 border-white/10 rounded-full w-full mt-12 mb-4'} />
             <div className={'w-full flex flex-row items-center p-8'}>
                 <div className={'flex flex-col flex-shrink'} style={{ minWidth: '0' }}>
                     <h2 className={'text-2xl text-neutral-50 font-header font-medium'}>Products</h2>

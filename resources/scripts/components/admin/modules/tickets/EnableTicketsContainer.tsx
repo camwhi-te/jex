@@ -1,11 +1,11 @@
-import { useStoreState } from '@/state/hooks';
 import SupportSvg from '@/assets/images/themed/SupportSvg';
 import { faTicket } from '@fortawesome/free-solid-svg-icons';
 import FeatureContainer from '@/elements/FeatureContainer';
 import ToggleTicketsButton from '@admin/modules/tickets/ToggleTicketsButton';
+import { colors } from '@/lib/theme';
 
 export default () => {
-    const primary = useStoreState(state => state.theme.data!.colors.primary);
+    const primary = colors.primary;
 
     return (
         <FeatureContainer image={<SupportSvg color={primary} />} icon={faTicket} title={'Ticket System'}>

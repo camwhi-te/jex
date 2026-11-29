@@ -82,7 +82,7 @@ function BillingExceptionTable() {
                                         <TableRow key={exception.id}>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={exception.id}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {exception.id}
                                                     </code>
                                                 </CopyOnClick>

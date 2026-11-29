@@ -2,6 +2,7 @@ import { randomInt } from '@/lib/helpers';
 import { Transition } from '@headlessui/react';
 import { useStoreActions, useStoreState } from 'easy-peasy';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { colors } from '@/lib/theme';
 
 type Timer = ReturnType<typeof setTimeout>;
 
@@ -9,10 +10,6 @@ function ProgressBar() {
     const interval = useRef<Timer>();
     const timeout = useRef<Timer>();
     const [visible, setVisible] = useState(false);
-
-    const {
-        colors: { primary },
-    } = useStoreState(state => state.theme.data!);
 
     const continuous = useStoreState(state => state.progress.continuous);
     const progress = useStoreState(state => state.progress.progress);
@@ -73,8 +70,9 @@ function ProgressBar() {
                     className="h-[2px] rounded-full shadow-[0_-2px_10px_2px] transition-all duration-[250ms] ease-in-out"
                     style={{
                         width: progress === undefined ? '100%' : `${progress}%`,
-                        backgroundColor: primary,
-                        boxShadow: primary,
+                        backgroundColor: colors.primary,
+                        // The shadow-[...] utility uses currentColor, giving a primary-coloured glow.
+                        color: colors.primary,
                     }}
                 />
             </Transition>

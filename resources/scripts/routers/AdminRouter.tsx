@@ -20,7 +20,6 @@ import PageTransition from '@/elements/transitions/PageTransition';
 
 function AdminRouter() {
     const location = useLocation();
-    const theme = useStoreState(state => state.theme.data!);
     const user = useStoreState(state => state.user.data!);
     const settings = useStoreState(state => state.settings.data!);
     const adminPermissions = useStoreState(state => state.user.data!.adminPermissions);
@@ -55,7 +54,7 @@ function AdminRouter() {
                         />
                     ))}
             </MobileSidebar>
-            <Sidebar className={'flex-none'} $collapsed={collapsed} theme={theme}>
+            <Sidebar className={'flex-none glass-nav'} $collapsed={collapsed}>
                 <div
                     className={
                         'h-16 w-full flex flex-col items-center justify-center my-6 select-none cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95'
@@ -72,7 +71,7 @@ function AdminRouter() {
                         />
                     )}
                 </div>
-                <Sidebar.Wrapper theme={theme} $admin>
+                <Sidebar.Wrapper $admin>
                     <NavLink to="/" className={'mb-[18px]'}>
                         <Sidebar.Icon icon={ReplyIcon} />
                         <span>Return</span>

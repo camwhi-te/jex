@@ -26,14 +26,13 @@ import AdminTable, {
     TableRow,
     useTableHooks,
 } from '@/elements/AdminTable';
-import { useStoreState } from '@/state/hooks';
 import Pill from '@/elements/Pill';
 import { SubNavigation, SubNavigationLink } from '../../SubNavigation';
 import { UsersIcon, UserAddIcon } from '@heroicons/react/outline';
+import { colors } from '@/lib/theme';
 
 function UsersContainer() {
     const { data: users, error, isValidating } = useGetUsers();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, sort, sortDirection, setSort, setFilters } = useContext(UsersContext);
 
     const length = users?.items?.length || 0;
@@ -126,7 +125,7 @@ function UsersContainer() {
                                         users.items.map(user => (
                                             <TableRow key={user.id}>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {user.id}
                                                     </code>
                                                 </td>

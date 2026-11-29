@@ -20,7 +20,6 @@ import { ServerContext } from '@/state/server';
 import tw from 'twin.macro';
 import ConfirmationModal from '@/elements/ConfirmationModal';
 import Icon from '@/elements/Icon';
-import { useStoreState } from '@/state/hooks';
 
 interface Props {
     schedule: Schedule;
@@ -46,7 +45,6 @@ export default ({ schedule, task }: Props) => {
     const [visible, setVisible] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
-    const { colors } = useStoreState(state => state.theme.data!);
     const appendSchedule = ServerContext.useStoreActions(actions => actions.schedules.appendSchedule);
 
     const onConfirmDeletion = () => {
@@ -69,10 +67,7 @@ export default ({ schedule, task }: Props) => {
     const [title, icon] = getActionDetails(task.action);
 
     return (
-        <div
-            style={{ backgroundColor: colors.secondary }}
-            css={tw`sm:flex items-center p-3 sm:p-6 border-b-4 border-black/25`}
-        >
+        <div className={'glass-row'} css={tw`sm:flex items-center p-3 sm:p-6 border-b-4 border-black/25`}>
             <SpinnerOverlay visible={isLoading} fixed size={'large'} />
             <TaskDetailsModal
                 schedule={schedule}
@@ -98,7 +93,7 @@ export default ({ schedule, task }: Props) => {
                             <p css={tw`text-xs uppercase text-neutral-400 mb-1`}>Ignoring files & folders:</p>
                         )}
                         <div
-                            css={tw`font-mono bg-neutral-800 rounded py-1 px-2 text-sm w-auto inline-block whitespace-pre-wrap break-all`}
+                            css={tw`font-mono bg-black/20 rounded py-1 px-2 text-sm w-auto inline-block whitespace-pre-wrap break-all`}
                         >
                             {task.payload}
                         </div>
@@ -116,7 +111,7 @@ export default ({ schedule, task }: Props) => {
                 )}
                 {task.sequenceId > 1 && task.timeOffset > 0 && (
                     <div css={tw`mr-6`}>
-                        <div css={tw`flex items-center px-2 py-1 bg-neutral-500 text-sm rounded-full`}>
+                        <div css={tw`flex items-center px-2 py-1 bg-white/20 text-sm rounded-full`}>
                             <Icon icon={faClock} css={tw`w-3 h-3 mr-2`} />
                             {task.timeOffset}s later
                         </div>

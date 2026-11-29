@@ -21,7 +21,6 @@ import { ServerContext } from '@/state/server';
 
 import 'xterm/css/xterm.css';
 import styles from './style.module.css';
-import { useStoreState } from '@/state/hooks';
 import { ArrowsExpandIcon } from '@heroicons/react/outline';
 import IntelligenceButton from './IntelligenceButton';
 
@@ -66,8 +65,6 @@ export default ({ expand, setExpand }: Props) => {
     const terminalInitOnlyProps: ITerminalInitOnlyOptions = {
         rows: expand ? 45 : 30,
     };
-
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
     const TERMINAL_PRELUDE = '\n\u001b[1m\u001b[33mEverest Container: \u001b[0m';
     const ref = useRef<HTMLDivElement>(null);
     const terminal = useMemo(() => new Terminal({ ...terminalProps, ...terminalInitOnlyProps }), []);
@@ -229,12 +226,14 @@ export default ({ expand, setExpand }: Props) => {
 
     return (
         <div
-            style={{ backgroundColor: secondary }}
-            className={classNames(
-                styles.terminal,
-                'relative p-2 rounded-lg transition-all duration-500 ease-linear',
-                expand ? 'min-h-[48rem]' : 'min-h-[16rem]',
-            )}
+            className={
+                'glass ' +
+                classNames(
+                    styles.terminal,
+                    'relative p-2 rounded-lg transition-all duration-500 ease-linear',
+                    expand ? 'min-h-[48rem]' : 'min-h-[16rem]',
+                )
+            }
         >
             <SpinnerOverlay visible={!connected} size={'large'} />
             <div

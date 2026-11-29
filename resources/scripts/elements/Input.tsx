@@ -1,4 +1,3 @@
-import { useStoreState } from '@/state/hooks';
 import styled, { css } from 'styled-components';
 import tw from 'twin.macro';
 
@@ -16,7 +15,7 @@ const light = css<Props>`
 `;
 
 const checkboxStyle = css<Props>`
-    ${tw`bg-neutral-500 cursor-pointer appearance-none inline-block align-middle select-none flex-shrink-0 w-4 h-4 text-primary-400 border border-neutral-300 rounded-sm`};
+    ${tw`bg-white/20 cursor-pointer appearance-none inline-block align-middle select-none flex-shrink-0 w-4 h-4 text-theme-primary border border-white/30 rounded-sm`};
     color-adjust: exact;
     background-origin: border-box;
     transition: all 75ms linear, box-shadow 25ms linear;
@@ -30,17 +29,20 @@ const checkboxStyle = css<Props>`
 `;
 
 const inputStyle = () => {
-    const theme = useStoreState(state => state.theme.data!);
-
     return css<Props>`
         // Reset to normal styling.
         resize: none;
         ${tw`appearance-none outline-none w-full min-w-0`};
         ${tw`py-2.5 px-3 border-2 rounded-lg text-sm transition-all duration-150`};
-        ${tw`border-zinc-700 hover:border-neutral-400 text-neutral-200 shadow-none`};
-        ${tw`focus:ring-4 focus:ring-primary-500/20 focus:border-primary-400`};
+        ${tw`border-white/10 hover:border-white/20 bg-black/20 text-neutral-200 shadow-none`};
+        &::placeholder {
+            ${tw`text-neutral-500`};
+        }
 
-        background-color: ${theme.colors.secondary};
+        &:focus {
+            border-color: rgb(var(--theme-primary-rgb) / 0.8);
+            box-shadow: 0 0 0 4px rgb(var(--theme-primary-rgb) / 0.2);
+        }
 
         & + .input-help {
             ${tw`mt-1 text-xs`};
@@ -61,7 +63,7 @@ const inputStyle = () => {
                 ? light
                 : css`
                       &:not(.ignoreReadOnly):read-only {
-                          ${tw`border-neutral-800 bg-neutral-900`};
+                          ${tw`border-white/5 bg-black/30`};
                       }
                   `};
         ${props => props.hasError && tw`text-red-100 border-red-400 hover:border-red-300`};

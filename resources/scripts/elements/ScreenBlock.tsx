@@ -51,14 +51,12 @@ const ActionButton = styled(Button)`
 `;
 
 const ScreenBlock = ({ title, image, message, onBack, onRetry }: ScreenBlockProps) => {
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
-
     return (
         <PageContentBlock>
             <div css={tw`flex justify-center`}>
                 <div
+                    className={'glass'}
                     css={tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 rounded-2xl shadow-xl ring-1 ring-white/5 text-center relative`}
-                    style={{ backgroundColor: secondary }}
                 >
                     {(typeof onBack === 'function' || typeof onRetry === 'function') && (
                         <div css={tw`absolute left-0 top-0 ml-4 mt-4`}>
@@ -117,7 +115,6 @@ const Suspended = ({
     const navigate = useNavigate();
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const currency = useStoreState(state => state.everest.data!.billing.currency.symbol);
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
     const settings = useStoreState(state => state.everest.data!.billing);
     const billingCycle = ServerContext.useStoreState(state => state.server.data?.billingCycle ?? 'monthly');
 
@@ -162,8 +159,8 @@ const Suspended = ({
         <PageContentBlock>
             <div css={tw`flex justify-center`}>
                 <div
+                    className={'glass'}
                     css={tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 rounded-2xl shadow-xl ring-1 ring-white/5 text-left relative`}
-                    style={{ backgroundColor: secondary }}
                 >
                     <div css={tw`absolute left-0 top-0 ml-4 mt-4`}>
                         <ActionButton onClick={() => navigate('/')}>

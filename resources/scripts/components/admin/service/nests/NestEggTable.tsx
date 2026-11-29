@@ -16,14 +16,13 @@ import AdminTable, {
 } from '@/elements/AdminTable';
 import CopyOnClick from '@/elements/CopyOnClick';
 import useFlash from '@/plugins/useFlash';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 const EggsTable = () => {
     const params = useParams<'nestId' | 'id'>();
 
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(EggsContext);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { data: eggs, error, isValidating } = getEggs(Number(params.nestId));
 
     useEffect(() => {
@@ -77,7 +76,7 @@ const EggsTable = () => {
                                         <TableRow key={egg.id}>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={egg.id.toString()}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {egg.id}
                                                     </code>
                                                 </CopyOnClick>

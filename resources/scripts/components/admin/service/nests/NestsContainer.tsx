@@ -19,13 +19,12 @@ import CopyOnClick from '@/elements/CopyOnClick';
 import NewNestButton from '@admin/service/nests/NewNestButton';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import useFlash from '@/plugins/useFlash';
-import { useStoreState } from '@/state/hooks';
 import { TerminalIcon, AdjustmentsIcon, ArchiveIcon } from '@heroicons/react/outline';
 import { SubNavigation, SubNavigationLink } from '../../SubNavigation';
+import { colors } from '@/lib/theme';
 
 const NestsContainer = () => {
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(NestsContext);
-    const { colors } = useStoreState(state => state.theme.data!);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { data: nests, error, isValidating } = getNests();
 
@@ -110,7 +109,7 @@ const NestsContainer = () => {
                                             <TableRow key={nest.id}>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={nest.id.toString()}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {nest.id}
                                                         </code>
                                                     </CopyOnClick>

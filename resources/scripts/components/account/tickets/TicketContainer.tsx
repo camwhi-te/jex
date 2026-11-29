@@ -9,7 +9,6 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { format, formatDistanceToNow } from 'date-fns';
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
-import { useStoreState } from '@/state/hooks';
 
 export const statusToColor = (status: string): string => {
     switch (status) {
@@ -26,7 +25,6 @@ export const statusToColor = (status: string): string => {
 
 export default () => {
     const { clearAndAddHttpError } = useFlashKey('account');
-    const { colors } = useStoreState(state => state.theme.data!);
     const {
         data: tickets,
         isValidating,
@@ -61,8 +59,10 @@ export default () => {
                             tickets.map((ticket, index) => (
                                 <Link to={`/account/tickets/${ticket.id}`} key={ticket.id}>
                                     <div
-                                        style={{ backgroundColor: colors.headers }}
-                                        className={classNames(index > 0 ? 'mt-4' : 'mt-0', 'flex p-4 rounded-lg')}
+                                        className={
+                                            'glass-header ' +
+                                            classNames(index > 0 ? 'mt-4' : 'mt-0', 'flex p-4 rounded-lg')
+                                        }
                                     >
                                         <div className={'flex items-center truncate w-full md:flex-1'}>
                                             <p className={'mr-4 text-xl font-bold'}>#{ticket.id}</p>

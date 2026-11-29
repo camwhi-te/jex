@@ -13,7 +13,6 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { faCog, faElevator } from '@fortawesome/free-solid-svg-icons';
 import AdminBox from '@/elements/AdminBox';
 import PermissionRow from '@admin/general/api/PermissionRow';
-import { useStoreState } from '@/state/hooks';
 import { useState } from 'react';
 import { Dialog } from '@/elements/dialog';
 import CopyOnClick from '@/elements/CopyOnClick';
@@ -41,7 +40,6 @@ export default () => {
     const { clearFlashes, clearAndAddHttpError } = useStoreActions(
         (actions: Actions<ApplicationStore>) => actions.flashes,
     );
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
 
     const submit = (values: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes('api:create');
@@ -110,7 +108,7 @@ export default () => {
                                         </p>
                                     </div>
                                 </AdminBox>
-                                <div css={tw`rounded shadow-md mt-4 py-2 pr-6`} style={{ backgroundColor: secondary }}>
+                                <div className={'glass'} css={tw`rounded-xl mt-4 py-2 pr-6`}>
                                     <div css={tw`flex flex-row`}>
                                         <Button type={'submit'} css={tw`ml-auto`} disabled={isSubmitting || !isValid}>
                                             Create

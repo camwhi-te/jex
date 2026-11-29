@@ -85,7 +85,7 @@ const AllocationRow = ({ allocation }: Props) => {
             <div className={'mt-4 w-full md:mt-0 md:w-auto md:flex-1'}>
                 <InputSpinner visible={loading}>
                     <Textarea
-                        className={'border-transparent bg-neutral-800 hover:border-neutral-600'}
+                        className={'border-transparent bg-black/20 hover:border-white/10'}
                         placeholder={'Notes'}
                         defaultValue={allocation.notes || undefined}
                         onChange={e => doSetNotes(e.currentTarget.value)}

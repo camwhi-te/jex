@@ -17,7 +17,6 @@ import Field, { FieldRow, TextareaField } from '@/elements/Field';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import useFlash from '@/plugins/useFlash';
 import Label from '@/elements/Label';
-import { useStoreState } from '@/state/hooks';
 import Checkbox from '@/elements/inputs/Checkbox';
 
 export const validationSchema = object().shape({
@@ -168,8 +167,6 @@ export default function EggVariablesContainer() {
 
     const { data: egg, mutate } = useEggFromRoute();
 
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
-
     if (!egg) {
         return null;
     }
@@ -191,7 +188,7 @@ export default function EggVariablesContainer() {
                 <Form>
                     <div css={tw`flex flex-col mb-16`}>
                         {egg.relationships.variables?.length === 0 ? (
-                            <NoItems css={tw`bg-neutral-700 rounded-md shadow-md`} />
+                            <NoItems css={tw`bg-white/5 rounded-md shadow-md`} />
                         ) : (
                             <div css={tw`grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-6`}>
                                 {egg.relationships.variables.map((v, i) => (
@@ -220,7 +217,7 @@ export default function EggVariablesContainer() {
                             </div>
                         )}
 
-                        <div css={tw`rounded shadow-md py-2 px-4 mt-6`} style={{ backgroundColor: secondary }}>
+                        <div className={'glass'} css={tw`rounded-xl py-2 px-4 mt-6`}>
                             <div css={tw`flex flex-row`}>
                                 <NewVariableButton />
 

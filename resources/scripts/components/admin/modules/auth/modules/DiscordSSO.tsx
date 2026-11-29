@@ -12,12 +12,12 @@ import RequiredFieldIcon from '@/elements/RequiredFieldIcon';
 import useStatus from '@/plugins/useStatus';
 import { toggleModule, updateModule } from '@/api/routes/admin/auth';
 import { Alert } from '@/elements/alert';
+import { colors } from '@/lib/theme';
 
 export default () => {
     const { status, setStatus } = useStatus();
     const [confirm, setConfirm] = useState<boolean>(false);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
-    const { colors } = useStoreState(state => state.theme.data!);
     const settings = useStoreState(state => state.everest.data!.auth.modules.discord);
 
     const update = async (key: string, value: any) => {

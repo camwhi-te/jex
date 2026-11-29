@@ -1,17 +1,11 @@
 import tw, { css, styled } from 'twin.macro';
 
-import { SiteTheme } from '@/state/theme';
-import { useStoreState } from '@/state/hooks';
 import React from 'react';
 import { withSubComponents } from '@/lib/helpers';
 
-const Icon: React.FC<{ icon: React.ElementType }> = ({ icon: Icon }) => {
-    const theme = useStoreState(s => s.theme.data!);
+const Icon: React.FC<{ icon: React.ElementType }> = ({ icon: Icon }) => <Icon className={'text-theme-primary'} />;
 
-    return <Icon color={theme.colors.primary} />;
-};
-
-const Wrapper = styled.div<{ theme: SiteTheme; $admin?: boolean }>`
+const Wrapper = styled.div<{ $admin?: boolean }>`
     ${tw`w-full flex flex-col px-4`};
 
     & > a {
@@ -34,8 +28,10 @@ const Wrapper = styled.div<{ theme: SiteTheme; $admin?: boolean }>`
 
         &:active,
         &.active {
-            ${tw`bg-black/30 shadow-inner ring-1 ring-white/5`};
-            color: ${({ theme }) => theme.colors.primary};
+            ${tw`ring-1 shadow-inner`};
+            background-color: rgb(var(--theme-primary-rgb) / 0.12);
+            --tw-ring-color: rgb(var(--theme-primary-rgb) / 0.25);
+            color: var(--theme-primary);
             filter: brightness(150%);
         }
     }
@@ -53,12 +49,10 @@ const User = styled.div`
     ${tw`h-16 w-full flex items-center bg-black/25 justify-center border-b border-white/5`};
 `;
 
-const Sidebar = styled.div<{ $collapsed?: boolean; theme: SiteTheme }>`
+const Sidebar = styled.div<{ $collapsed?: boolean }>`
     ${tw`hidden md:flex h-screen flex-col items-center flex-shrink-0 overflow-x-hidden ease-linear`};
     ${tw`transition-all duration-500 border-r border-white/5 shadow-xl`};
     ${tw`w-[15rem]`};
-
-    background-color: ${({ theme }) => theme.colors.sidebar};
 
     & > a,
     & > span > a {

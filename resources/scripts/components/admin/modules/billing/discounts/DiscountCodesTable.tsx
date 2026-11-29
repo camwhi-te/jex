@@ -83,14 +83,14 @@ function DiscountCodesTable() {
 
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={discountCode.id}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {discountCode.id}
                                                         </code>
                                                     </CopyOnClick>
                                                 </td>
                                                 <td className={'px-6 py-4'}>
                                                     <CopyOnClick text={discountCode.code}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {discountCode.code}
                                                         </code>
                                                     </CopyOnClick>

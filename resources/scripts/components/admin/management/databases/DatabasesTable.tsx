@@ -11,15 +11,14 @@ import AdminTable, {
 } from '@/elements/AdminTable';
 import CopyOnClick from '@/elements/CopyOnClick';
 import useFlash from '@/plugins/useFlash';
-import { useStoreState } from 'easy-peasy';
 import { useContext, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import tw from 'twin.macro';
 import { DatabaseEntriesContext as DatabasesContext } from '@/api/routes/admin/databases';
 import DatabaseStatus from './DatabaseStatus';
+import { colors } from '@/lib/theme';
 
 export default () => {
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(DatabasesContext);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { data: databases, error, isValidating } = getDatabases();
@@ -77,7 +76,7 @@ export default () => {
                                         <TableRow key={database.id}>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={database.id.toString()}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {database.id}
                                                     </code>
                                                 </CopyOnClick>
@@ -95,7 +94,7 @@ export default () => {
 
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={database.getAddress()}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {database.getAddress()}
                                                     </code>
                                                 </CopyOnClick>

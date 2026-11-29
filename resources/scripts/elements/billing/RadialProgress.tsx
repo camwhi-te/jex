@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 interface Props {
     value: number;
@@ -9,8 +9,6 @@ interface Props {
 }
 
 export default ({ value, size = 96, strokeWidth = 8, label }: Props) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     const clamped = Math.min(100, Math.max(0, value));
     const radius = (size - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;
@@ -25,7 +23,7 @@ export default ({ value, size = 96, strokeWidth = 8, label }: Props) => {
                     r={radius}
                     fill={'none'}
                     stroke={'currentColor'}
-                    className={'text-gray-700'}
+                    className={'text-white/10'}
                     strokeWidth={strokeWidth}
                 />
                 <circle
@@ -33,12 +31,11 @@ export default ({ value, size = 96, strokeWidth = 8, label }: Props) => {
                     cy={size / 2}
                     r={radius}
                     fill={'none'}
-                    stroke={colors.primary}
                     strokeWidth={strokeWidth}
                     strokeLinecap={'round'}
                     strokeDasharray={circumference}
                     strokeDashoffset={offset}
-                    style={{ transition: 'stroke-dashoffset 0.4s ease' }}
+                    style={{ stroke: colors.primary, transition: 'stroke-dashoffset 0.4s ease' }}
                 />
             </svg>
             {label && <div className={'absolute inset-0 flex items-center justify-center'}>{label}</div>}

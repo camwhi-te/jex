@@ -63,7 +63,7 @@ const VariableBox = ({ variable }: Props) => {
             title={
                 <p className="text-sm font-semibold">
                     {!variable.isEditable && (
-                        <span className="bg-neutral-700 text-xs py-1 px-2 rounded-full mr-2 mb-1">Read Only</span>
+                        <span className="bg-white/5 text-xs py-1 px-2 rounded-full mr-2 mb-1">Read Only</span>
                     )}
                     {variable.name}
                 </p>

@@ -2,6 +2,7 @@ import { useStoreState } from '@/state/hooks';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faDollar, faKey, faRecycle, faTicket, IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { colors } from '@/lib/theme';
 
 export interface Props {
     text: string;
@@ -9,12 +10,12 @@ export interface Props {
 }
 
 const Indicator = ({ text, icon }: Props) => {
-    const { primary, secondary } = useStoreState(state => state.theme.data!.colors);
+    const { primary } = colors;
 
     return (
         <Tooltip content={text} placement={'left'}>
-            <div className={'p-3 rounded-lg'} style={{ backgroundColor: secondary }}>
-                <FontAwesomeIcon icon={icon} color={primary} fixedWidth />
+            <div className={'glass p-3 rounded-lg'}>
+                <FontAwesomeIcon icon={icon} style={{ color: primary }} fixedWidth />
             </div>
         </Tooltip>
     );

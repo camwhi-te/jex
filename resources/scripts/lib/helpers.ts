@@ -14,6 +14,32 @@ function hexToRgba(hex: string, alpha = 1): string {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+/**
+ * Converts a HEX color (#rgb, #rgba, #rrggbb or #rrggbbaa; alpha is ignored) into
+ * space-separated RGB channels, e.g. "34 197 94". This format slots straight into
+ * modern CSS color functions: `rgb(var(--theme-primary-rgb) / 0.5)`.
+ *
+ * Returns the fallback when the input is not a recognisable HEX color.
+ */
+function hexToRgbChannels(hex: string | undefined, fallback = '0 0 0'): string {
+    const value = (hex ?? '').trim().replace(/^#/, '');
+
+    const full =
+        value.length === 3 || value.length === 4
+            ? value
+                  .slice(0, 3)
+                  .split('')
+                  .map(c => c + c)
+                  .join('')
+            : value.slice(0, 6);
+
+    if (!/^[a-fA-F0-9]{6}$/.test(full)) {
+        return fallback;
+    }
+
+    return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16)).join(' ');
+}
+
 const randomInt = (low: number, high: number) => Math.floor(Math.random() * (high - low) + low);
 
 const cleanDirectoryPath = (path: string) => path.replace(/(\/(\/*))|(^$)/g, '/');
@@ -45,4 +71,12 @@ const withSubComponents = <C extends (...args: any[]) => any, P extends Record<s
     return component as C & P;
 };
 
-export { hexToRgba, randomInt, cleanDirectoryPath, encodePathSegments, hashToPath, withSubComponents };
+export {
+    hexToRgba,
+    hexToRgbChannels,
+    randomInt,
+    cleanDirectoryPath,
+    encodePathSegments,
+    hashToPath,
+    withSubComponents,
+};

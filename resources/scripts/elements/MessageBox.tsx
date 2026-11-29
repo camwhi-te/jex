@@ -32,7 +32,7 @@ const getBackground = (type?: FlashMessageType): TwStyle | string => {
         case 'error':
             return tw`bg-red-500`;
         case 'info':
-            return tw`bg-primary-500`;
+            return tw`bg-theme-primary`;
         case 'success':
             return tw`bg-green-500`;
         case 'warning':

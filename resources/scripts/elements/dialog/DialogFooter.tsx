@@ -8,7 +8,13 @@ export default ({ children }: { children: React.ReactNode }) => {
 
     useDeepCompareEffect(() => {
         setFooter(
-            <div className={'flex items-center justify-end space-x-3 rounded-b bg-zinc-800 px-6 py-3'}>{children}</div>,
+            <div
+                className={
+                    'flex items-center justify-end space-x-3 rounded-b-2xl bg-black/20 border-t border-white/5 px-6 py-3'
+                }
+            >
+                {children}
+            </div>,
         );
     }, [children]);
 

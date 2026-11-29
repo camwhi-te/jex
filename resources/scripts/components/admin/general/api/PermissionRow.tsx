@@ -8,7 +8,7 @@ interface Props {
 }
 
 export default ({ id, name }: Props) => (
-    <div css={tw`mb-3 bg-zinc-900 rounded-lg p-3`}>
+    <div css={tw`mb-3 bg-black/30 rounded-lg p-3`}>
         <Label htmlFor={`permissions.${id}`}>{name}</Label>
         <div className={'space-x-6'}>
             <label css={tw`inline-flex items-center mr-2`}>

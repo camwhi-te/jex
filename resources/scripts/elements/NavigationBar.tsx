@@ -3,13 +3,12 @@ import { useStoreState } from 'easy-peasy';
 import SearchContainer from '@account/search/SearchContainer';
 import tw from 'twin.macro';
 import styled from 'styled-components';
-import { SiteTheme } from '@/state/theme';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronRightIcon, EyeIcon, HeartIcon, HomeIcon, IdentificationIcon } from '@heroicons/react/outline';
 import { useActivityLogs } from '@/api/routes/account/activity';
 import { formatDistanceToNow } from 'date-fns';
 
-const RightNavigation = styled.div<{ theme: SiteTheme }>`
+const RightNavigation = styled.div`
     & > a,
     & > button,
     & > div,
@@ -20,7 +19,7 @@ const RightNavigation = styled.div<{ theme: SiteTheme }>`
         &:active,
         &:hover,
         &.active {
-            box-shadow: inset 0 -1px ${({ theme }) => theme.colors.primary};
+            box-shadow: inset 0 -1px var(--theme-primary);
         }
     }
 `;
@@ -30,7 +29,6 @@ const NavigationBar = () => {
     const [currentPage, setCurrentPage] = useState(0);
 
     const location = useLocation();
-    const theme = useStoreState(state => state.theme.data!);
     const user = useStoreState(state => state.user.data!);
     const activityEnabled = useStoreState(state => state.settings.data?.activity?.enabled?.account ?? false);
     const { data } = useActivityLogs({ page: 1 }, { revalidateOnMount: activityEnabled, revalidateOnFocus: false });
@@ -107,19 +105,16 @@ const NavigationBar = () => {
     const renderPageContent = () => items[currentPage % items.length] || null;
 
     return (
-        <div
-            className="w-full overflow-x-auto shadow-md mb-8 backdrop-blur-md border-b border-white/5"
-            style={{ backgroundColor: theme.colors.sidebar }}
-        >
+        <div className="glass-nav sticky top-0 z-30 w-full overflow-x-auto shadow-md mb-8 border-b border-white/5">
             <div className="px-8 flex h-[3.5rem] w-full items-center">
                 {renderBreadcrumbs()}
-                <RightNavigation className="flex h-full items-center justify-center ml-auto" theme={theme}>
+                <RightNavigation className="flex h-full items-center justify-center ml-auto">
                     <div className="relative">
                         <div
                             className="absolute top-0 h-px transition-all duration-[250ms] ease-in-out"
                             style={{
                                 width: `${width}%`,
-                                backgroundColor: theme.colors.primary,
+                                backgroundColor: 'var(--theme-primary)',
                             }}
                         />
                         <div className={'hidden lg:block'}>{renderPageContent()}</div>

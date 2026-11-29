@@ -3,8 +3,12 @@
 }
 
 .panel {
-    @apply relative bg-zinc-700/95 backdrop-blur-xl rounded-2xl w-full mx-auto shadow-2xl text-left;
-    @apply ring-1 ring-white/10;
+    @apply relative rounded-2xl w-full mx-auto text-left;
+    /* Mirrors .glass-strong in assets/tailwind.css (component classes can't be @apply'd from a CSS module). */
+    background-color: rgb(var(--theme-secondary-rgb) / 0.82);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 24px 64px -16px rgb(0 0 0 / 0.7);
 }
 
 .title {
@@ -31,6 +35,8 @@
     }
 
     &.info {
-        @apply bg-primary-500/90 text-primary-50 ring-primary-500/20;
+        @apply text-white;
+        background-color: rgb(var(--theme-primary-rgb) / 0.9);
+        --tw-ring-color: rgb(var(--theme-primary-rgb) / 0.2);
     }
 }

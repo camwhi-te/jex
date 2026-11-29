@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { ReactNode } from 'react';
 import tw from 'twin.macro';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
-import { useStoreState } from '@/state/hooks';
 import Spinner from '@/elements/Spinner';
 import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/outline';
 import FlashMessageRender from '@/elements/FlashMessageRender';
@@ -36,16 +35,13 @@ const AdminBox = ({
     status,
     canDelete,
 }: Props) => {
-    const theme = useStoreState(state => state.theme.data!);
-
     let position = 'right-0';
     if (canDelete) position = 'right-8';
 
     return (
         <div
-            className={className}
-            css={tw`relative rounded-xl shadow-lg hover:shadow-xl ring-1 ring-white/5 transition-all duration-300 overflow-hidden`}
-            style={{ backgroundColor: theme.colors.secondary }}
+            className={classNames('glass', className)}
+            css={tw`rounded-xl transition-all duration-300 overflow-hidden`}
         >
             <SpinnerOverlay visible={isLoading || false} />
             {status === 'loading' && (
@@ -60,8 +56,8 @@ const AdminBox = ({
                 />
             )}
             <div
-                style={{ backgroundColor: theme.colors.headers }}
-                css={tw`flex flex-row items-center px-4 xl:px-5 py-3 border-b border-black/40 backdrop-blur-sm transition duration-300`}
+                className={'glass-header'}
+                css={tw`flex flex-row items-center px-4 xl:px-5 py-3 transition duration-300`}
             >
                 {typeof title === 'string' ? (
                     <p css={tw`font-semibold tracking-wide`}>

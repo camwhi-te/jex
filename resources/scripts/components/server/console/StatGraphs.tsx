@@ -10,10 +10,11 @@ import { CloudDownloadIcon, CloudUploadIcon } from '@heroicons/react/solid';
 import { theme } from 'twin.macro';
 import ChartBlock from '@server/console/ChartBlock';
 import Tooltip from '@/elements/tooltip/Tooltip';
-import { useStoreState } from '@/state/hooks';
+import { resolveColor } from '@/lib/theme';
 
 export default () => {
-    const { primary } = useStoreState(state => state.theme.data!.colors);
+    // Chart.js paints to a canvas, which can't resolve CSS variables.
+    const primary = resolveColor('primary');
     const status = ServerContext.useStoreState(state => state.status.value);
     const limits = ServerContext.useStoreState(state => state.server.data!.limits);
     const previous = useRef<Record<'tx' | 'rx', number>>({ tx: -1, rx: -1 });

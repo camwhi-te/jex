@@ -24,9 +24,9 @@ import Input from '@/elements/Input';
 import ActivityLogMetaButton from '@/elements/activity/ActivityLogMetaButton';
 import { wrapProperties } from '@/elements/activity/ActivityLogEntry';
 import useLocationHash from '@/plugins/useLocationHash';
-import { useStoreState } from '@/state/hooks';
 import { ActivityLogSubject } from '@definitions/account';
 import { ActivityLogListFilters, Context as ActivityContext, useGetActivityLogs } from '@/api/routes/admin/activity';
+import { colors } from '@/lib/theme';
 
 const subjectHref = (subject: ActivityLogSubject): string | null => {
     switch (subject.type) {
@@ -94,7 +94,6 @@ const FilterField = ({
 
 function ActivityLogsContainer() {
     const { hash, pathTo } = useLocationHash();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, filters, setFilters, sort, setSort, sortDirection } = useContext(ActivityContext);
     const { data: logs } = useGetActivityLogs();
 
@@ -190,7 +189,7 @@ function ActivityLogsContainer() {
                                                     }
                                                 >
                                                     <CopyOnClick text={item.logId}>
-                                                        <code className={'font-mono bg-neutral-900 rounded py-1 px-2'}>
+                                                        <code className={'font-mono bg-black/30 rounded py-1 px-2'}>
                                                             {item.logId ?? '—'}
                                                         </code>
                                                     </CopyOnClick>
@@ -214,7 +213,7 @@ function ActivityLogsContainer() {
                                                         <div className={'flex items-center gap-1.5'}>
                                                             <div
                                                                 className={
-                                                                    'h-5 w-5 rounded-full overflow-hidden bg-slate-600'
+                                                                    'h-5 w-5 rounded-full overflow-hidden bg-white/10'
                                                                 }
                                                             >
                                                                 <Avatar name={actor?.uuid || 'system'} />

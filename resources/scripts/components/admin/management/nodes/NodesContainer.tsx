@@ -20,9 +20,8 @@ import AdminTable, {
 import { Button } from '@/elements/button';
 import CopyOnClick from '@/elements/CopyOnClick';
 import { bytesToString, mbToBytes } from '@/lib/formatters';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 const NodesContainer = () => {
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(NodesContext);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { data: nodes, error, isValidating } = getNodes();
@@ -113,7 +112,7 @@ const NodesContainer = () => {
                                             <TableRow key={node.id}>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={node.id.toString()}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {node.id}
                                                         </code>
                                                     </CopyOnClick>
@@ -130,7 +129,7 @@ const NodesContainer = () => {
                                                 </td>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={node.fqdn}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {node.fqdn}
                                                         </code>
                                                     </CopyOnClick>

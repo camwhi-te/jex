@@ -14,18 +14,17 @@ import CopyOnClick from '@/elements/CopyOnClick';
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import { Link, NavLink } from 'react-router-dom';
 import tw from 'twin.macro';
-import { useStoreState } from '@/state/hooks';
 import { useContext, useEffect } from 'react';
 import { Button } from '@/elements/button';
 import classNames from 'classnames';
 import { ShoppingCartIcon } from '@heroicons/react/outline';
 import useFlash from '@/plugins/useFlash';
 import { CategoryFilters } from '@/api/routes/admin/billing';
+import { colors } from '@/lib/theme';
 
 function CategoryTable() {
     const { data: categories, error } = useGetCategories();
     const { clearFlashes, clearAndAddHttpError } = useFlash();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(CategoryContext);
 
     const onSearch = (query: string): Promise<void> => {
@@ -102,7 +101,7 @@ function CategoryTable() {
                                                 </td>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={category.id}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {category.id}
                                                         </code>
                                                     </CopyOnClick>

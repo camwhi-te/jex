@@ -2,8 +2,8 @@ import classNames from 'classnames';
 import { CalendarIcon, CheckCircleIcon } from '@heroicons/react/solid';
 import GreyRowBox from '@/elements/GreyRowBox';
 import Money from '@/elements/billing/Money';
-import { useStoreState } from '@/state/hooks';
 import { BillingCycle, cycleSuffix, priceFor, yearlySavings } from '@/lib/billing';
+import { colors } from '@/lib/theme';
 
 interface Props {
     product: { price: number; yearlyPrice: number | null };
@@ -21,7 +21,6 @@ const CYCLES: { cycle: BillingCycle; label: string }[] = [
  * offer yearly billing.
  */
 export default ({ product, selected, setSelected }: Props) => {
-    const { colors } = useStoreState(s => s.theme.data!);
     const savings = yearlySavings(product);
 
     return (

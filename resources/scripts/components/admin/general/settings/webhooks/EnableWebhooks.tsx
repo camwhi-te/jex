@@ -1,11 +1,11 @@
-import { useStoreState } from '@/state/hooks';
 import { faExternalLink } from '@fortawesome/free-solid-svg-icons';
 import FeatureContainer from '@/elements/FeatureContainer';
 import ToggleWebhooksButton from './ToggleWebhooksButton';
 import WebhookSvg from '@/assets/images/themed/WebhookSvg';
+import { colors } from '@/lib/theme';
 
 export default () => {
-    const primary = useStoreState(state => state.theme.data!.colors.primary);
+    const primary = colors.primary;
 
     return (
         <FeatureContainer image={<WebhookSvg color={primary} />} icon={faExternalLink} title={'Webhooks'}>

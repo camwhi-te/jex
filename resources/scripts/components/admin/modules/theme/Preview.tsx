@@ -1,9 +1,9 @@
 import AdminBox from '@/elements/AdminBox';
-import { useStoreState } from '@/state/hooks';
 import { faDesktop } from '@fortawesome/free-solid-svg-icons';
+import { colors } from '@/lib/theme';
 
 export default ({ reload }: { reload: boolean }) => {
-    const { primary } = useStoreState(s => s.theme.data!.colors);
+    const { primary } = colors;
 
     return (
         <AdminBox title={'Preview'} icon={faDesktop} className={'lg:col-span-2'}>

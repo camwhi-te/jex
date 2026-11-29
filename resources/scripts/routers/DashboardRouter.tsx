@@ -22,7 +22,6 @@ function DashboardRouter() {
     const location = useLocation();
     const user = useStoreState(s => s.user.data!);
     const { name, logo } = useStoreState(s => s.settings.data!);
-    const theme = useStoreState(state => state.theme.data!);
     const [links, setLinks] = useState<CustomLink[] | null>();
     const flags = useStoreState(state => state.everest.data!);
     const [collapsed, setCollapsed] = usePersistedState<boolean>(`sidebar_user_${user.uuid}`, false);
@@ -58,7 +57,7 @@ function DashboardRouter() {
                     <MobileSidebar.Link icon={CogIcon} text={'Admin'} linkTo={'/admin'} />
                 )}
             </MobileSidebar>
-            <Sidebar className={'flex-none'} $collapsed={collapsed} theme={theme}>
+            <Sidebar className={'flex-none glass-nav'} $collapsed={collapsed}>
                 <div
                     className={
                         'h-16 w-full flex flex-col items-center justify-center mt-1 mb-3 select-none cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95'
@@ -75,7 +74,7 @@ function DashboardRouter() {
                         />
                     )}
                 </div>
-                <Sidebar.Wrapper theme={theme}>
+                <Sidebar.Wrapper>
                     <NavLink to={'/'} end className={'mb-[18px]'}>
                         <DesktopComputerIcon />
                         <span>Dashboard</span>

@@ -9,7 +9,6 @@ import Input from '@/elements/Input';
 import InputSpinner from '@/elements/InputSpinner';
 import Spinner from '@/elements/Spinner';
 import classNames from 'classnames';
-import { useStoreState } from '@/state/hooks';
 
 export function useTableHooks<T>(
     initialState?: T | (() => T),
@@ -83,22 +82,18 @@ export const TableHeader = ({
     );
 };
 
-export const TableHead = ({ children }: { children: ReactNode }) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
-    return (
-        <thead css={tw`border-t border-b border-gray-800 backdrop-blur-sm`} style={{ backgroundColor: colors.headers }}>
-            <tr>{children}</tr>
-        </thead>
-    );
-};
+export const TableHead = ({ children }: { children: ReactNode }) => (
+    <thead className={'glass-header'} css={tw`border-t border-white/5`}>
+        <tr>{children}</tr>
+    </thead>
+);
 
 export const TableBody = ({ children }: { children: ReactNode }) => {
     return <tbody>{children}</tbody>;
 };
 
 export const TableRow = ({ children }: { children: ReactNode }) => {
-    return <tr css={tw`h-12 transition-colors duration-150 hover:bg-neutral-600/60`}>{children}</tr>;
+    return <tr css={tw`h-12 transition-colors duration-150 hover:bg-white/5`}>{children}</tr>;
 };
 
 interface Props<T> {
@@ -109,23 +104,23 @@ interface Props<T> {
 }
 
 const PaginationButton = styled.button<{ active?: boolean }>`
-    ${tw`relative items-center px-3 py-1 -ml-px text-sm font-normal leading-5 transition-all duration-150 ease-in-out border border-neutral-500 focus:z-10 focus:outline-none focus:border-primary-300 inline-flex`};
+    ${tw`relative items-center px-3 py-1 -ml-px text-sm font-normal leading-5 transition-all duration-150 ease-in-out border border-white/20 focus:z-10 focus:outline-none focus:border-theme-primary inline-flex`};
 
     ${props =>
         props.active
-            ? tw`bg-neutral-500 text-neutral-50 shadow-inner`
-            : tw`bg-neutral-600/80 text-neutral-200 hover:text-neutral-50 hover:bg-neutral-500/80`};
+            ? 'background-color: rgb(var(--theme-primary-rgb) / 0.25); border-color: rgb(var(--theme-primary-rgb) / 0.5); color: #fff;'
+            : tw`bg-white/10 text-neutral-200 hover:text-neutral-50 hover:bg-white/20`};
 `;
 
 const PaginationArrow = styled.button`
-    ${tw`relative inline-flex items-center px-1 py-1 text-sm font-medium leading-5 transition-all duration-150 ease-in-out border border-neutral-500 bg-neutral-600/80 text-neutral-400 hover:text-neutral-50 hover:bg-neutral-500/80 focus:z-10 focus:outline-none focus:border-primary-300`};
+    ${tw`relative inline-flex items-center px-1 py-1 text-sm font-medium leading-5 transition-all duration-150 ease-in-out border border-white/20 bg-white/10 text-neutral-400 hover:text-neutral-50 hover:bg-white/20 focus:z-10 focus:outline-none focus:border-theme-primary`};
 
     &:disabled {
-        ${tw`bg-neutral-700`}
+        ${tw`bg-white/5`}
     }
 
     &:hover:disabled {
-        ${tw`text-neutral-400 cursor-default bg-neutral-700`};
+        ${tw`text-neutral-400 cursor-default bg-white/5`};
     }
 `;
 
@@ -182,7 +177,7 @@ export function Pagination<T>({ data, onPageSelect, children }: Props<T>) {
         <>
             {children}
 
-            <div css={tw`h-12 flex flex-row items-center w-full px-6 py-3 border-t border-neutral-500`}>
+            <div css={tw`h-12 flex flex-row items-center w-full px-6 py-3 border-t border-white/20`}>
                 <p css={tw`text-sm leading-5 text-neutral-400`}>
                     Showing{' '}
                     <span css={tw`text-neutral-300`}>
@@ -267,14 +262,8 @@ export const Loading = () => {
 };
 
 export const NoItems = ({ className }: { className?: string }) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
-        <div
-            css={tw`w-full flex flex-col items-center justify-center py-6 px-8 rounded-b-lg`}
-            className={className}
-            style={{ backgroundColor: colors.secondary }}
-        >
+        <div css={tw`w-full flex flex-col items-center justify-center py-6 px-8 rounded-b-lg`} className={className}>
             <div css={tw`h-48 flex`}>
                 <img src={'/assets/svgs/not_found.svg'} alt={'No Items'} css={tw`h-full select-none`} />
             </div>
@@ -331,17 +320,8 @@ export const ContentWrapper = ({ onSearch, children }: Params) => {
     );
 };
 
-export default ({ className, children }: { className?: string; children: ReactNode }) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
-    return (
-        <div css={tw`flex flex-col w-full`}>
-            <div
-                className={classNames(className, 'rounded-xl shadow-lg ring-1 ring-white/5')}
-                style={{ backgroundColor: colors.secondary }}
-            >
-                {children}
-            </div>
-        </div>
-    );
-};
+export default ({ className, children }: { className?: string; children: ReactNode }) => (
+    <div css={tw`flex flex-col w-full`}>
+        <div className={classNames(className, 'glass rounded-xl')}>{children}</div>
+    </div>
+);

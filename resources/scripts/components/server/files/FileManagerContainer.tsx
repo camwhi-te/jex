@@ -35,6 +35,7 @@ import PageContentBlock from '@/elements/PageContentBlock';
 import { hashToPath } from '@/lib/helpers';
 import FileSortControls from '@server/files/FileSortControls';
 import type { SortField, SortDirection } from '@/state/server/files';
+import { colors } from '@/lib/theme';
 
 const sortFiles = (files: FileObject[], sortField: SortField, sortDirection: SortDirection): FileObject[] => {
     const sorted = [...files].sort((a, b) => {
@@ -93,7 +94,6 @@ export default () => {
     const searchTerm = ServerContext.useStoreState(state => state.files.searchTerm);
     const setSortField = ServerContext.useStoreActions(actions => actions.files.setSortField);
     const setSortDirection = ServerContext.useStoreActions(actions => actions.files.setSortDirection);
-    const { colors } = useStoreState(state => state.theme.data!);
     const [persistedSortField, setPersistedSortField] = usePersistedState<SortField>(
         `${id}_file_manager_sort_field`,
         'name',

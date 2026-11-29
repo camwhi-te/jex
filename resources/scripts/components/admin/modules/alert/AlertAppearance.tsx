@@ -13,9 +13,10 @@ import MessageBox, { FlashMessageType } from '@/elements/MessageBox';
 import useStatus from '@/plugins/useStatus';
 import { Dialog } from '@/elements/dialog';
 import { capitalize } from '@/lib/strings';
+import { colors } from '@/lib/theme';
 
 const DemoBox = ({ children, selected }: { children: ReactNode; selected: boolean }) => {
-    const { primary } = useStoreState(state => state.theme.data!.colors);
+    const { primary } = colors;
 
     return (
         <div
@@ -41,7 +42,7 @@ export default () => {
     const [open, setOpen] = useState<boolean>(false);
 
     const { alert } = useStoreState(state => state.everest.data!);
-    const { primary } = useStoreState(state => state.theme.data!.colors);
+    const { primary } = colors;
     const updateEverest = useStoreActions(actions => actions.everest.updateEverest);
 
     const submit = (pos: AlertPosition) => {

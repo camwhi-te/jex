@@ -23,8 +23,8 @@ import { getCategories } from '@/api/routes/account/billing/categories';
 import { Category, Product } from '@definitions/account/billing';
 import LimitBox from '@/elements/billing/LimitBox';
 import Money from '@/elements/billing/Money';
-import { hexToRgba } from '@/lib/helpers';
 import { offersYearly, yearlySavings } from '@/lib/billing';
+import { colors, withAlpha } from '@/lib/theme';
 
 export default () => {
     const [category, setCategory] = useState<number>();
@@ -32,8 +32,6 @@ export default () => {
     const [categories, setCategories] = useState<Category[] | undefined>();
 
     const settings = useStoreState(s => s.everest.data!.billing);
-    const { colors } = useStoreState(state => state.theme.data!);
-
     useEffect(() => {
         (async function () {
             await getCategories().then(data => {
@@ -93,7 +91,7 @@ export default () => {
                                         active
                                             ? {
                                                   borderColor: colors.primary,
-                                                  backgroundColor: hexToRgba(colors.primary, 0.08),
+                                                  backgroundColor: withAlpha('primary', 0.08),
                                               }
                                             : undefined
                                     }
@@ -141,7 +139,7 @@ export default () => {
                                                     className={
                                                         'w-16 h-16 rounded-full flex items-center justify-center'
                                                     }
-                                                    style={{ backgroundColor: hexToRgba(colors.primary, 0.1) }}
+                                                    style={{ backgroundColor: withAlpha('primary', 0.1) }}
                                                 >
                                                     {product.icon ? (
                                                         <img src={product.icon} className={'w-9 h-9'} />
@@ -209,7 +207,7 @@ export default () => {
                                             </div>
                                             <div
                                                 className={
-                                                    'text-center pt-4 mt-auto border-t border-dashed border-gray-700'
+                                                    'text-center pt-4 mt-auto border-t border-dashed border-white/10'
                                                 }
                                             >
                                                 <Link to={`/account/billing/order/${product.id}`}>

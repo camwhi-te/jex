@@ -17,9 +17,9 @@ import { Button } from '@/elements/button';
 import CopyOnClick from '@/elements/CopyOnClick';
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import classNames from 'classnames';
-import { useStoreState } from '@/state/hooks';
 import Avatar from '@/elements/Avatar';
 import { getTickets, TicketsContext, TicketFilters, type TicketStatus } from '@/api/routes/admin/tickets';
+import { colors } from '@/lib/theme';
 
 export const statusToColor = (status: TicketStatus): string => {
     switch (status) {
@@ -36,7 +36,6 @@ export const statusToColor = (status: TicketStatus): string => {
 
 function TicketContainer() {
     const { data: tickets } = getTickets();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(TicketsContext);
 
     const onSearch = (query: string): Promise<void> => {
@@ -104,7 +103,7 @@ function TicketContainer() {
                                             <TableRow key={ticket.id}>
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={ticket.id}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {ticket.id}
                                                         </code>
                                                     </CopyOnClick>

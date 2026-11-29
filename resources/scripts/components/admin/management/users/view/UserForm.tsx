@@ -14,7 +14,6 @@ import { Button } from '@/elements/button';
 import Field, { FieldRow } from '@/elements/Field';
 import { UserRole } from '@definitions/admin';
 import { faIdBadge, faToggleOn } from '@fortawesome/free-solid-svg-icons';
-import { useStoreState } from '@/state/hooks';
 import RoleSelect from './RoleSelect';
 import { useEffect, useState } from 'react';
 import { getRole } from '@/api/routes/admin/roles';
@@ -32,8 +31,6 @@ export interface Params {
 }
 
 export default function UserForm({ title, initialValues, children, onSubmit, uuid, admin_role_id }: Params) {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     const [currentRole, setCurrentRole] = useState<UserRole | undefined>();
 
     const submit = (values: UpdateUserValues, helpers: FormikHelpers<UpdateUserValues>) => {
@@ -125,8 +122,8 @@ export default function UserForm({ title, initialValues, children, onSubmit, uui
                         <div className={'grid lg:grid-cols-2 gap-4'}>
                             <div css={tw`w-full flex flex-row mb-6`}>
                                 <div
-                                    css={tw`w-full border border-neutral-900 shadow-inner p-4 rounded`}
-                                    style={{ backgroundColor: colors.headers }}
+                                    className={'glass-header'}
+                                    css={tw`w-full border border-white/5 shadow-inner p-4 rounded`}
                                 >
                                     <FormikSwitch
                                         name={'rootAdmin'}

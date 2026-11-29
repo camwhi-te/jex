@@ -5,13 +5,12 @@ import Translate from '@/elements/Translate';
 import { format, formatDistanceToNowStrict } from 'date-fns';
 import { ActivityLog } from '@definitions/account';
 import ActivityLogMetaButton from '@/elements/activity/ActivityLogMetaButton';
-import { FolderOpenIcon, TerminalIcon } from '@heroicons/react/solid';
+import { ClockIcon, FolderOpenIcon, TerminalIcon } from '@heroicons/react/solid';
 import classNames from 'classnames';
 import style from './style.module.css';
 import Avatar from '@/elements/Avatar';
 import useLocationHash from '@/plugins/useLocationHash';
 import { getObjectKeys, isObject } from '@/lib/objects';
-import { useStoreState } from '@/state/hooks';
 
 interface Props {
     activity: ActivityLog;
@@ -39,40 +38,44 @@ export function wrapProperties(value: unknown): any {
     return value;
 }
 
+/**
+ * A single activity row. Rows are transparent: the containing list provides the glass
+ * surface and the dividers (see `ActivityLogList`), so they work inside cards too.
+ */
 export default ({ activity, children }: Props) => {
     const { pathTo } = useLocationHash();
     const actor = activity.relationships.actor;
     const properties = wrapProperties(activity.properties);
-    const { colors } = useStoreState(state => state.theme.data!);
 
     return (
-        <div
-            className={
-                'group grid grid-cols-10 py-4 last:rounded-b-xl last:border-0 border-b border-black/40 transition-colors duration-200 hover:bg-white/[0.02]'
-            }
-            style={{ backgroundColor: colors.secondary }}
-        >
-            <div className={'hidden select-none items-center justify-center 2xl:col-span-1 2xl:flex'}>
-                <div className={'flex h-10 w-10 items-center overflow-hidden rounded-full bg-slate-600'}>
+        <div className={'group flex gap-4 px-4 py-3.5 transition-colors duration-200 hover:bg-white/[0.04] sm:px-5'}>
+            <div className={'hidden shrink-0 select-none sm:block'}>
+                <div
+                    className={
+                        'flex h-10 w-10 items-center overflow-hidden rounded-full bg-black/30 ring-1 ring-white/10'
+                    }
+                >
                     <Avatar name={actor?.uuid || 'system'} />
                 </div>
             </div>
-            <div className={'col-span-10 flex sm:col-span-9'}>
-                <div className={'flex-1 px-4 sm:px-0'}>
-                    <div className={'flex items-center text-slate-50'}>
+            <div className={'flex min-w-0 flex-1'}>
+                <div className={'min-w-0 flex-1'}>
+                    <div className={'flex flex-wrap items-center gap-x-2 gap-y-1 text-neutral-50'}>
                         <Tooltip placement={'top'} content={actor?.email || 'System User'}>
-                            <span className={'font-bold'}>{actor?.username || 'System'}</span>
+                            <span className={'font-semibold'}>{actor?.username || 'System'}</span>
                         </Tooltip>
-                        <span className={'text-slate-400 mx-2'}>&bull;</span>
+                        <span className={'text-neutral-500'} aria-hidden>
+                            &bull;
+                        </span>
                         <Link
                             to={`#${pathTo({ event: activity.event })}`}
                             className={
-                                'text-gray-300 transition-colors duration-75 hover:text-cyan-400 active:text-cyan-400'
+                                'text-neutral-300 transition-colors duration-150 hover:text-theme-primary active:text-theme-primary'
                             }
                         >
                             {activity.description ?? activity.event}
                         </Link>
-                        <div className={classNames(style.icons, 'group-hover:text-slate-300')}>
+                        <div className={classNames(style.icons, 'group-hover:text-neutral-300')}>
                             {activity.isApi && (
                                 <Tooltip placement={'top'} content={'Using API Key'}>
                                     <TerminalIcon />
@@ -89,20 +92,22 @@ export default ({ activity, children }: Props) => {
                     <p className={style.description}>
                         <Translate ns={'activity'} values={properties} i18nKey={activity.event.replace(':', '.')} />
                     </p>
-                    <div className={'mt-1 flex items-center text-sm'}>
+                    <div className={'mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-400'}>
                         {activity.ip && (
-                            <span>
-                                <Link
-                                    to={`#${pathTo({ ip: activity.ip })}`}
-                                    className={'transition-colors duration-75 hover:text-cyan-400'}
-                                >
-                                    {activity.ip}
-                                </Link>
-                                <span className={'text-slate-400'}>&nbsp;|&nbsp;</span>
-                            </span>
+                            <Link
+                                to={`#${pathTo({ ip: activity.ip })}`}
+                                className={
+                                    'rounded-md bg-white/5 px-2 py-0.5 font-mono ring-1 ring-white/10 transition-colors duration-150 hover:bg-theme-primary/20 hover:text-neutral-100 hover:ring-theme-primary/40'
+                                }
+                            >
+                                {activity.ip}
+                            </Link>
                         )}
                         <Tooltip placement={'right'} content={format(activity.timestamp, 'MMM do, yyyy H:mm:ss')}>
-                            <span>{formatDistanceToNowStrict(activity.timestamp, { addSuffix: true })}</span>
+                            <span className={'inline-flex items-center gap-1'}>
+                                <ClockIcon className={'h-3.5 w-3.5'} aria-hidden />
+                                {formatDistanceToNowStrict(activity.timestamp, { addSuffix: true })}
+                            </span>
                         </Tooltip>
                     </div>
                 </div>
@@ -111,3 +116,18 @@ export default ({ activity, children }: Props) => {
         </div>
     );
 };
+
+/**
+ * Glass list wrapper for activity rows. Pass `inset` when it sits inside another glass
+ * card (e.g. ContentBox) to avoid stacking two blurred surfaces.
+ */
+export const ActivityLogList = ({ inset, children }: { inset?: boolean; children: React.ReactNode }) => (
+    <div
+        className={classNames(
+            'divide-y divide-white/[0.06] overflow-hidden rounded-xl',
+            inset ? 'glass-inset' : 'glass',
+        )}
+    >
+        {children}
+    </div>
+);

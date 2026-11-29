@@ -56,7 +56,7 @@ export default () => {
                             />
                         </CopyOnClick>
                     </div>
-                    <pre css={tw`text-sm rounded font-mono bg-neutral-900 shadow-md px-4 py-3 overflow-x-auto`}>
+                    <pre css={tw`text-sm rounded font-mono bg-black/30 shadow-md px-4 py-3 overflow-x-auto`}>
                         {configuration}
                     </pre>
                 </div>

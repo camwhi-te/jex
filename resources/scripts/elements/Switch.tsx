@@ -13,7 +13,7 @@ const ToggleContainer = styled.div`
         ${tw`hidden`};
 
         &:checked + label {
-            ${tw`bg-primary-500 border-primary-700 shadow-none`};
+            ${tw`bg-theme-primary border-theme-primary shadow-none`};
         }
 
         &:checked + label:before {
@@ -22,7 +22,7 @@ const ToggleContainer = styled.div`
     }
 
     & > label {
-        ${tw`mb-0 block overflow-hidden cursor-pointer bg-neutral-400 border border-neutral-700 rounded-full h-6 shadow-inner transition-colors duration-150 ease-in-out`};
+        ${tw`mb-0 block overflow-hidden cursor-pointer bg-white/20 border border-white/10 rounded-full h-6 shadow-inner transition-colors duration-150 ease-in-out`};
 
         &::before {
             ${tw`absolute block bg-white border h-5 w-5 rounded-full shadow-md`};

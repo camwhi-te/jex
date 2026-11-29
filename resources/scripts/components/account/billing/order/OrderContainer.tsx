@@ -33,9 +33,9 @@ import { processFreeCheckoutSession } from '@/api/routes/account/billing/orders/
 import DiscountCodeDialog from './DiscountCodeDialog';
 import LimitBox from '@/elements/billing/LimitBox';
 import Money from '@/elements/billing/Money';
-import { hexToRgba } from '@/lib/helpers';
 import { BillingCycle, cycleSuffix, offersYearly, priceFor } from '@/lib/billing';
 import BillingCycleSelector from '@/elements/billing/BillingCycleSelector';
+import { colors, withAlpha } from '@/lib/theme';
 
 const StepHeader = ({
     step,
@@ -48,8 +48,6 @@ const StepHeader = ({
     title: ReactNode;
     description: ReactNode;
 }) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
         <div className={'flex items-start gap-4 mb-4'}>
             <div
@@ -57,7 +55,7 @@ const StepHeader = ({
                 style={
                     complete
                         ? { backgroundColor: colors.primary, color: '#fff' }
-                        : { backgroundColor: hexToRgba(colors.primary, 0.12), color: colors.primary }
+                        : { backgroundColor: withAlpha('primary', 0.12), color: colors.primary }
                 }
             >
                 {complete ? <FontAwesomeIcon icon={faCheck} className={'w-3.5 h-3.5'} /> : step}
@@ -175,7 +173,7 @@ export default () => {
                 </p>
             </div>
             <div className={'grid lg:grid-cols-8 gap-4 lg:gap-12'}>
-                <div className={'lg:border-r-4 border-gray-500 lg:col-span-2'}>
+                <div className={'lg:border-r-4 border-white/20 lg:col-span-2'}>
                     <p className={'text-2xl text-gray-300 my-4 font-bold'}>
                         Selected Plan
                         {product.icon && <img src={product.icon} className={'w-8 h-8 ml-2 inline-flex'} />}
@@ -186,11 +184,11 @@ export default () => {
                         <Money value={Number(finalPrice)} className={'mr-1'} accent />
                         <span className={'text-sm'}>{cycleSuffix(cycle)}</span>
                     </div>
-                    <div className={'h-0.5 my-4 bg-gray-600 mr-8 rounded-full'} />
+                    <div className={'h-0.5 my-4 bg-white/10 mr-8 rounded-full'} />
                     <LimitBox icon={faMicrochip} limit={<>{product.limits.cpu}% CPU</>} />
                     <LimitBox icon={faMemory} limit={<>{(product.limits.memory / 1024).toFixed(1)} GiB Memory</>} />
                     <LimitBox icon={faHdd} limit={<>{(product.limits.disk / 1024).toFixed(1)} GiB Disk</>} />
-                    <div className={'h-0.5 my-4 bg-gray-600 mr-8 rounded-full'} />
+                    <div className={'h-0.5 my-4 bg-white/10 mr-8 rounded-full'} />
                     <LimitBox icon={faArchive} limit={<>{product.limits.backup} Backup Slots</>} />
                     <LimitBox icon={faDatabase} limit={<>{product.limits.database} Database Slots</>} />
                     <LimitBox icon={faEthernet} limit={<>{product.limits.allocation} Network Ports</>} />
@@ -221,7 +219,7 @@ export default () => {
                                 ))}
                             </div>
                         </div>
-                        <div className={'h-px bg-gray-700 rounded-full'} />
+                        <div className={'h-px bg-white/5 rounded-full'} />
                         {showCycleStep && (
                             <>
                                 <div className={'my-10'}>
@@ -237,7 +235,7 @@ export default () => {
                                         setSelected={setBillingCycle}
                                     />
                                 </div>
-                                <div className={'h-px bg-gray-700 rounded-full'} />
+                                <div className={'h-px bg-white/5 rounded-full'} />
                             </>
                         )}
                         {needsEggSelection && (
@@ -268,7 +266,7 @@ export default () => {
                                         ))}
                                     </div>
                                 </div>
-                                <div className={'h-px bg-gray-700 rounded-full'} />
+                                <div className={'h-px bg-white/5 rounded-full'} />
                             </>
                         )}
                         {showVariablesStep && (
@@ -290,7 +288,7 @@ export default () => {
                                         ))}
                                     </div>
                                 </div>
-                                <div className={'h-px bg-gray-700 rounded-full'} />
+                                <div className={'h-px bg-white/5 rounded-full'} />
                             </>
                         )}
                         <div className={'my-10'}>
@@ -345,7 +343,7 @@ export default () => {
                                 </TitledGreyBox>
                             </div>
                         </div>
-                        <div className={'h-px bg-gray-700 rounded-full'} />
+                        <div className={'h-px bg-white/5 rounded-full'} />
                         {!termsAgreed || !privacyAgreed ? (
                             <Alert type={'warning'}>
                                 Please agree to the above legal documents before proceeding with your order.

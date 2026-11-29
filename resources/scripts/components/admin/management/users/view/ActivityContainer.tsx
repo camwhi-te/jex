@@ -48,7 +48,7 @@ export default () => {
             ) : !data?.items.length ? (
                 <p className={'text-center text-sm text-slate-400'}>No activity logs available for this user.</p>
             ) : (
-                <div className={'bg-slate-700'}>
+                <div className={'bg-white/5'}>
                     {data?.items.map(activity => (
                         <ActivityLogEntry key={activity.id} activity={activity}>
                             {typeof activity.properties.useragent === 'string' && (

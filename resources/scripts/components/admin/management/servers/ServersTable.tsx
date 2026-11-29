@@ -22,14 +22,13 @@ import { Button } from '@/elements/button';
 import Checkbox from '@/elements/inputs/Checkbox';
 import CopyOnClick from '@/elements/CopyOnClick';
 import useFlash from '@/plugins/useFlash';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 interface Props {
     filters?: Filters;
 }
 
 function ServersTable({ filters }: Props) {
-    const { colors } = useStoreState(state => state.theme.data!);
     const { clearFlashes, clearAndAddHttpError, addFlash } = useFlash();
 
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(ServersContext);
@@ -106,7 +105,7 @@ function ServersTable({ filters }: Props) {
         <AdminTable>
             <ContentWrapper onSearch={onSearch}>
                 {selected.length > 0 && (
-                    <div css={tw`flex flex-row items-center h-12 px-6 border-b border-neutral-500`}>
+                    <div css={tw`flex flex-row items-center h-12 px-6 border-b border-white/20`}>
                         <p css={tw`text-sm text-neutral-300 mr-4`}>{selected.length} selected</p>
 
                         <div css={tw`flex flex-row ml-auto gap-2`}>
@@ -185,7 +184,7 @@ function ServersTable({ filters }: Props) {
                                     !isValidating &&
                                     length > 0 &&
                                     servers.items.map(server => (
-                                        <tr key={server.id} css={tw`h-14 hover:bg-neutral-600`}>
+                                        <tr key={server.id} css={tw`h-14 hover:bg-white/5`}>
                                             <td css={tw`px-6 w-px`}>
                                                 <Checkbox
                                                     checked={selected.includes(server.id)}
@@ -194,7 +193,7 @@ function ServersTable({ filters }: Props) {
                                             </td>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={server.identifier}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {server.identifier}
                                                     </code>
                                                 </CopyOnClick>
@@ -214,7 +213,7 @@ function ServersTable({ filters }: Props) {
                                             <td css={tw`px-6 text-sm text-left whitespace-nowrap`}>
                                                 <NavLink
                                                     to={`/admin/users/${server.relations.user?.id}`}
-                                                    css={tw`text-primary-400 hover:text-primary-300`}
+                                                    css={tw`text-theme-primary hover:opacity-80`}
                                                 >
                                                     <div css={tw`text-sm text-neutral-200`}>
                                                         {server.relations.user?.email}

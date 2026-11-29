@@ -28,7 +28,7 @@ const Container = styled.div`
 `;
 
 const Detail = ({ label, children }: { label: string; children: ReactNode }) => (
-    <div css={tw`flex justify-between items-baseline gap-4 py-3 border-b border-neutral-700 last:border-b-0`}>
+    <div css={tw`flex justify-between items-baseline gap-4 py-3 border-b border-white/10 last:border-b-0`}>
         <p css={tw`text-xs text-gray-400 uppercase whitespace-nowrap`}>{label}</p>
         <div css={tw`text-sm text-right break-words min-w-0`}>{children}</div>
     </div>

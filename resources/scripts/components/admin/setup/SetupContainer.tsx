@@ -1,5 +1,4 @@
 import { Button } from '@/elements/button';
-import { useStoreState } from '@/state/hooks';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight, faCheckCircle, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useEffect, useState } from 'react';
@@ -10,7 +9,6 @@ import { finishSetup } from '@/api/setup';
 
 export default () => {
     const [stage, setStage] = useState<number>(1);
-    const { primary } = useStoreState(s => s.theme.data!.colors);
     const [fadeIn, setFadeIn] = useState(false);
 
     useEffect(() => {
@@ -33,7 +31,7 @@ export default () => {
                 {stage === 1 && (
                     <div>
                         <h1 className={'text-5xl lg:text-8xl'}>
-                            Welcome to <span style={{ color: primary }}>Jexactyl</span>
+                            Welcome to <span className={'text-theme-primary'}>Jexactyl</span>
                         </h1>
                         <p className={'italic text-gray-400 text-center'}>
                             It&apos;s great to have you here. Let&apos;s get started.
@@ -41,12 +39,12 @@ export default () => {
                     </div>
                 )}
                 {stage === 2 && <MigrationChecker />}
-                {stage === 3 && <ThemeSelect defaultColor={primary} />}
+                {stage === 3 && <ThemeSelect />}
                 {stage === 4 && <ModeSelection />}
                 {stage === 5 && (
                     <div>
                         <h1 className={'text-5xl lg:text-8xl'}>
-                            Thanks for choosing <span style={{ color: primary }}>Jexactyl</span>
+                            Thanks for choosing <span className={'text-theme-primary'}>Jexactyl</span>
                         </h1>
                         <p className={'italic text-gray-400 text-center'}>
                             Your instance has been configured and is ready for use.

@@ -114,7 +114,7 @@ function OrderTable({ server_id }: { server_id?: number }) {
                                         <TableRow key={order.id}>
                                             <td className={`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={order.id}>
-                                                    <code className={`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code className={`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {order.id}
                                                     </code>
                                                 </CopyOnClick>

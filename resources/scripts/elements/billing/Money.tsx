@@ -1,4 +1,5 @@
 import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 interface Props {
     value: number;
@@ -9,8 +10,6 @@ interface Props {
 
 export default ({ value, suffix, className, accent }: Props) => {
     const settings = useStoreState(s => s.everest.data!.billing);
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
         <span className={className} style={accent ? { color: colors.primary } : undefined}>
             {settings.currency.symbol}

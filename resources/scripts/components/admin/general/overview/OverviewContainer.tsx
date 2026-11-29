@@ -30,6 +30,7 @@ import { Link } from 'react-router-dom';
 import { Alert } from '@/elements/alert';
 import getMetrics, { MetricData } from '@/api/routes/admin/getMetrics';
 import getVersion, { VersionData } from '@/api/routes/admin/getVersion';
+import { colors } from '@/lib/theme';
 
 interface SuggestionProps {
     icon: IconDefinition;
@@ -41,15 +42,13 @@ interface SuggestionProps {
 
 const Code = ({ children }: { children: ReactNode }) => {
     return (
-        <code css={tw`text-sm font-mono bg-neutral-900 rounded`} style={{ padding: '2px 6px' }}>
+        <code css={tw`text-sm font-mono bg-black/30 rounded`} style={{ padding: '2px 6px' }}>
             {children}
         </code>
     );
 };
 
 const SuggestionCard = ({ icon, title, description, link, action }: SuggestionProps) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
         <div className={'bg-black/25 p-3 lg:p-6 rounded-lg'}>
             <h1 className={'text-xl font-semibold mb-2'}>
@@ -73,8 +72,6 @@ interface StatProps {
 }
 
 const StatCard = ({ icon, title, value, subtext }: StatProps) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
         <div className={'bg-black/25 p-3 lg:p-4 rounded-lg'}>
             <p className={'text-sm text-gray-400'}>

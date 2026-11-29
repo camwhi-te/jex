@@ -76,7 +76,7 @@ function InternalForm() {
                 <div className="grid grid-cols-1 gap-y-6 col-span-2 md:col-span-1">
                     <BaseSettingsBox>
                         <NodeSelect node={node} setNode={setNode} />
-                        <div className="xl:col-span-2 bg-neutral-800 border border-neutral-900 shadow-inner p-4 rounded">
+                        <div className="xl:col-span-2 bg-black/20 border border-white/5 shadow-inner p-4 rounded">
                             <FormikSwitch
                                 name={'startOnCompletion'}
                                 label={'Start after installation'}
@@ -132,7 +132,7 @@ function InternalForm() {
                         ))}
                 </div>
 
-                <div className="bg-neutral-700 rounded shadow-md px-4 py-3 col-span-2">
+                <div className="bg-white/5 rounded shadow-md px-4 py-3 col-span-2">
                     <div className="flex flex-row">
                         <Button type="submit" className="ml-auto" disabled={isSubmitting || !isValid}>
                             Create Server

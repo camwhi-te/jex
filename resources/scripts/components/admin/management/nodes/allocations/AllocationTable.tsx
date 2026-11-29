@@ -20,7 +20,7 @@ import AdminTable, {
 import DeleteAllocationButton from '@admin/management/nodes/allocations/DeleteAllocationButton';
 import CopyOnClick from '@/elements/CopyOnClick';
 import useFlash from '@/plugins/useFlash';
-import { useStoreState } from '@/state/hooks';
+import { colors } from '@/lib/theme';
 
 interface Props {
     nodeId: number;
@@ -28,7 +28,6 @@ interface Props {
 }
 
 function AllocationsTable({ nodeId, filters }: Props) {
-    const { colors } = useStoreState(state => state.theme.data!);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
 
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(AllocationsContext);
@@ -84,10 +83,10 @@ function AllocationsTable({ nodeId, filters }: Props) {
                                     !isValidating &&
                                     length > 0 &&
                                     allocations.items.map(allocation => (
-                                        <tr key={allocation.id} css={tw`h-10 hover:bg-neutral-600`}>
+                                        <tr key={allocation.id} css={tw`h-10 hover:bg-white/5`}>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={allocation.ip}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {allocation.ip}
                                                     </code>
                                                 </CopyOnClick>
@@ -96,7 +95,7 @@ function AllocationsTable({ nodeId, filters }: Props) {
                                             {allocation.alias !== null ? (
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     <CopyOnClick text={allocation.alias}>
-                                                        <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                        <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                             {allocation.alias}
                                                         </code>
                                                     </CopyOnClick>
@@ -107,7 +106,7 @@ function AllocationsTable({ nodeId, filters }: Props) {
 
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={allocation.port}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {allocation.port}
                                                     </code>
                                                 </CopyOnClick>

@@ -84,7 +84,7 @@ export default () => {
                                 logs.map(log => (
                                     <TableRow key={log.name}>
                                         <td className={'px-6 py-4 text-sm text-neutral-200 text-left'}>
-                                            <code className={'font-mono bg-neutral-900 rounded py-1 px-2'}>
+                                            <code className={'font-mono bg-black/30 rounded py-1 px-2'}>
                                                 {log.name}
                                             </code>
                                         </td>

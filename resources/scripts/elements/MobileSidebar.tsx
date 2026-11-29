@@ -1,8 +1,8 @@
 import { ElementType, ReactNode, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { useStoreState } from '@/state/hooks';
 import { HomeIcon } from '@heroicons/react/outline';
 import { withSubComponents } from '@/lib/helpers';
+import { colors } from '@/lib/theme';
 
 const MobileSidebar = ({ children }: { children: ReactNode[] }) => {
     return (
@@ -28,8 +28,6 @@ const Link = ({
     end?: boolean;
 }) => {
     const [active, setActive] = useState<boolean>(false);
-    const { colors } = useStoreState(s => s.theme.data!);
-
     return (
         <NavLink
             to={linkTo}
@@ -48,7 +46,6 @@ const Link = ({
 };
 
 const Home = () => {
-    const { colors } = useStoreState(s => s.theme.data!);
     return (
         <>
             <NavLink to={'/'} className={'active:scale-90 transition-transform duration-200'}>

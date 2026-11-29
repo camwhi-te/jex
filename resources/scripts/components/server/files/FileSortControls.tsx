@@ -5,7 +5,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSortAmountDown, faSortAmountUp, faSearch } from '@fortawesome/free-solid-svg-icons';
 import type { SortField } from '@/state/server/files';
 import { Button } from '@/elements/button/index';
-import { useStoreState } from '@/state/hooks';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import Input from '@/elements/Input';
 
@@ -17,7 +16,6 @@ const sortOptions: Array<{ value: SortField; label: string; tooltip: string }> =
 ];
 
 const FileSortControls = () => {
-    const { colors } = useStoreState(state => state.theme.data!);
     const sortField = ServerContext.useStoreState(state => state.files.sortField);
     const sortDirection = ServerContext.useStoreState(state => state.files.sortDirection);
     const searchTerm = ServerContext.useStoreState(state => state.files.searchTerm);
@@ -50,11 +48,6 @@ const FileSortControls = () => {
                                 }
                                 onClick={() => handleSortFieldChange(option.value)}
                                 css={tw`px-3 py-1.5 text-xs transition-all duration-150`}
-                                style={
-                                    sortField === option.value
-                                        ? { backgroundColor: colors.primary }
-                                        : { backgroundColor: colors.secondary }
-                                }
                             >
                                 {option.label}
                                 {sortField === option.value && (

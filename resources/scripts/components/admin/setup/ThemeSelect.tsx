@@ -1,6 +1,7 @@
 import { updateColors } from '@/api/routes/admin/theme';
 import useStatus from '@/plugins/useStatus';
-import { useStoreActions, useStoreState } from '@/state/hooks';
+import { useState } from 'react';
+import { applyColor, resolveColor } from '@/lib/theme';
 import AdminBox from '@/elements/AdminBox';
 import { faCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -17,23 +18,17 @@ const colorOptions = [
     { hex: '#5e6472', name: 'Plain Grey' },
 ];
 
-export default ({ defaultColor }: { defaultColor: string }) => {
+export default () => {
     const { status, setStatus } = useStatus();
-    const theme = useStoreState(state => state.theme.data!);
-    const setTheme = useStoreActions(actions => actions.theme.setTheme);
+    const [selected, setSelected] = useState(() => resolveColor('primary').toLowerCase());
 
     const changeColor = (hex: string) => {
         setStatus('loading');
 
         updateColors('primary', hex).then(() => {
             setStatus('success');
-            setTheme({
-                ...theme,
-                colors: {
-                    ...theme.colors,
-                    primary: hex,
-                },
-            });
+            setSelected(hex.toLowerCase());
+            applyColor('primary', hex);
         });
     };
 
@@ -65,7 +60,7 @@ export default ({ defaultColor }: { defaultColor: string }) => {
                                 size={'3x'}
                                 className={'hover:brightness-125 transition duration-300'}
                             />
-                            {defaultColor === option.hex && (
+                            {selected === option.hex.toLowerCase() && (
                                 <div className={'absolute top-[10px] right-[27px]'}>
                                     <CheckCircleIcon className={'w-7'} />
                                 </div>

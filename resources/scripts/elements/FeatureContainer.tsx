@@ -1,8 +1,8 @@
-import { useStoreState } from '@/state/hooks';
 import { ReactElement, ReactNode } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
+import { colors } from '@/lib/theme';
 
 interface Props {
     image: ReactElement;
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export default ({ image, icon, title, children, noHeight }: Props) => {
-    const primary = useStoreState(state => state.theme.data!.colors.primary);
+    const primary = colors.primary;
 
     return (
         <div className={classNames(!noHeight && 'h-[80vh]', 'grid lg:grid-cols-2 gap-4 lg:gap-12 my-auto max-w-7xl')}>

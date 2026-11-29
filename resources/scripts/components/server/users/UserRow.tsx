@@ -21,7 +21,7 @@ export default ({ subuser }: Props) => {
     return (
         <GreyRowBox css={tw`mb-2`}>
             <EditSubuserModal subuser={subuser} visible={visible} onModalDismissed={() => setVisible(false)} />
-            <div css={tw`w-10 h-10 rounded-full border-2 border-neutral-800 overflow-hidden hidden md:block`}>
+            <div css={tw`w-10 h-10 rounded-full border-2 border-white/5 overflow-hidden hidden md:block`}>
                 <Avatar name={subuser.uuid} />
             </div>
             <div css={tw`ml-4 flex-1 overflow-hidden`}>

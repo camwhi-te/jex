@@ -78,27 +78,27 @@ export default ({ color }: { color: string }) => (
             fill="#3f3d56"
         />
         <rect x="83.53871" y="60.77124" width="44" height="5" fill="#fff" />
-        <circle cx="185.53871" cy="63.77124" r="3" fill={color} />
-        <circle cx="195.53871" cy="63.77124" r="3" fill={color} />
-        <circle cx="205.53871" cy="63.77124" r="3" fill={color} />
+        <circle cx="185.53871" cy="63.77124" r="3" style={{ fill: color }} />
+        <circle cx="195.53871" cy="63.77124" r="3" style={{ fill: color }} />
+        <circle cx="205.53871" cy="63.77124" r="3" style={{ fill: color }} />
         <path
             d="M479.79658,402.15406h-166a5.0058,5.0058,0,0,1-5-5v-56a5.00581,5.00581,0,0,1,5-5h166a5.00573,5.00573,0,0,1,5,5v56A5.00573,5.00573,0,0,1,479.79658,402.15406Z"
             transform="translate(-251.25787 -219.38283)"
             fill="#3f3d56"
         />
         <rect x="83.53871" y="131.77124" width="44" height="5" fill="#fff" />
-        <circle cx="185.53871" cy="134.77124" r="3" fill={color} />
-        <circle cx="195.53871" cy="134.77124" r="3" fill={color} />
-        <circle cx="205.53871" cy="134.77124" r="3" fill={color} />
+        <circle cx="185.53871" cy="134.77124" r="3" style={{ fill: color }} />
+        <circle cx="195.53871" cy="134.77124" r="3" style={{ fill: color }} />
+        <circle cx="205.53871" cy="134.77124" r="3" style={{ fill: color }} />
         <path
             d="M479.79658,473.15406h-166a5.0058,5.0058,0,0,1-5-5v-56a5.00581,5.00581,0,0,1,5-5h166a5.00573,5.00573,0,0,1,5,5v56A5.00573,5.00573,0,0,1,479.79658,473.15406Z"
             transform="translate(-251.25787 -219.38283)"
             fill="#3f3d56"
         />
         <rect x="83.53871" y="202.77124" width="44" height="5" fill="#fff" />
-        <circle cx="185.53871" cy="205.77124" r="3" fill={color} />
-        <circle cx="195.53871" cy="205.77124" r="3" fill={color} />
-        <circle cx="205.53871" cy="205.77124" r="3" fill={color} />
+        <circle cx="185.53871" cy="205.77124" r="3" style={{ fill: color }} />
+        <circle cx="195.53871" cy="205.77124" r="3" style={{ fill: color }} />
+        <circle cx="205.53871" cy="205.77124" r="3" style={{ fill: color }} />
         <polygon points="168 297.234 0 297.234 0 231 2 231 2 295.234 168 295.234 168 297.234" fill="#ccc" />
         <polygon points="105 0 273 0 273 66.234 271 66.234 271 2 105 2 105 0" fill="#ccc" />
     </svg>

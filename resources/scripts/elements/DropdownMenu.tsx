@@ -90,7 +90,8 @@ class DropdownMenu extends PureComponent<Props, State> {
                             this.setState({ visible: false });
                         }}
                         style={{ width: '12rem' }}
-                        css={tw`absolute bg-white/95 backdrop-blur-md p-2 rounded-xl border border-neutral-700/50 shadow-xl text-neutral-500 z-50`}
+                        className={'glass-popover'}
+                        css={tw`absolute p-2 rounded-xl text-neutral-200 z-50`}
                     >
                         {this.props.children}
                     </div>

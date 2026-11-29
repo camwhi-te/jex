@@ -22,7 +22,6 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import Label from '@/elements/Label';
 import type { ApplicationStore } from '@/state';
 import { WithRelationships } from '@/api/routes/admin';
-import { useStoreState } from '@/state/hooks';
 import { faLayerGroup } from '@fortawesome/free-solid-svg-icons';
 
 function ServerStartupLineContainer({ egg, server }: { egg?: Egg; server: Server }) {
@@ -93,7 +92,7 @@ export function ServerServiceContainer({
                 <EggSelect nestId={nestId} selectedEggId={selectedEggId} onEggSelect={setEgg} />
             </div>
             {!noToggle && (
-                <div className="bg-neutral-800 border border-neutral-900 shadow-inner p-4 rounded">
+                <div className="bg-black/20 border border-white/5 shadow-inner p-4 rounded">
                     <FormikSwitch name={'skipScripts'} label={'Skip Egg Install Script'} description={'Soon™'} />
                 </div>
             )}
@@ -166,8 +165,6 @@ function ServerStartupForm({
         values: { environment },
     } = useFormikContext<Values>();
 
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
-
     return (
         <Form>
             <div className="flex flex-col mb-16">
@@ -202,7 +199,7 @@ function ServerStartupForm({
                         ))}
                 </div>
 
-                <div className="rounded shadow-md py-2 pr-6 mt-6" style={{ backgroundColor: secondary }}>
+                <div className="glass rounded shadow-md py-2 pr-6 mt-6">
                     <div className="flex flex-row">
                         <Button type="submit" className="ml-auto" disabled={isSubmitting || !isValid}>
                             Save Changes

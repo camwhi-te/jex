@@ -1,7 +1,6 @@
 import { lazy } from 'react';
 import '@/assets/tailwind.css';
 import { store } from '@/state';
-import { SiteTheme } from '@/state/theme';
 import { StoreProvider } from 'easy-peasy';
 import { AdminContext } from '@/state/admin';
 import { ServerContext } from '@/state/server';
@@ -24,7 +23,6 @@ const SetupContainer = lazy(() => import('./admin/setup/SetupContainer'));
 
 interface ExtendedWindow extends Window {
     SiteConfiguration?: SiteSettings;
-    ThemeConfiguration?: SiteTheme;
     EverestConfiguration?: EverestSettings;
     PterodactylUser?: {
         uuid: string;
@@ -45,7 +43,7 @@ interface ExtendedWindow extends Window {
 }
 
 function App() {
-    const { PterodactylUser, SiteConfiguration, EverestConfiguration, ThemeConfiguration } = window as ExtendedWindow;
+    const { PterodactylUser, SiteConfiguration, EverestConfiguration } = window as ExtendedWindow;
 
     if (PterodactylUser && !store.getState().user.data) {
         store.getActions().user.setUserData({
@@ -70,10 +68,6 @@ function App() {
         store.getActions().settings.setSettings(SiteConfiguration!);
     }
 
-    if (!store.getState().theme.data) {
-        store.getActions().theme.setTheme(ThemeConfiguration!);
-    }
-
     if (!store.getState().everest.data) {
         store.getActions().everest.setEverest(EverestConfiguration!);
     }
@@ -90,8 +84,8 @@ function App() {
 
     return (
         <>
-            <GlobalStylesheet />
             <StoreProvider store={store}>
+                <GlobalStylesheet />
                 <ProgressBar />
                 {PterodactylUser?.root_admin && !SiteConfiguration?.setup ? (
                     <Spinner.Suspense>

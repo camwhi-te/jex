@@ -13,7 +13,6 @@ import FeatureLimitsBox from '@admin/management/servers/settings/FeatureLimitsBo
 import NetworkingBox from '@admin/management/servers/settings/NetworkingBox';
 import ServerResourceBox from '@admin/management/servers/settings/ServerResourceBox';
 import { Button } from '@/elements/button';
-import { useStoreState } from '@/state/hooks';
 import TitledGreyBox from '@/elements/TitledGreyBox';
 import { faLayerGroup } from '@fortawesome/free-solid-svg-icons';
 import { useEffect, useState } from 'react';
@@ -26,7 +25,6 @@ import { NavLink } from 'react-router-dom';
 export default () => {
     const [node, setNode] = useState<Node | undefined>();
     const { data: server } = useServerFromRoute();
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
     const { clearFlashes, clearAndAddHttpError } = useStoreActions(actions => actions.flashes);
 
     if (!server) return null;
@@ -102,10 +100,7 @@ export default () => {
                                 )}
                             </TitledGreyBox>
 
-                            <div
-                                style={{ backgroundColor: secondary }}
-                                css={tw`rounded shadow-md px-4 xl:px-5 py-4 mt-6`}
-                            >
+                            <div className={'glass'} css={tw`rounded-xl px-4 xl:px-5 py-4 mt-6`}>
                                 <div css={tw`flex flex-row`}>
                                     <ServerDeleteButton />
 

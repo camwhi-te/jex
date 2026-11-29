@@ -13,18 +13,17 @@ import CopyOnClick from '@/elements/CopyOnClick';
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import { NavLink, useParams } from 'react-router-dom';
 import tw from 'twin.macro';
-import { useStoreState } from '@/state/hooks';
 import { useContext, useEffect } from 'react';
 import useFlash from '@/plugins/useFlash';
 import { ShoppingBagIcon } from '@heroicons/react/outline';
 import { ProductContext, useGetProducts } from '@/api/routes/admin/billing';
 import { ProductFilters } from '@/api/routes/admin/billing';
+import { colors } from '@/lib/theme';
 
 function ProductTable() {
     const params = useParams<'id'>();
     const { data: products, error } = useGetProducts(Number(params.id));
     const { clearFlashes, clearAndAddHttpError } = useFlash();
-    const { colors } = useStoreState(state => state.theme.data!);
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(ProductContext);
 
     useEffect(() => {
@@ -87,7 +86,7 @@ function ProductTable() {
                                             </td>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 <CopyOnClick text={product.id}>
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                         {product.id}
                                                     </code>
                                                 </CopyOnClick>
@@ -104,11 +103,11 @@ function ProductTable() {
                                                 </NavLink>
                                             </td>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
+                                                <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
                                                     ${product.price.toFixed(2)} / monthly
                                                 </code>
                                                 {product.yearlyPrice !== null && (
-                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2 ml-2`}>
+                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2 ml-2`}>
                                                         ${product.yearlyPrice.toFixed(2)} / yearly
                                                     </code>
                                                 )}

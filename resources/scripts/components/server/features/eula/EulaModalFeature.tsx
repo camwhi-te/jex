@@ -70,7 +70,7 @@ const EulaModalFeature = () => {
                 By pressing {'"I Accept"'} below you are indicating your agreement to the&nbsp;
                 <a
                     target={'_blank'}
-                    css={tw`text-primary-300 underline transition-colors duration-150 hover:text-primary-400`}
+                    css={tw`text-theme-primary underline transition-opacity duration-150 hover:opacity-80`}
                     rel={'noreferrer noopener'}
                     href="https://account.mojang.com/documents/minecraft_eula"
                 >

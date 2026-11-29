@@ -25,7 +25,6 @@ export const statusToColor = (status: string): string => {
 
 export default () => {
     const { email } = useStoreState(state => state.user.data!);
-    const { colors } = useStoreState(state => state.theme.data!);
     const { data: ticket, error, isLoading } = useTicketFromRoute();
     const { clearAndAddHttpError } = useFlashKey('account:tickets');
 
@@ -60,12 +59,8 @@ export default () => {
                                     {ticket.relationships.messages
                                         .map(message => (
                                             <div key={message.id} className={'mb-4'}>
-                                                <div
-                                                    key={message.id}
-                                                    style={{ backgroundColor: colors.headers }}
-                                                    className={'flex p-4 rounded-lg'}
-                                                >
-                                                    <p className={'mr-2 font-semibold text-primary-400'}>
+                                                <div key={message.id} className={'glass-header flex p-4 rounded-lg'}>
+                                                    <p className={'mr-2 font-semibold text-theme-primary'}>
                                                         {message.author.email === email
                                                             ? 'You'
                                                             : 'Support - Administrator'}

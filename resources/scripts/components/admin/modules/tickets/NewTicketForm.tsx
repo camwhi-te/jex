@@ -13,7 +13,6 @@ import AdminBox from '@/elements/AdminBox';
 import { object, string, number } from 'yup';
 import { faTicket } from '@fortawesome/free-solid-svg-icons';
 import UserSelect from './UserSelect';
-import { useStoreState } from '@/state/hooks';
 import Select from '@/elements/Select';
 import Label from '@/elements/Label';
 import { createTicket, Values } from '@/api/routes/admin/tickets';
@@ -31,7 +30,6 @@ export default () => {
     const { clearFlashes, clearAndAddHttpError } = useStoreActions(
         (actions: Actions<ApplicationStore>) => actions.flashes,
     );
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
 
     const submit = (values: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes('ticket:create');
@@ -109,7 +107,7 @@ export default () => {
                                         </div>
                                     </FieldRow>
                                 </AdminBox>
-                                <div css={tw`rounded shadow-md mt-4 py-2 pr-6`} style={{ backgroundColor: secondary }}>
+                                <div className={'glass'} css={tw`rounded-xl mt-4 py-2 pr-6`}>
                                     <div css={tw`flex flex-row`}>
                                         <Button type={'submit'} css={tw`ml-auto`} disabled={isSubmitting || !isValid}>
                                             Create

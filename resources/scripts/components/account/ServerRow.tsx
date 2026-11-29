@@ -18,7 +18,6 @@ import {
 import { Link } from 'react-router-dom';
 import { ServerPowerState, ServerStats, type Server } from '@definitions/server';
 import { getServerResourceUsage } from '@/api/routes/server';
-import { useStoreState } from '@/state/hooks';
 import classNames from 'classnames';
 import { removeServerFromGroup } from '@/api/routes/server/groups';
 import { type ServerGroup } from '@definitions/server';
@@ -142,7 +141,6 @@ export default ({
 }) => {
     const { clearFlashes, addFlash, clearAndAddHttpError } = useFlash();
     const [stats, setStats] = useState<ServerStats>();
-    const colors = useStoreState(state => state.theme.data!.colors);
     const interval = useRef<Timer>(null) as React.MutableRefObject<Timer>;
     const [isSuspended, setIsSuspended] = useState(server.status === 'suspended');
     const [removed, setRemoved] = useState(false);
@@ -193,14 +191,7 @@ export default ({
     const hasGroup = group && group.id === server.groupId && !removed;
 
     return (
-        <div
-            className={classNames(
-                'group relative w-full my-2 rounded-xl border transition-all duration-300',
-                'hover:border-white/15 hover:shadow-lg hover:shadow-black/30',
-                'border-white/5',
-            )}
-            style={{ backgroundColor: colors.sidebar }}
-        >
+        <div className={classNames('glass-row glass-hover group relative w-full my-2 rounded-xl')}>
             {/* Top accent line matching server status */}
             <div
                 className={classNames(
@@ -287,7 +278,7 @@ export default ({
                                 <button
                                     onClick={() => setOpen({ open: 'add', serverId: server.uuid })}
                                     className={
-                                        'hidden xl:inline-flex items-center gap-1 text-xs text-gray-600 hover:text-gray-300 border border-dashed border-gray-700 hover:border-gray-500 rounded-full px-2 py-0.5 transition-all duration-200 hover:bg-white/5'
+                                        'hidden xl:inline-flex items-center gap-1 text-xs text-gray-600 hover:text-gray-300 border border-dashed border-white/10 hover:border-white/20 rounded-full px-2 py-0.5 transition-all duration-200 hover:bg-white/5'
                                     }
                                 >
                                     <FontAwesomeIcon icon={faPlus} size={'xs'} />

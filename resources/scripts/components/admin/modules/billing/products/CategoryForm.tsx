@@ -12,7 +12,6 @@ import AdminBox from '@/elements/AdminBox';
 import { createCategory, updateCategory } from '@/api/routes/admin/billing';
 import { object, string, boolean, number } from 'yup';
 import { faLayerGroup, faShoppingBasket } from '@fortawesome/free-solid-svg-icons';
-import { useStoreState } from '@/state/hooks';
 import Label from '@/elements/Label';
 import { Dispatch, SetStateAction, useState } from 'react';
 import CategoryNestEggSelect from './CategoryNestEggSelect';
@@ -30,7 +29,6 @@ interface Props {
 
 function InternalForm({ category, visible, setVisible }: Props) {
     const { isSubmitting } = useFormikContext<CategoryValues>();
-    const { secondary } = useStoreState(state => state.theme.data!.colors);
 
     return (
         <Form>
@@ -95,7 +93,7 @@ function InternalForm({ category, visible, setVisible }: Props) {
                     <AdminBox title={'Service Configuration'} icon={faLayerGroup} isLoading={isSubmitting}>
                         <CategoryNestEggSelect />
                     </AdminBox>
-                    <div css={tw`rounded shadow-md mt-4 py-2 pr-6`} style={{ backgroundColor: secondary }}>
+                    <div className={'glass'} css={tw`rounded-xl mt-4 py-2 pr-6`}>
                         <div css={tw`text-right`}>
                             {category && <CategoryDeleteButton category={category} />}
                             <Button type={'submit'} css={tw`ml-4`}>

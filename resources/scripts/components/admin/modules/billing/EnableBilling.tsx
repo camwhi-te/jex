@@ -1,11 +1,11 @@
-import { useStoreState } from '@/state/hooks';
 import FeatureContainer from '@/elements/FeatureContainer';
 import BillingSvg from '@/assets/images/themed/BillingSvg';
 import { faMoneyBillWave } from '@fortawesome/free-solid-svg-icons';
 import ToggleFeatureButton from '@admin/modules/billing/ToggleFeatureButton';
+import { colors } from '@/lib/theme';
 
 export default () => {
-    const primary = useStoreState(state => state.theme.data!.colors.primary);
+    const primary = colors.primary;
 
     return (
         <FeatureContainer image={<BillingSvg color={primary} />} icon={faMoneyBillWave} title={'Billing System'}>

@@ -7,7 +7,7 @@ import { DesktopComputerIcon, XCircleIcon } from '@heroicons/react/solid';
 import Spinner from '@/elements/Spinner';
 import { styles as btnStyles } from '@/elements/button/index';
 import classNames from 'classnames';
-import ActivityLogEntry from '@/elements/activity/ActivityLogEntry';
+import ActivityLogEntry, { ActivityLogList } from '@/elements/activity/ActivityLogEntry';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import useLocationHash from '@/plugins/useLocationHash';
 
@@ -43,8 +43,12 @@ export default () => {
             )}
             {!data && isValidating ? (
                 <Spinner centered />
+            ) : !data?.items.length ? (
+                <p className={'py-6 text-center text-sm text-neutral-400'}>
+                    No account activity has been recorded yet.
+                </p>
             ) : (
-                <div className={'bg-slate-700'}>
+                <ActivityLogList inset>
                     {data?.items.map(activity => (
                         <ActivityLogEntry key={activity.id} activity={activity}>
                             {typeof activity.properties.useragent === 'string' && (
@@ -56,7 +60,7 @@ export default () => {
                             )}
                         </ActivityLogEntry>
                     ))}
-                </div>
+                </ActivityLogList>
             )}
             {data && (
                 <PaginationFooter

@@ -13,7 +13,6 @@ import { join } from 'pathe';
 import { bytesToString } from '@/lib/formatters';
 import styles from './style.module.css';
 import { FileObject } from '@definitions/server';
-import { useStoreState } from '@/state/hooks';
 import classNames from 'classnames';
 import { encodePathSegments } from '@/lib/helpers';
 
@@ -35,12 +34,9 @@ function Clickable({ file, children }: { file: FileObject; children: ReactNode }
     );
 }
 const FileObjectRow = ({ file }: { file: FileObject }) => {
-    const { colors } = useStoreState(state => state.theme.data!);
-
     return (
         <div
-            className={classNames(styles.file_row, 'hover:brightness-125')}
-            style={{ backgroundColor: colors.secondary }}
+            className={classNames(styles.file_row, 'glass-row hover:brightness-125')}
             key={file.name}
             onContextMenu={e => {
                 e.preventDefault();

@@ -3,7 +3,7 @@ import { useActivityLogs } from '@/api/routes/server/activity';
 import { useFlashKey } from '@/plugins/useFlash';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import Spinner from '@/elements/Spinner';
-import ActivityLogEntry from '@/elements/activity/ActivityLogEntry';
+import ActivityLogEntry, { ActivityLogList } from '@/elements/activity/ActivityLogEntry';
 import PaginationFooter from '@/elements/table/PaginationFooter';
 import { ActivityLogFilters } from '@/api/routes/account/activity';
 import { Link } from 'react-router-dom';
@@ -52,15 +52,17 @@ export default () => {
             {!data && isValidating ? (
                 <Spinner centered />
             ) : !data?.items.length ? (
-                <p className={'text-center text-sm text-slate-400'}>No activity logs available for this server.</p>
+                <div className={'glass rounded-xl py-10 text-center text-sm text-neutral-400'}>
+                    No activity logs available for this server.
+                </div>
             ) : (
-                <div className={'bg-slate-700'}>
+                <ActivityLogList>
                     {data?.items.map(activity => (
                         <ActivityLogEntry key={activity.id} activity={activity}>
                             <span />
                         </ActivityLogEntry>
                     ))}
-                </div>
+                </ActivityLogList>
             )}
             {data && (
                 <PaginationFooter

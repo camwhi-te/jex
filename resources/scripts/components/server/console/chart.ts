@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { deepmerge, deepmergeCustom } from 'deepmerge-ts';
 import { theme } from 'twin.macro';
 import { hexToRgba } from '@/lib/helpers';
-import { useStoreState } from '@/state/hooks';
+import { resolveColor } from '@/lib/theme';
 
 ChartJS.register(LineElement, PointElement, Filler, LinearScale);
 
@@ -80,7 +80,8 @@ type ChartDatasetCallback = (value: ChartDataset<'line'>, index: number) => Char
 
 function getEmptyData(label: string, sets = 1, callback?: ChartDatasetCallback | undefined): ChartData<'line'> {
     const next = callback || (value => value);
-    const { primary } = useStoreState(state => state.theme.data!.colors);
+    // Chart.js paints to a canvas, which can't resolve CSS variables.
+    const primary = resolveColor('primary');
 
     return {
         labels: Array(20)

@@ -4,13 +4,11 @@ import { getEvents, sendTestEvent, toggleEventStatus } from '@/api/routes/admin/
 import { WebhookEvent } from '@definitions/admin';
 import EventsTable from './EventsTable';
 import { Button } from '@/elements/button';
-import { useStoreState } from '@/state/hooks';
 import useFlash from '@/plugins/useFlash';
 import Input from '@/elements/Input';
 import WebhookSettings from '../WebhookSettings';
 
 export default () => {
-    const { colors } = useStoreState(s => s.theme.data!);
     const [events, setEvents] = useState<WebhookEvent[]>();
     const [filteredEvents, setFilteredEvents] = useState<WebhookEvent[]>();
     const [searchTerm, setSearchTerm] = useState<string>('');
@@ -68,7 +66,7 @@ export default () => {
                     onChange={e => handleSearch(e.target.value)}
                 />
                 <div className={'flex justify-end'}>
-                    <div className={'p-2 w-fit rounded-lg space-x-3'} style={{ background: colors.secondary }}>
+                    <div className={'glass p-2 w-fit rounded-lg space-x-3'}>
                         <Button.Text onClick={doTest} variant={Button.Variants.Secondary}>
                             Send Test
                         </Button.Text>

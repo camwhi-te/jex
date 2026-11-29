@@ -25,14 +25,13 @@ import { type ServerGroup } from '@definitions/server';
 import ServerGroupDialog, { VisibleDialog } from '@account/groups/ServerGroupDialog';
 import ActivityLogContainer from './activity/ActivityLogContainer';
 import classNames from 'classnames';
+import { colors } from '@/lib/theme';
 
 export default () => {
     const { search } = useLocation();
     const defaultPage = Number(new URLSearchParams(search).get('page') || '1');
 
     const [open, setOpen] = useState<VisibleDialog>({ open: 'none', serverId: undefined });
-    const colors = useStoreState(state => state.theme.data!.colors);
-
     const [groups, setGroups] = useState<ServerGroup[]>([]);
     const [page, setPage] = useState(!isNaN(defaultPage) && defaultPage > 0 ? defaultPage : 1);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
@@ -150,7 +149,7 @@ export default () => {
                                         </>
                                     ))
                                 ) : (
-                                    <div className={'w-full'} style={{ backgroundColor: colors.secondary }}>
+                                    <div className={'glass w-full rounded-xl'}>
                                         <div className={'px-6 py-4 text-gray-300'}>
                                             <div css={tw`flex justify-center`}>
                                                 <div css={tw`w-full sm:w-3/4 md:w-1/2 rounded-lg text-center relative`}>

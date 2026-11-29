@@ -154,7 +154,7 @@ export default () => {
                     </Form>
                 )}
             </Formik>
-            <div className={'border-2 border-gray-700 rounded-full my-12'} />
+            <div className={'border-2 border-white/10 rounded-full my-12'} />
             <div className={'w-full flex flex-row items-center'}>
                 <div className={'flex flex-col flex-shrink'} style={{ minWidth: '0' }}>
                     <h2 className={'text-2xl font-header font-medium inline-flex'}>Ticket Messages</h2>

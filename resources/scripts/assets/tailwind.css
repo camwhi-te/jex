@@ -2,6 +2,135 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Glassmorphism surfaces
+ * ----------------------
+ * Translucent, blurred panels tinted with the admin-configured theme colours
+ * (CSS variables are set at runtime in assets/css/GlobalStylesheet.ts).
+ *
+ *   .glass         cards / boxes / panels      (theme "secondary")
+ *   .glass-row     repeated list rows          (theme "secondary", no blur)
+ *   .glass-hover   adds a primary-tinted hover lift to a .glass / .glass-row element
+ *   .glass-header  title strip inside a card   (theme "headers", no extra blur)
+ *   .glass-inset   recessed wells inside cards (darkened, no blur)
+ *   .glass-nav     sidebar / top navigation    (theme "sidebar")
+ *   .glass-strong  modals & dialogs            (theme "secondary", near opaque)
+ *   .glass-popover dropdowns, toasts, popovers (theme "secondary", near opaque)
+ *
+ * On .glass the blur lives on a ::before pseudo-element rather than the element:
+ * backdrop-filter on a box makes it the containing block for position: fixed
+ * descendants (e.g. FlashMessageRender toasts inside an AdminBox), trapping and
+ * clipping them. `isolation: isolate` keeps the pseudo-element behind the content.
+ * The pseudo-element would scroll away inside a scrolling element though, so
+ * .glass-nav / .glass-strong (used on scroll containers and overlays that never hold
+ * fixed toasts) apply backdrop-filter directly.
+ */
+@layer components {
+    .glass {
+        position: relative;
+        isolation: isolate;
+        border: 1px solid rgb(255 255 255 / 0.07);
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 12px 32px -12px rgb(0 0 0 / 0.55);
+    }
+
+    .glass::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        background-color: rgb(var(--theme-secondary-rgb) / 0.55);
+        backdrop-filter: blur(16px) saturate(150%);
+    }
+
+    /*
+     * Repeated list rows (files, activity, server cards...): same tint, no blur. Hundreds
+     * of backdrop-filter layers make scrolling janky, and blurring the smooth page
+     * gradient behind a row is visually indistinguishable from not blurring it.
+     */
+    .glass-row {
+        background-color: rgb(var(--theme-secondary-rgb) / 0.55);
+        border: 1px solid rgb(255 255 255 / 0.06);
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+    }
+
+    /* Note: the transform makes a hovered row the containing block for position: fixed
+     * descendants (e.g. non-portaled tooltips); avoid putting those inside .glass-hover. */
+    .glass-hover {
+        transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+    }
+
+    .glass-hover:hover {
+        transform: translateY(-2px);
+        border-color: rgb(var(--theme-primary-rgb) / 0.35);
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 16px 40px -14px rgb(var(--theme-primary-rgb) / 0.35);
+    }
+
+    .glass-header {
+        background-color: rgb(var(--theme-headers-rgb) / 0.45);
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+    }
+
+    .glass-inset {
+        background-color: rgb(0 0 0 / 0.22);
+        border: 1px solid rgb(255 255 255 / 0.05);
+    }
+
+    .glass-nav {
+        background-color: rgb(var(--theme-sidebar-rgb) / 0.6);
+        backdrop-filter: blur(20px) saturate(160%);
+    }
+
+    /* Floating menus, toasts and popovers: nearly opaque so text stays legible over content. */
+    .glass-popover {
+        background-color: rgb(var(--theme-secondary-rgb) / 0.92);
+        backdrop-filter: blur(20px) saturate(160%);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+    }
+
+    .glass-strong {
+        background-color: rgb(var(--theme-secondary-rgb) / 0.82);
+        backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 24px 64px -16px rgb(0 0 0 / 0.7);
+    }
+
+    /* Browsers without backdrop-filter: raise opacity so text stays legible. */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass::before,
+        .glass-strong,
+        .glass-popover {
+            background-color: rgb(var(--theme-secondary-rgb) / 0.95);
+        }
+
+        .glass-nav {
+            background-color: rgb(var(--theme-sidebar-rgb) / 0.95);
+        }
+    }
+
+    /* Users who asked the OS for less transparency get solid surfaces. */
+    @media (prefers-reduced-transparency: reduce) {
+        .glass::before,
+        .glass-row,
+        .glass-strong,
+        .glass-popover {
+            background-color: rgb(var(--theme-secondary-rgb));
+            backdrop-filter: none;
+        }
+
+        .glass-nav {
+            background-color: rgb(var(--theme-sidebar-rgb));
+            backdrop-filter: none;
+        }
+
+        .glass-header {
+            background-color: rgb(var(--theme-headers-rgb));
+        }
+    }
+}
+
 @media print {
     body * {
         visibility: hidden;
