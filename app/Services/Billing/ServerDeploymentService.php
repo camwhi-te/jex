@@ -32,7 +32,7 @@ class ServerDeploymentService
      */
     public function handle(User $user, Product $product, array $metadata, Order $order): Server
     {
-        $renewalDays = config('modules.billing.renewal.days', 30);
+        $cycle = $order->metadata['billing_cycle'] ?? Product::CYCLE_MONTHLY;
         $metadataEggId = $metadata['egg_id'] ?? '';
         $egg = $this->resolveEgg($product, $metadataEggId !== '' ? (int) $metadataEggId : null);
         $allocation = $this->getAllocation($metadata['node_id'], $order->id);
@@ -57,7 +57,8 @@ class ServerDeploymentService
                 'environment' => $environment,
                 'image' => current($egg->docker_images),
                 'billing_product_id' => $product->id,
-                'renewal_date' => Carbon::now()->addDays($renewalDays)->toDateTimeString(),
+                'renewal_date' => Carbon::now()->addDays(Product::cycleDays($cycle))->toDateTimeString(),
+                'billing_cycle' => $cycle,
                 'database_limit' => $product->database_limit,
                 'backup_limit' => $product->backup_limit,
                 'allocation_limit' => $product->allocation_limit,

@@ -29,6 +29,7 @@ interface Server {
     eggFeatures: string[];
     billingProductId?: number;
     renewalDate?: Date | undefined;
+    billingCycle: 'monthly' | 'yearly';
     featureLimits: {
         databases: number;
         allocations: number;

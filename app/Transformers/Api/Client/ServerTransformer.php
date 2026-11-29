@@ -67,6 +67,7 @@ class ServerTransformer extends Transformer
             'docker_image' => $server->image,
             'egg_features' => $server->egg->inherit_features,
             'billing_product_id' => $server->billing_product_id,
+            'billing_cycle' => $server->billing_cycle,
             'feature_limits' => [
                 'databases' => $server->database_limit,
                 'allocations' => $server->allocation_limit,

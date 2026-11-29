@@ -33,7 +33,7 @@ class DetailsModificationService
             $original = $server->user;
 
             // Only update the fields that were provided, so omitted fields keep their current values.
-            $details = Arr::only($data, ['external_id', 'owner_id', 'name', 'renewal_date', 'billing_product_id']);
+            $details = Arr::only($data, ['external_id', 'owner_id', 'name', 'renewal_date', 'billing_product_id', 'billing_cycle']);
             if (array_key_exists('description', $data)) {
                 $details['description'] = $data['description'] ?? '';
             }

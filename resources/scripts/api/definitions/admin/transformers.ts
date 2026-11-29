@@ -77,6 +77,7 @@ export default class Transformers {
             container: attributes.container,
             renewalDate: attributes.renewal_date ? new Date(attributes.renewal_date) : undefined,
             billingProductId: attributes.billing_product_id,
+            billingCycle: attributes.billing_cycle ?? 'monthly',
             createdAt: new Date(attributes.created_at),
             updatedAt: new Date(attributes.updated_at),
             relationships: {
@@ -207,6 +208,7 @@ export default class Transformers {
         name: attributes.name,
         icon: attributes.icon,
         price: attributes.price,
+        yearlyPrice: attributes.yearly_price ?? null,
         description: attributes.description,
 
         limits: {

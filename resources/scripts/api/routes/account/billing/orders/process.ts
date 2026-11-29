@@ -2,6 +2,7 @@ import { Server } from '@definitions/server';
 import http from '@/api/http';
 import { BillingServerVariables } from '@/components/account/billing/order/PaymentButton';
 import { Transformers } from '@/api/definitions/server';
+import { BillingCycle } from '@/lib/billing';
 
 export const createCheckoutSession = (
     product_id: number,
@@ -10,6 +11,7 @@ export const createCheckoutSession = (
     variables?: BillingServerVariables[],
     discount_code?: string,
     egg_id?: number,
+    billing_cycle?: BillingCycle,
 ): Promise<string> => {
     return new Promise((resolve, reject) => {
         http.post(`/api/client/billing/stripe/create`, {
@@ -19,6 +21,7 @@ export const createCheckoutSession = (
             variables,
             discount_code,
             egg_id,
+            billing_cycle,
         })
             .then(({ data }) => resolve(data))
             .catch(reject);

@@ -27,6 +27,7 @@ import { processFreeCheckoutSession } from '@/api/routes/account/billing/orders/
 import StatTile from '@/elements/billing/StatTile';
 import Money from '@/elements/billing/Money';
 import RadialProgress from '@/elements/billing/RadialProgress';
+import { cycleDays, priceFor } from '@/lib/billing';
 
 export function timeUntil(targetDate: Date | string) {
     const date = targetDate instanceof Date ? targetDate : new Date(targetDate);
@@ -52,6 +53,7 @@ export default () => {
     const serverId = ServerContext.useStoreState(s => s.server.data!.internalId);
     const billingProductId = ServerContext.useStoreState(s => s.server.data!.billingProductId);
     const renewalDate = ServerContext.useStoreState(s => s.server.data!.renewalDate);
+    const billingCycle = ServerContext.useStoreState(s => s.server.data!.billingCycle);
 
     useEffect(() => {
         clearFlashes();
@@ -84,6 +86,8 @@ export default () => {
     };
 
     const daysRemaining = renewalDate ? timeUntil(renewalDate).days : 0;
+    const periodDays = cycleDays(billingCycle, settings.renewal.days);
+    const cyclePrice = product ? priceFor(product, billingCycle) : undefined;
 
     return (
         <PageContentBlock
@@ -102,8 +106,8 @@ export default () => {
                     <StatTile
                         icon={faCalendarCheck}
                         label={'Cost'}
-                        value={product ? <Money value={product.price} /> : '...'}
-                        caption={`every ${settings.renewal.days} days`}
+                        value={cyclePrice !== undefined ? <Money value={cyclePrice} /> : '...'}
+                        caption={`every ${periodDays} days`}
                     />
                     <StatTile icon={faHourglassHalf} label={'Renews In'} value={`${daysRemaining}d`} />
                     <StatTile
@@ -121,7 +125,7 @@ export default () => {
                         <SpinnerOverlay visible={loading} />
                         <div className={'flex items-center gap-6'}>
                             <RadialProgress
-                                value={((settings.renewal.days - daysRemaining) / settings.renewal.days) * 100}
+                                value={((periodDays - daysRemaining) / periodDays) * 100}
                                 label={
                                     <div className={'text-center'}>
                                         <p className={'text-lg font-bold leading-none'}>{daysRemaining}d</p>
@@ -147,8 +151,8 @@ export default () => {
                             <Label>Plan cost</Label>
                             <div className={'flex justify-between'}>
                                 <p className={'text-gray-400 text-sm'}>
-                                    {product ? <Money value={product.price} /> : '...'} every {settings.renewal.days}{' '}
-                                    days
+                                    {cyclePrice !== undefined ? <Money value={cyclePrice} /> : '...'} every {periodDays}{' '}
+                                    days ({billingCycle})
                                 </p>
                                 <Link to={'/account/billing/orders'} className={'text-green-400 text-xs'}>
                                     View order <FontAwesomeIcon icon={faArrowRight} />

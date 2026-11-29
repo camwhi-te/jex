@@ -34,6 +34,8 @@ import DiscountCodeDialog from './DiscountCodeDialog';
 import LimitBox from '@/elements/billing/LimitBox';
 import Money from '@/elements/billing/Money';
 import { hexToRgba } from '@/lib/helpers';
+import { BillingCycle, cycleSuffix, offersYearly, priceFor } from '@/lib/billing';
+import BillingCycleSelector from '@/elements/billing/BillingCycleSelector';
 
 const StepHeader = ({
     step,
@@ -84,6 +86,7 @@ export default () => {
     const [selectedEgg, setSelectedEgg] = useState<number | undefined>();
     const [variables, setVariables] = useState<EggVariable[] | undefined>();
     const [discountCode, setDiscountCode] = useState<DiscountCode | undefined>();
+    const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
 
     const [termsAgreed, setTermsAgreed] = useState<boolean>(false);
     const [privacyAgreed, setPrivacyAgreed] = useState<boolean>(false);
@@ -136,12 +139,16 @@ export default () => {
 
     if (!product) return <Spinner centered />;
 
+    const showCycleStep = offersYearly(product);
+    const cycle: BillingCycle = showCycleStep ? billingCycle : 'monthly';
+    const basePrice = priceFor(product, cycle);
+
     const finalPrice = (() => {
-        if (!discountCode) return product.price;
+        if (!discountCode) return basePrice;
         if (discountCode.type === 'percentage') {
-            return Math.max(0, product.price - (product.price * discountCode.value) / 100).toFixed(2);
+            return Math.max(0, basePrice - (basePrice * discountCode.value) / 100).toFixed(2);
         }
-        return Math.max(0, product.price - discountCode.value).toFixed(2);
+        return Math.max(0, basePrice - discountCode.value).toFixed(2);
     })();
 
     const selectedNodeData = nodes?.find(node => Number(node.id) === selectedNode);
@@ -152,6 +159,7 @@ export default () => {
 
     let stepCounter = 1;
     const locationStep = stepCounter++;
+    const cycleStep = showCycleStep ? stepCounter++ : undefined;
     const eggStep = needsEggSelection ? stepCounter++ : undefined;
     const variablesStep = showVariablesStep ? stepCounter++ : undefined;
     const legalStep = stepCounter++;
@@ -176,7 +184,7 @@ export default () => {
                     <div className={'font-semibold text-gray-400 text-lg my-1'}>
                         <FontAwesomeIcon icon={faCreditCard} className={'w-4 h-4 inline-flex mr-2 '} />
                         <Money value={Number(finalPrice)} className={'mr-1'} accent />
-                        <span className={'text-sm'}>/ mo</span>
+                        <span className={'text-sm'}>{cycleSuffix(cycle)}</span>
                     </div>
                     <div className={'h-0.5 my-4 bg-gray-600 mr-8 rounded-full'} />
                     <LimitBox icon={faMicrochip} limit={<>{product.limits.cpu}% CPU</>} />
@@ -214,6 +222,24 @@ export default () => {
                             </div>
                         </div>
                         <div className={'h-px bg-gray-700 rounded-full'} />
+                        {showCycleStep && (
+                            <>
+                                <div className={'my-10'}>
+                                    <StepHeader
+                                        step={cycleStep!}
+                                        complete
+                                        title={'Choose a billing cycle'}
+                                        description={'Pay monthly, or pay for a full year up front.'}
+                                    />
+                                    <BillingCycleSelector
+                                        product={product}
+                                        selected={cycle}
+                                        setSelected={setBillingCycle}
+                                    />
+                                </div>
+                                <div className={'h-px bg-gray-700 rounded-full'} />
+                            </>
+                        )}
                         {needsEggSelection && (
                             <>
                                 <div className={'my-10'}>
@@ -350,7 +376,11 @@ export default () => {
                                             description={
                                                 deploymentFee > 0 ? (
                                                     <>
-                                                        Then <Money value={Number(finalPrice)} suffix={'/mo'} />{' '}
+                                                        Then{' '}
+                                                        <Money
+                                                            value={Number(finalPrice)}
+                                                            suffix={cycle === 'yearly' ? '/yr' : '/mo'}
+                                                        />{' '}
                                                         starting next billing cycle.
                                                     </>
                                                 ) : (
@@ -370,6 +400,7 @@ export default () => {
                                                     vars={vars}
                                                     discount_code={discountCode?.code}
                                                     egg={resolvedEggId}
+                                                    billingCycle={cycle}
                                                 />
                                             </div>
                                         </div>

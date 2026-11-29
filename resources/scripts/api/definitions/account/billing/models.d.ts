@@ -46,6 +46,7 @@ interface Product extends Model {
     name: string;
     icon?: string;
     price: number;
+    yearlyPrice: number | null;
     description?: string;
     eggId: number | null;
     limits: {

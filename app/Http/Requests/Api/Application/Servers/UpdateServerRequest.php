@@ -36,6 +36,7 @@ class UpdateServerRequest extends ApplicationApiRequest
 
             'renewal_date' => $rules['renewal_date'],
             'billing_product_id' => $rules['billing_product_id'],
+            'billing_cycle' => $rules['billing_cycle'],
 
             'allocation_id' => 'bail|exists:allocations,id',
             'add_allocations' => 'bail|array',
@@ -76,6 +77,7 @@ class UpdateServerRequest extends ApplicationApiRequest
 
             'renewal_date' => 'renewal_date',
             'billing_product_id' => 'billing_product_id',
+            'billing_cycle' => 'billing_cycle',
 
             'allocation_id' => 'allocation_id',
             'add_allocations' => 'add_allocations',

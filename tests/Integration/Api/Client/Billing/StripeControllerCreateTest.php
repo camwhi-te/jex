@@ -101,7 +101,7 @@ class StripeControllerCreateTest extends ClientApiIntegrationTestCase
         $this->assertEquals(20.50, $order->metadata['subtotal']);
     }
 
-    public function testOrderMetadataIsNullWhenThereIsNoFeeOrDiscount(): void
+    public function testOrderMetadataOnlyHasTheBillingCycleWhenThereIsNoFeeOrDiscount(): void
     {
         $user = User::factory()->create();
         $product = $this->makeProduct(['price' => 10.00]);
@@ -117,7 +117,95 @@ class StripeControllerCreateTest extends ClientApiIntegrationTestCase
         $order = Order::where('transaction_id', 'cs_test_plain')->firstOrFail();
 
         $this->assertSame(10.00, $order->total);
-        $this->assertNull($order->metadata);
+        $this->assertSame(['billing_cycle' => 'monthly'], $order->metadata);
+    }
+
+    public function testYearlyCheckoutChargesTheYearlyPrice(): void
+    {
+        $user = User::factory()->create();
+        $product = $this->makeProduct(['price' => 10.00, 'yearly_price' => 100.00]);
+        $node = Node::factory()->create(['deployable' => true]);
+
+        $this->stubSessionCreate('cs_test_yearly', 'https://checkout.stripe.test/yearly');
+
+        $this->actingAs($user)->postJson('/api/client/billing/stripe/create', [
+            'product_id' => $product->id,
+            'node_id' => $node->id,
+            'billing_cycle' => 'yearly',
+        ])->assertOk();
+
+        $order = Order::where('transaction_id', 'cs_test_yearly')->firstOrFail();
+
+        $this->assertSame(100.00, $order->total);
+        $this->assertSame('yearly', $order->metadata['billing_cycle']);
+    }
+
+    public function testYearlyCheckoutIsRejectedWhenTheProductHasNoYearlyPrice(): void
+    {
+        $user = User::factory()->create();
+        $product = $this->makeProduct(['price' => 10.00]);
+        $node = Node::factory()->create(['deployable' => true]);
+
+        $this->actingAs($user)->postJson('/api/client/billing/stripe/create', [
+            'product_id' => $product->id,
+            'node_id' => $node->id,
+            'billing_cycle' => 'yearly',
+        ])->assertStatus(400);
+
+        $this->assertSame(0, Order::count());
+    }
+
+    public function testDiscountCodeIsAppliedToTheYearlyPrice(): void
+    {
+        $user = User::factory()->create();
+        $product = $this->makeProduct(['price' => 10.00, 'yearly_price' => 100.00]);
+        $node = Node::factory()->create(['deployable' => true]);
+        DiscountCode::create([
+            'code' => 'TENOFF',
+            'description' => 'test discount',
+            'type' => 'percentage',
+            'value' => 10,
+            'uses' => -1,
+            'active' => true,
+            'expires_at' => null,
+        ]);
+
+        $this->stubSessionCreate('cs_test_yearly_discount', 'https://checkout.stripe.test/yearly-discount');
+
+        $this->actingAs($user)->postJson('/api/client/billing/stripe/create', [
+            'product_id' => $product->id,
+            'node_id' => $node->id,
+            'billing_cycle' => 'yearly',
+            'discount_code' => 'TENOFF',
+        ])->assertOk();
+
+        $order = Order::where('transaction_id', 'cs_test_yearly_discount')->firstOrFail();
+
+        $this->assertSame(90.00, $order->total);
+        $this->assertEquals(100.00, $order->metadata['subtotal']);
+    }
+
+    public function testRenewalDefaultsToTheServersBillingCycle(): void
+    {
+        $user = User::factory()->create();
+        $product = $this->makeProduct(['price' => 10.00, 'yearly_price' => 100.00]);
+        $server = $this->createServerModel([
+            'user_id' => $user->id,
+            'billing_product_id' => $product->id,
+            'billing_cycle' => 'yearly',
+        ]);
+
+        $this->stubSessionCreate('cs_test_yearly_renewal', 'https://checkout.stripe.test/yearly-renewal');
+
+        $this->actingAs($user)->postJson('/api/client/billing/stripe/create', [
+            'product_id' => $product->id,
+            'server_id' => $server->id,
+        ])->assertOk();
+
+        $order = Order::where('transaction_id', 'cs_test_yearly_renewal')->firstOrFail();
+
+        $this->assertSame(100.00, $order->total);
+        $this->assertSame('yearly', $order->metadata['billing_cycle']);
     }
 
     public function testCannotCreateACheckoutSessionForANonDeployableNode(): void

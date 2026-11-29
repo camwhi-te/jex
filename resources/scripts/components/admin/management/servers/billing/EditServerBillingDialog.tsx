@@ -15,6 +15,7 @@ import { getCategories } from '@/api/routes/admin/billing';
 import { getProduct, getProducts } from '@/api/routes/admin/billing';
 import { useStoreState } from '@/state/hooks';
 import { updateServerEntry as updateServer, UpdateServerValues as Values } from '@/api/routes/admin/servers';
+import { BillingCycle, offersYearly } from '@/lib/billing';
 
 const localToUTC = (localStr: string): Date => {
     const localDate = new Date(localStr);
@@ -34,6 +35,10 @@ export default ({ server }: { server: Server }) => {
 
     const [categoryId, setCategoryId] = useState<number | undefined>();
     const [productId, setProductId] = useState<number | undefined>();
+    const [billingCycle, setBillingCycle] = useState<BillingCycle>(server.billingCycle ?? 'monthly');
+
+    const selectedProduct = products.find(p => p.id === productId);
+    const canBillYearly = selectedProduct ? offersYearly(selectedProduct) : false;
 
     const [renewalDate, setRenewalDate] = useState<string>(
         server.renewalDate
@@ -86,9 +91,11 @@ export default ({ server }: { server: Server }) => {
         if (billable) {
             payload.renewalDate = localToUTC(renewalDate);
             payload.billingProductId = productId;
+            payload.billingCycle = canBillYearly ? billingCycle : 'monthly';
         } else {
             payload.renewalDate = null;
             payload.billingProductId = null;
+            payload.billingCycle = 'monthly';
         }
 
         updateServer(server.id, payload)
@@ -186,10 +193,31 @@ export default ({ server }: { server: Server }) => {
                                                         {product.limits.memory / 1024}GB RAM,{' '}
                                                         {product.limits.disk / 1024}GB Disk) - {billing.currency.symbol}
                                                         {product.price}/mo
+                                                        {product.yearlyPrice !== null &&
+                                                            ` or ${billing.currency.symbol}${product.yearlyPrice}/yr`}
                                                     </option>
                                                 ))}
                                             </Select>
                                         )}
+                                    </div>
+
+                                    {/* Billing Cycle */}
+                                    <div>
+                                        <div className={'flex'}>
+                                            <Label>
+                                                <ClockIcon className={'w-4 inline-flex'} /> Billing Cycle
+                                            </Label>
+                                            <span className={'ml-2 italic text-gray-400 text-sm'}>
+                                                How often this server is renewed and which price it pays.
+                                            </span>
+                                        </div>
+                                        <Select
+                                            value={canBillYearly ? billingCycle : 'monthly'}
+                                            onChange={e => setBillingCycle(e.target.value as BillingCycle)}
+                                        >
+                                            <option value={'monthly'}>Monthly</option>
+                                            {canBillYearly && <option value={'yearly'}>Yearly</option>}
+                                        </Select>
                                     </div>
                                 </>
                             )}

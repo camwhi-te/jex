@@ -42,6 +42,7 @@ use Everest\Exceptions\Http\Server\ServerStateConflictException;
  * @property string $image
  * @property int|null $billing_product_id
  * @property \Illuminate\Support\Carbon|null $renewal_date
+ * @property string $billing_cycle
  * @property int|null $allocation_limit
  * @property int|null $database_limit
  * @property int $backup_limit
@@ -173,6 +174,7 @@ class Server extends Model
         'image' => 'required|string|max:191',
         'billing_product_id' => 'nullable|int|exists:products,id',
         'renewal_date' => 'nullable|date',
+        'billing_cycle' => 'sometimes|string|in:monthly,yearly',
         'database_limit' => 'present|nullable|integer|min:0',
         'allocation_limit' => 'sometimes|nullable|integer|min:0',
         'backup_limit' => 'present|nullable|integer|min:0',

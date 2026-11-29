@@ -107,6 +107,11 @@ function ProductTable() {
                                                 <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2`}>
                                                     ${product.price.toFixed(2)} / monthly
                                                 </code>
+                                                {product.yearlyPrice !== null && (
+                                                    <code css={tw`font-mono bg-neutral-900 rounded py-1 px-2 ml-2`}>
+                                                        ${product.yearlyPrice.toFixed(2)} / yearly
+                                                    </code>
+                                                )}
                                             </td>
                                             <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                 {product.description}

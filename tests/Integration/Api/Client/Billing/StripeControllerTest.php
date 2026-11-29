@@ -208,4 +208,46 @@ class StripeControllerTest extends ClientApiIntegrationTestCase
         $response->assertStatus(200);
         $this->assertSame(Order::STATUS_PROCESSED, $order->refresh()->status);
     }
+
+    public function testYearlyRenewalExtendsTheServerByAYear(): void
+    {
+        $this->enableBilling();
+        $user = \Everest\Models\User::factory()->create();
+        $renewalDate = now()->addDays(5)->startOfSecond();
+        $server = $this->createServerModel(['user_id' => $user->id, 'renewal_date' => $renewalDate]);
+        $product = $this->makeProduct();
+        $product->update(['yearly_price' => 1000.00]);
+        $server->update(['billing_product_id' => $product->id]);
+
+        $sessionId = 'cs_test_yearly';
+        $order = Order::create([
+            'name' => Uuid::uuid4()->toString(),
+            'transaction_id' => $sessionId,
+            'user_id' => $user->id,
+            'description' => 'renewal',
+            'total' => 1000.00,
+            'status' => Order::STATUS_PENDING,
+            'product_id' => $product->id,
+            'type' => Order::TYPE_RENEWAL,
+            'metadata' => ['billing_cycle' => 'yearly'],
+        ]);
+        $order->assignServer($server);
+
+        $this->stubSession($sessionId, 100000, 'usd', [
+            'user_id' => (string) $user->id,
+            'product_id' => (string) $product->id,
+            'server_id' => (string) $server->id,
+            'order_type' => Order::TYPE_RENEWAL,
+            'discount_code' => '',
+        ]);
+
+        $this->actingAs($user)->postJson('/api/client/billing/stripe/process', [
+            'session' => $sessionId,
+        ])->assertOk();
+
+        $server->refresh();
+
+        $this->assertSame('yearly', $server->billing_cycle);
+        $this->assertTrue($server->renewal_date->equalTo($renewalDate->copy()->addDays(365)));
+    }
 }

@@ -88,10 +88,28 @@ class StripeController extends ClientApiController
         // An egg is only chosen when deploying a new server; renewals keep the server's egg.
         $egg_id = $server ? null : $this->resolveEggSelection($product, $request->input('egg_id'));
 
+        // Renewals stay on the server's current cycle unless the customer picks another one.
+        // If that cycle is no longer offered for the product, fall back to monthly billing.
+        $cycle = $request->input('billing_cycle');
+
+        if (is_null($cycle)) {
+            $cycle = $server->billing_cycle ?? Product::CYCLE_MONTHLY;
+
+            if (is_null($product->priceFor($cycle))) {
+                $cycle = Product::CYCLE_MONTHLY;
+            }
+        }
+
+        $subtotal = $product->priceFor($cycle);
+
+        if (is_null($subtotal)) {
+            throw new DisplayException('This product cannot be billed yearly.');
+        }
+
         $discountCode = $request->input('discount_code');
 
         if ($request->filled('discount_code')) {
-            $price = $this->discountService->handle($product, $discountCode);
+            $price = $this->discountService->handle($subtotal, $discountCode);
         }
 
         $metadata = [
@@ -104,15 +122,20 @@ class StripeController extends ClientApiController
             'variables' => json_encode($request->input('variables') ?? []),
             'order_type' => $order_type,
             'discount_code' => $request->input('discount_code') ?? null,
+            'billing_cycle' => $cycle,
         ];
 
         $orderMetadata = array_filter([
+            'billing_cycle' => $cycle,
             'deployment_fee' => $deploymentFee > 0 ? $deploymentFee : null,
             'discount_code' => $price !== null ? $discountCode : null,
-            'subtotal' => $price !== null ? $product->price : null,
-        ], fn ($value) => $value !== null) ?: null;
+            'subtotal' => $price !== null ? $subtotal : null,
+        ], fn ($value) => $value !== null);
 
-        $transaction = $this->paymentService->create($this->stripe, $request->user(), $product, $metadata, $price, $deploymentFee);
+        $price ??= $subtotal;
+        $name = $cycle === Product::CYCLE_YEARLY ? $product->name . ' (Yearly)' : null;
+
+        $transaction = $this->paymentService->create($this->stripe, $request->user(), $product, $metadata, $price, $deploymentFee, $name);
 
         $order = $this->orderService->create(
             $transaction->id,
@@ -200,7 +223,7 @@ class StripeController extends ClientApiController
 
             switch ($order->type) {
                 case Order::TYPE_RENEWAL:
-                    $server = $this->renewalService->handle($server);
+                    $server = $this->renewalService->handle($server, $order->metadata['billing_cycle'] ?? null);
                     break;
                 case Order::TYPE_NEW:
                     $server = $this->deploymentService->handle($user, $product, $metadata, $order);

@@ -15,6 +15,8 @@ import FlashMessageRender from './FlashMessageRender';
 import ServerPaymentButton from '@/components/server/billing/ServerPaymentButton';
 import { Product } from '@/api/definitions/account/billing';
 import { processFreeCheckoutSession } from '@/api/routes/account/billing/orders/process';
+import { ServerContext } from '@/state/server';
+import { priceFor } from '@/lib/billing';
 
 interface BaseProps {
     title: string;
@@ -117,6 +119,7 @@ const Suspended = ({
     const currency = useStoreState(state => state.everest.data!.billing.currency.symbol);
     const { secondary } = useStoreState(state => state.theme.data!.colors);
     const settings = useStoreState(state => state.everest.data!.billing);
+    const billingCycle = ServerContext.useStoreState(state => state.server.data?.billingCycle ?? 'monthly');
 
     useEffect(() => {
         if (id) {
@@ -209,7 +212,7 @@ const Suspended = ({
                                             Your outstanding balance is:
                                             <span className={'text-white ml-2 font-bold'}>
                                                 {currency}
-                                                {product.price}
+                                                {priceFor(product, billingCycle)}
                                             </span>
                                         </div>
                                         <div className={'mt-2 text-yellow-400 font-semibold'}>

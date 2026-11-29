@@ -12,13 +12,22 @@ use Everest\Exceptions\DisplayException;
 class UpgradeService
 {
     /**
-     * Generate an OTC for server upgrade mid-term, accurate to the nearest minute.
+     * Generate an OTC for server upgrade mid-term, accurate to the nearest minute. The
+     * difference is worked out on the billing cycle the server is currently paid on.
      */
     public function charge(Server $server, Product $existing, Product $new): float
     {
+        $cycle = $server->billing_cycle ?? Product::CYCLE_MONTHLY;
+        $existing_price = $existing->priceFor($cycle);
+        $new_price = $new->priceFor($cycle);
+
+        if (is_null($existing_price) || is_null($new_price)) {
+            throw new DisplayException('This plan cannot be billed on your server\'s current billing cycle.');
+        }
+
         $minutes_left = now()->diffInMinutes(Carbon::parse($server->renewal_date), false);
-        $renewal_minutes = config('modules.billing.renewal.days') * 24 * 60;
-        $price_diff = $new->price - $existing->price;
+        $renewal_minutes = Product::cycleDays($cycle) * 24 * 60;
+        $price_diff = $new_price - $existing_price;
 
         if ($minutes_left <= 0 || $price_diff <= 0) {
             return 0.0;

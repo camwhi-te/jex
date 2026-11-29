@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $name
  * @property string $icon
  * @property float $price
+ * @property float|null $yearly_price
  * @property string $description
  * @property int $cpu_limit
  * @property int $memory_limit
@@ -32,6 +33,16 @@ class Product extends Model
      */
     public const RESOURCE_NAME = 'product';
 
+    public const CYCLE_MONTHLY = 'monthly';
+    public const CYCLE_YEARLY = 'yearly';
+
+    public const CYCLES = [self::CYCLE_MONTHLY, self::CYCLE_YEARLY];
+
+    /**
+     * The number of days a yearly billing cycle lasts for.
+     */
+    public const YEARLY_DAYS = 365;
+
     /**
      * The table associated with the model.
      */
@@ -42,7 +53,7 @@ class Product extends Model
      */
     protected $fillable = [
         'uuid', 'category_uuid',
-        'name', 'icon', 'price', 'description',
+        'name', 'icon', 'price', 'yearly_price', 'description',
         'cpu_limit', 'memory_limit', 'disk_limit',
         'backup_limit', 'database_limit', 'allocation_limit',
     ];
@@ -51,6 +62,8 @@ class Product extends Model
      * Cast values to correct type.
      */
     protected $casts = [
+        'price' => 'float',
+        'yearly_price' => 'float',
         'cpu_limit' => 'integer',
         'memory_limit' => 'integer',
         'disk_limit' => 'integer',
@@ -66,6 +79,7 @@ class Product extends Model
         'name' => 'required|string|min:3|max:191',
         'icon' => 'nullable|string|min:3|max:300',
         'price' => 'required',
+        'yearly_price' => 'nullable|numeric|gt:0',
         'description' => 'nullable|string|max:300',
 
         'cpu_limit' => 'required|integer',
@@ -95,5 +109,37 @@ class Product extends Model
         }
 
         return true;
+    }
+
+    /**
+     * Identifies whether customers can choose to be billed yearly for this product.
+     * Free products only ever renew on the standard cycle.
+     */
+    public function offersYearly(): bool
+    {
+        return $this->isPaid() && !is_null($this->yearly_price) && $this->yearly_price > 0;
+    }
+
+    /**
+     * Returns the price charged for a single billing cycle, or null if the product
+     * cannot be billed on that cycle.
+     */
+    public function priceFor(string $cycle): ?float
+    {
+        return match ($cycle) {
+            self::CYCLE_MONTHLY => (float) $this->price,
+            self::CYCLE_YEARLY => $this->offersYearly() ? (float) $this->yearly_price : null,
+            default => null,
+        };
+    }
+
+    /**
+     * Returns the number of days a server stays active for after paying for a cycle.
+     */
+    public static function cycleDays(string $cycle): int
+    {
+        return $cycle === self::CYCLE_YEARLY
+            ? self::YEARLY_DAYS
+            : (int) config('modules.billing.renewal.days', 30);
     }
 }

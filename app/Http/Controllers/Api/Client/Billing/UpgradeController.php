@@ -37,9 +37,15 @@ class UpgradeController extends ClientApiController
     {
         $existing_product = Product::findOrFail($server->billing_product_id);
 
+        // Only offer plans that can be billed on the server's current cycle and cost more on it.
+        $cycle = $server->billing_cycle ?? Product::CYCLE_MONTHLY;
+        $current = $existing_product->priceFor($cycle);
+
         $products = Product::where('category_uuid', $existing_product->category->uuid)
-            ->where('price', '>', $existing_product->price)
-            ->get();
+            ->get()
+            ->filter(fn (Product $product) => !is_null($current) && $product->priceFor($cycle) > $current)
+            ->sortBy(fn (Product $product) => $product->priceFor($cycle))
+            ->values();
 
         return $this->transform($products, ProductTransformer::class);
     }
@@ -52,7 +58,7 @@ class UpgradeController extends ClientApiController
         $existing_product = Product::findOrFail($server->billing_product_id);
         $new_product = Product::findOrFail($request->input('product_id'));
 
-        $this->assertUpgradable($existing_product, $new_product);
+        $this->assertUpgradable($server, $existing_product, $new_product);
 
         $charge = $this->upgradeService->charge($server, $existing_product, $new_product);
 
@@ -61,17 +67,26 @@ class UpgradeController extends ClientApiController
 
     /**
      * Ensure the new product is a valid upgrade target for the existing one: it must be in
-     * the same category (the same set offered by index()) and cost more.
+     * the same category (the same set offered by index()) and cost more on the billing
+     * cycle the server is currently paid on.
      *
      * @throws DisplayException
      */
-    private function assertUpgradable(Product $existing, Product $new): void
+    private function assertUpgradable(Server $server, Product $existing, Product $new): void
     {
         if ($new->category_uuid !== $existing->category_uuid) {
             throw new DisplayException('You can only upgrade to a plan in the same category.');
         }
 
-        if ($existing->price >= $new->price) {
+        $cycle = $server->billing_cycle ?? Product::CYCLE_MONTHLY;
+        $existing_price = $existing->priceFor($cycle);
+        $new_price = $new->priceFor($cycle);
+
+        if (is_null($existing_price) || is_null($new_price)) {
+            throw new DisplayException('This plan cannot be billed on your server\'s current billing cycle.');
+        }
+
+        if ($existing_price >= $new_price) {
             throw new DisplayException('You cannot upgrade to a cheaper plan.');
         }
     }
@@ -88,7 +103,7 @@ class UpgradeController extends ClientApiController
         $existing_product = Product::findOrFail($server->billing_product_id);
         $new_product = Product::findOrFail($request->input('product_id'));
 
-        $this->assertUpgradable($existing_product, $new_product);
+        $this->assertUpgradable($server, $existing_product, $new_product);
 
         $price = $this->upgradeService->charge($server, $existing_product, $new_product);
 

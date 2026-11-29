@@ -7,6 +7,7 @@ import Spinner from '@/elements/Spinner';
 import { useStoreState } from '@/state/hooks';
 import { faCashRegister } from '@fortawesome/free-solid-svg-icons';
 import EditServerBillingDialog from './EditServerBillingDialog';
+import { cycleDays, priceFor } from '@/lib/billing';
 
 function timeUntil(targetDate: Date | string) {
     const date = targetDate instanceof Date ? targetDate : new Date(targetDate);
@@ -52,7 +53,11 @@ export default () => {
                                 ) : (
                                     <>
                                         {product.name} - {billing.currency.symbol}
-                                        {product.price} {billing.currency.code.toUpperCase()} every {renewalDays} days
+                                        {priceFor(
+                                            product,
+                                            server.billingCycle,
+                                        )} {billing.currency.code.toUpperCase()} every{' '}
+                                        {cycleDays(server.billingCycle, renewalDays)} days ({server.billingCycle})
                                     </>
                                 )}
                             </p>

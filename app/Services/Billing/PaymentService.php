@@ -11,13 +11,13 @@ class PaymentService
     /**
      * Create a new Stripe checkout and return the URL as an object.
      */
-    public function create(StripeClient $stripe, User $user, Product $product, array $metadata, ?float $price = null, ?float $deploymentFee = null): object
+    public function create(StripeClient $stripe, User $user, Product $product, array $metadata, ?float $price = null, ?float $deploymentFee = null, ?string $name = null): object
     {
         $lineItems = [[
             'price_data' => [
                 'currency' => strtolower(config('modules.billing.currency.code')),
                 'product_data' => [
-                    'name' => $product->name,
+                    'name' => $name ?? $product->name,
                 ],
                 'unit_amount' => (int) round(($price ?? $product->price) * 100),
             ],

@@ -160,6 +160,7 @@ export interface Server extends Model {
     };
     renewalDate?: Date | undefined;
     billingProductId?: number;
+    billingCycle: 'monthly' | 'yearly';
     createdAt: Date;
     updatedAt: Date;
     relationships: {
@@ -564,6 +565,7 @@ interface Product extends Model {
     name: string;
     icon?: string;
     price: number;
+    yearlyPrice: number | null;
     description: string;
 
     limits: {

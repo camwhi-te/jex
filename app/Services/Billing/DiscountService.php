@@ -2,16 +2,15 @@
 
 namespace Everest\Services\Billing;
 
-use Everest\Models\Billing\Product;
 use Everest\Exceptions\DisplayException;
 use Everest\Models\Billing\DiscountCode;
 
 class DiscountService
 {
     /**
-     * If a discount code is valid, subtract it from the total product price.
+     * If a discount code is valid, subtract it from the given price.
      */
-    public function handle(Product $product, string $code): float
+    public function handle(float $price, string $code): float
     {
         $discount_code = DiscountCode::where('code', $code)->first();
 
@@ -24,8 +23,8 @@ class DiscountService
         }
 
         return match($discount_code->type) {
-            'percentage' => max(0, $product->price - ($product->price * $discount_code->value / 100)),
-            'numeric' => max(0, $product->price - $discount_code->value),
+            'percentage' => max(0, $price - ($price * $discount_code->value / 100)),
+            'numeric' => max(0, $price - $discount_code->value),
             default => throw new DisplayException('The discount code has an unknown type.'),
         };
     }

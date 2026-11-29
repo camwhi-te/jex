@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Everest\Models\Billing\Order;
 use Everest\Models\Billing\Invoice;
+use Everest\Models\Billing\Product;
 use Illuminate\Support\Facades\Storage;
 
 class InvoiceGenerationService
@@ -51,6 +52,7 @@ class InvoiceGenerationService
 
         $deploymentFee = (float) ($metadata['deployment_fee'] ?? 0);
         $discountCode = $metadata['discount_code'] ?? null;
+        $cycle = $metadata['billing_cycle'] ?? null;
 
         if ($discountCode && isset($metadata['subtotal'])) {
             // Pre-discount price, captured at checkout time since the live
@@ -68,7 +70,7 @@ class InvoiceGenerationService
 
         $lineItems = array_values(array_filter([
             [
-                'description' => $product->name,
+                'description' => $cycle === Product::CYCLE_YEARLY ? "{$product->name} (Yearly)" : $product->name,
                 'amount' => $subtotal,
             ],
             $discountCode ? [
@@ -86,6 +88,7 @@ class InvoiceGenerationService
             'order_id' => $order->id,
             'order_uuid' => $order->name,
             'order_type' => $order->type,
+            'billing_cycle' => $cycle,
             'issued_at' => $order->created_at->toIso8601String(),
             'expires_at' => $server?->renewal_date?->toIso8601String(),
             'billed_to' => [

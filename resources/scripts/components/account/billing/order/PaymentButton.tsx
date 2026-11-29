@@ -6,6 +6,7 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { Product } from '@definitions/account/billing';
 import { createCheckoutSession } from '@/api/routes/account/billing/orders/process';
 import { Alert } from '@/elements/alert';
+import { BillingCycle } from '@/lib/billing';
 
 interface Props {
     node: number;
@@ -13,6 +14,7 @@ interface Props {
     vars: Map<string, string>;
     discount_code?: string | undefined;
     egg?: number;
+    billingCycle?: BillingCycle;
 }
 
 export interface BillingServerVariables {
@@ -32,7 +34,15 @@ export default (data: Props) => {
 
         const variables: BillingServerVariables[] = Array.from(data.vars, ([key, value]) => ({ key, value }));
 
-        createCheckoutSession(data.product.id, data.node, undefined, variables, data.discount_code, data.egg)
+        createCheckoutSession(
+            data.product.id,
+            data.node,
+            undefined,
+            variables,
+            data.discount_code,
+            data.egg,
+            data.billingCycle,
+        )
             .then(url => {
                 window.location.assign(url);
             })

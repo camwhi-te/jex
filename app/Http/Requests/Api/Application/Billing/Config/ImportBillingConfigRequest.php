@@ -30,6 +30,7 @@ class ImportBillingConfigRequest extends ApplicationApiRequest
             'data.products.*.name' => 'required|string|min:3|max:191',
             'data.products.*.icon' => 'nullable|string|min:3|max:300',
             'data.products.*.price' => 'required|numeric|min:0',
+            'data.products.*.yearly_price' => 'nullable|numeric|gt:0',
             'data.products.*.description' => 'nullable|string|max:300',
             'data.products.*.cpu_limit' => 'required|integer|min:0',
             'data.products.*.memory_limit' => 'required|integer',

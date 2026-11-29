@@ -24,6 +24,7 @@ class ProductTransformer extends Transformer
             'name' => $model->name,
             'icon' => $model->icon,
             'price' => $model->price,
+            'yearly_price' => $model->yearly_price,
             'description' => $model->description,
             'limits' => [
                 'cpu' => $model->cpu_limit,

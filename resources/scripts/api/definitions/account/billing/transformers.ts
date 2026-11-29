@@ -46,6 +46,7 @@ export default class Transformers {
         name: data.name,
         icon: data.icon,
         price: data.price,
+        yearlyPrice: data.yearly_price ?? null,
         description: data.description,
         eggId: data.egg_id,
         limits: {

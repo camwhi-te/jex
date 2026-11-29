@@ -171,6 +171,7 @@ class ServerCreationService
             'image' => Arr::get($data, 'image'),
             'billing_product_id' => Arr::get($data, 'billing_product_id') ?? null,
             'renewal_date' => Arr::get($data, 'renewal_date') ?? null,
+            'billing_cycle' => Arr::get($data, 'billing_cycle') ?? 'monthly',
             'database_limit' => Arr::get($data, 'database_limit') ?? 0,
             'allocation_limit' => Arr::get($data, 'allocation_limit') ?? 0,
             'backup_limit' => Arr::get($data, 'backup_limit') ?? 0,

@@ -97,6 +97,7 @@ export default ({ product }: { product?: Product }) => {
                     icon: product?.icon ?? undefined,
                     // @ts-expect-error this is fine
                     price: product?.price?.toString() ?? '9.99',
+                    yearlyPrice: product?.yearlyPrice?.toString() ?? '',
                     description: product?.description ?? 'This is a server plan.',
                     limits: {
                         cpu: product?.limits.cpu ?? 100,
@@ -111,6 +112,11 @@ export default ({ product }: { product?: Product }) => {
                     name: string().required().max(191).min(3),
                     icon: string().nullable().max(191).min(3),
                     price: number().typeError('Price must be a number').required().min(0, 'Price cannot be negative'),
+                    yearlyPrice: number()
+                        .transform((value, original) => (original === '' ? null : value))
+                        .nullable()
+                        .typeError('Yearly price must be a number')
+                        .moreThan(0, 'Yearly price must be greater than zero'),
                     description: string().nullable().max(191).min(3),
                     limits: object().shape({
                         cpu: number().required().min(10),
@@ -157,6 +163,16 @@ export default ({ product }: { product?: Product }) => {
                                             label={'Monthly Cost'}
                                             description={
                                                 'The cost of this product monthly in the selected billing currency.'
+                                            }
+                                        />
+                                        <Field
+                                            id={'yearlyPrice'}
+                                            name={'yearlyPrice'}
+                                            type={'text'}
+                                            onChange={handleChange}
+                                            label={'Yearly Cost (optional)'}
+                                            description={
+                                                'Lets customers pay for a year at a time. Leave empty to only offer monthly billing.'
                                             }
                                         />
                                     </FieldRow>
@@ -220,6 +236,19 @@ export default ({ product }: { product?: Product }) => {
                                         proceeding, otherwise users will be able to use this plan without payment.
                                     </Alert>
                                 )}
+                                {Number(values.price) === 0 && values.yearlyPrice !== '' && (
+                                    <Alert type={'warning'} className={'mt-4'}>
+                                        Free products are always renewed monthly, so the yearly cost will be ignored.
+                                    </Alert>
+                                )}
+                                {Number(values.price) > 0 &&
+                                    Number(values.yearlyPrice) > 0 &&
+                                    Number(values.yearlyPrice) >= Number(values.price) * 12 && (
+                                        <Alert type={'info'} className={'mt-4'}>
+                                            The yearly cost is not cheaper than paying monthly for 12 months, so
+                                            customers have no reason to choose it.
+                                        </Alert>
+                                    )}
                                 {Number(values.price) === 0 && (
                                     <Alert type={'info'} className={'mt-4'}>
                                         As this product is free, users will only be able to use it once to prevent

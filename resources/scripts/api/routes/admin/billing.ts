@@ -24,6 +24,7 @@ export interface ProductValues {
     name: string;
     icon: string | undefined;
     price: number;
+    yearlyPrice: number | string | null;
     description: string;
 
     limits: {
@@ -192,9 +193,15 @@ export const getProducts = (id: number): Promise<Product[]> => {
     });
 };
 
+// An empty yearly price means the product can only be billed on the standard cycle.
+const toProductPayload = ({ yearlyPrice, ...values }: ProductValues) => ({
+    ...values,
+    yearly_price: yearlyPrice === null || yearlyPrice === '' ? null : Number(yearlyPrice),
+});
+
 export const createProduct = (id: number, values: ProductValues): Promise<Product> => {
     return new Promise((resolve, reject) => {
-        http.post(`/api/application/billing/categories/${id}/products`, values)
+        http.post(`/api/application/billing/categories/${id}/products`, toProductPayload(values))
             .then(({ data }) => resolve(Transformers.toProduct(data)))
             .catch(reject);
     });
@@ -208,7 +215,7 @@ export const getProduct = async (id: number): Promise<Product> => {
 
 export const updateProduct = (id: number, productId: number, values: ProductValues): Promise<void> => {
     return new Promise((resolve, reject) => {
-        http.patch(`/api/application/billing/categories/${id}/products/${productId}`, values)
+        http.patch(`/api/application/billing/categories/${id}/products/${productId}`, toProductPayload(values))
             .then(() => resolve())
             .catch(reject);
     });

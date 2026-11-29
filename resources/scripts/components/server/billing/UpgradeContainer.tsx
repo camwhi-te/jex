@@ -22,6 +22,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ReactElement, useEffect, useState } from 'react';
+import { cycleSuffix, priceFor } from '@/lib/billing';
 
 interface LimitProps {
     icon: IconDefinition;
@@ -80,11 +81,14 @@ export default () => {
                 <Dialog
                     open
                     onClose={() => setOpen(null)}
-                    title={`Confirm Upgrade to ${open.name} - ${settings.currency.symbol}${open.price} / mo`}
+                    title={`Confirm Upgrade to ${open.name} - ${settings.currency.symbol}${priceFor(
+                        open,
+                        server.billingCycle,
+                    )} ${cycleSuffix(server.billingCycle)}`}
                 >
                     To upgrade in between your billing cycle, you must pay a one off charge specified below. Your server
-                    will then instantly be upgraded to the selected package, and will renew at the new package monthly
-                    cost.
+                    will then instantly be upgraded to the selected package, and will renew at the new package&apos;s
+                    {server.billingCycle} cost.
                     <div className={'my-3 w-full'}>
                         <code className={'px-2 py-1 w-full bg-black/50 rounded-lg'}>
                             {charge !== null ? (
@@ -100,7 +104,7 @@ export default () => {
                     </div>
                     Then, from {new Date(server.renewalDate!).toLocaleDateString()}, your renewal cost will be{' '}
                     {settings.currency.symbol}
-                    {open.price}/mo.
+                    {priceFor(open, server.billingCycle)} {cycleSuffix(server.billingCycle)}.
                     <div className={'mt-4 text-right'}>
                         <Button onClick={submit} disabled={!charge}>
                             Upgrade Now
@@ -135,11 +139,11 @@ export default () => {
                             <p className={'text-lg font-semibold text-center mt-1 mb-4 text-gray-400'}>
                                 <span style={{ color: colors.primary }} className={'mr-1'}>
                                     {settings.currency.symbol}
-                                    {product.price.toFixed(2)}
+                                    {priceFor(product, server.billingCycle).toFixed(2)}
                                     &nbsp;
                                     {settings.currency.code.toUpperCase()}
                                 </span>
-                                <span className={'text-base'}>/ monthly</span>
+                                <span className={'text-base'}>/ {server.billingCycle}</span>
                             </p>
                             <div className={'grid justify-center items-center'}>
                                 <LimitBox icon={faMicrochip} limit={<>{product.limits.cpu}% CPU</>} />

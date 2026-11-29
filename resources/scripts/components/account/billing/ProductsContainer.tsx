@@ -24,6 +24,7 @@ import { Category, Product } from '@definitions/account/billing';
 import LimitBox from '@/elements/billing/LimitBox';
 import Money from '@/elements/billing/Money';
 import { hexToRgba } from '@/lib/helpers';
+import { offersYearly, yearlySavings } from '@/lib/billing';
 
 export default () => {
     const [category, setCategory] = useState<number>();
@@ -164,6 +165,16 @@ export default () => {
                                                     className={'text-2xl font-bold'}
                                                 />
                                             </p>
+                                            {offersYearly(product) && (
+                                                <p className={'text-center -mt-5 mb-6 text-sm text-gray-400'}>
+                                                    or <Money value={product.yearlyPrice!} suffix={' / yr'} />
+                                                    {yearlySavings(product) > 0 && (
+                                                        <span className={'text-green-400 ml-1'}>
+                                                            (save {yearlySavings(product)}%)
+                                                        </span>
+                                                    )}
+                                                </p>
+                                            )}
                                             <div className={'grid grid-cols-2 gap-x-4 gap-y-1'}>
                                                 <LimitBox icon={faMicrochip} limit={<>{product.limits.cpu}% CPU</>} />
                                                 <LimitBox

@@ -215,6 +215,7 @@ export interface UpdateServerValues {
 
     renewalDate?: Date | null | undefined;
     billingProductId?: number | null;
+    billingCycle?: 'monthly' | 'yearly';
 
     allocationId: number;
     addAllocations: number[];
@@ -254,6 +255,7 @@ export const updateServerEntry = (
                 renewal_date:
                     server.renewalDate instanceof Date ? server.renewalDate.toISOString() : server.renewalDate,
                 billing_product_id: server.billingProductId,
+                billing_cycle: server.billingCycle,
 
                 allocation_id: server.allocationId,
                 add_allocations: server.addAllocations,
