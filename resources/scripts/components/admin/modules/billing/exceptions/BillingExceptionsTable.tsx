@@ -19,6 +19,7 @@ import { Button } from '@/elements/button';
 import { CheckCircleIcon } from '@heroicons/react/outline';
 import Pill, { PillStatus } from '@/elements/Pill';
 import { BillingExceptionType } from '@definitions/admin';
+import { CustomerLink, OrderLink, ServerLink } from '@admin/modules/billing/shared';
 
 function getColor(type: BillingExceptionType): PillStatus {
     switch (type) {
@@ -88,7 +89,32 @@ function BillingExceptionTable() {
                                                 </CopyOnClick>
                                             </td>
                                             <td className={'px-6 py-4 text-white font-bold'}>{exception.title}</td>
-                                            <td className={'px-6 py-4'}>{exception.description}</td>
+                                            <td className={'px-6 py-4 text-sm'}>
+                                                <p className={'text-neutral-300'}>{exception.description}</p>
+                                                {exception.order ? (
+                                                    <p
+                                                        className={
+                                                            'mt-1 flex flex-wrap items-center gap-x-2 text-xs text-neutral-500'
+                                                        }
+                                                    >
+                                                        Order <OrderLink id={exception.order.id} />
+                                                        <span aria-hidden>&middot;</span>
+                                                        <CustomerLink user={exception.user} />
+                                                        {exception.server && (
+                                                            <>
+                                                                <span aria-hidden>&middot;</span>
+                                                                <ServerLink server={exception.server} billing />
+                                                            </>
+                                                        )}
+                                                    </p>
+                                                ) : (
+                                                    exception.order_id && (
+                                                        <p className={'mt-1 text-xs text-neutral-500'}>
+                                                            Order #{exception.order_id} (deleted)
+                                                        </p>
+                                                    )
+                                                )}
+                                            </td>
                                             <td className={'px-6 py-4'}>
                                                 <Pill type={getColor(exception.exception_type)}>
                                                     {exception.exception_type}
@@ -136,8 +162,8 @@ function BillingExceptionTable() {
     );
 }
 
-export default () => {
-    const hooks = useTableHooks<BillingExceptionFilters>();
+export default ({ userId }: { userId?: number }) => {
+    const hooks = useTableHooks<BillingExceptionFilters>(userId ? { user_id: userId } : undefined);
 
     return (
         <BillingExceptionContext.Provider value={hooks}>

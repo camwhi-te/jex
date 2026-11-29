@@ -24,6 +24,9 @@ class BillingExceptionTransformer extends Transformer
             'description' => $model->description,
             'exception_type' => $model->exception_type,
             'order_id' => $model->order_id ?? null,
+            'order' => BillingSummaries::order($model->order),
+            'user' => BillingSummaries::user($model->order?->user),
+            'server' => BillingSummaries::server($model->order?->server),
             'created_at' => $model->created_at->toIso8601String(),
             'updated_at' => $model->updated_at->toIso8601String() ? $model->updated_at->toIso8601String() : null,
         ];

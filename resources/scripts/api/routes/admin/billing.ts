@@ -5,6 +5,8 @@ import { useParams } from 'react-router-dom';
 import http from '@/api/http';
 import {
     BillingAnalytics,
+    BillingCustomer,
+    BillingOrderDetail,
     BillingException,
     Category,
     DiscountCode,
@@ -62,17 +64,28 @@ export interface OrderFilters {
     name?: string;
     description?: string;
     total?: number;
+    user_id?: number;
+    server_id?: number;
+    product_id?: number;
+    status?: string;
+    type?: string;
 }
 
 export interface InvoiceFilters {
     number?: string;
     user?: string;
     status?: string;
+    user_id?: number;
+    server_id?: number;
+    order_id?: number;
 }
 
 export interface BillingExceptionFilters {
     id?: number;
     title?: string;
+    order_id?: number;
+    user_id?: number;
+    exception_type?: string;
 }
 
 export interface DiscountCodeFilters {
@@ -230,6 +243,39 @@ export const deleteProduct = (id: number, productId: number): Promise<void> => {
 };
 
 /**
+ * Copies a product, into its current category unless another is given.
+ */
+export const duplicateProduct = async (id: number, productId: number, categoryId?: number): Promise<Product> => {
+    const { data } = await http.post(`/api/application/billing/categories/${id}/products/${productId}/duplicate`, {
+        category_id: categoryId,
+    });
+
+    return Transformers.toProduct(data);
+};
+
+/**
+ * Moves a product to another category. It keeps its ID, so existing servers keep renewing.
+ */
+export const transferProduct = async (id: number, productId: number, categoryId: number): Promise<Product> => {
+    const { data } = await http.post(`/api/application/billing/categories/${id}/products/${productId}/transfer`, {
+        category_id: categoryId,
+    });
+
+    return Transformers.toProduct(data);
+};
+
+/**
+ * Copies a category (hidden until reviewed), along with its products by default.
+ */
+export const duplicateCategory = async (id: number, withProducts = true): Promise<Category> => {
+    const { data } = await http.post(`/api/application/billing/categories/${id}/duplicate`, {
+        with_products: withProducts,
+    });
+
+    return Transformers.toCategory(data);
+};
+
+/**
  * Returns an SWR instance by automatically loading in the product for the currently
  * loaded route match in the admin area.
  */
@@ -374,3 +420,24 @@ export const exportBillingConfiguration = (): Promise<void> => {
             .catch(reject);
     });
 };
+
+/**
+ * A single order with everything it is connected to (customer, server, product,
+ * invoice, exceptions and the server's billing history).
+ */
+export const useOrder = (id: number) =>
+    useSWR<BillingOrderDetail, AxiosError>(`admin:billing:order:${id}`, async () => {
+        const { data } = await http.get(`/api/application/billing/orders/${id}`);
+
+        return data;
+    });
+
+/**
+ * A customer's complete billing picture, for the user "Billing" tab.
+ */
+export const useCustomerBilling = (userId: number) =>
+    useSWR<BillingCustomer, AxiosError>(`admin:billing:customer:${userId}`, async () => {
+        const { data } = await http.get(`/api/application/billing/customers/${userId}`);
+
+        return data;
+    });

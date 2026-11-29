@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Everest\Models\Billing\Product;
 use Everest\Models\Billing\Category;
 use Spatie\QueryBuilder\QueryBuilder;
+use Everest\Services\Billing\CatalogueService;
 use Everest\Transformers\Api\Application\ProductTransformer;
 use Everest\Exceptions\Http\QueryValueOutOfRangeHttpException;
 use Everest\Http\Controllers\Api\Application\ApplicationApiController;
@@ -16,13 +17,15 @@ use Everest\Http\Requests\Api\Application\Billing\Products\GetBillingProductsReq
 use Everest\Http\Requests\Api\Application\Billing\Products\StoreBillingProductRequest;
 use Everest\Http\Requests\Api\Application\Billing\Products\DeleteBillingProductRequest;
 use Everest\Http\Requests\Api\Application\Billing\Products\UpdateBillingProductRequest;
+use Everest\Http\Requests\Api\Application\Billing\Products\TransferBillingProductRequest;
+use Everest\Http\Requests\Api\Application\Billing\Products\DuplicateBillingProductRequest;
 
 class ProductController extends ApplicationApiController
 {
     /**
      * ProductController constructor.
      */
-    public function __construct()
+    public function __construct(private CatalogueService $catalogueService)
     {
         parent::__construct();
     }
@@ -132,6 +135,43 @@ class ProductController extends ApplicationApiController
         }
 
         $product = $query->findOrFail($request->route('product'));
+
+        return $this->transform($product, ProductTransformer::class);
+    }
+
+    /**
+     * Copy a product, into its own category or the one given.
+     */
+    public function duplicate(DuplicateBillingProductRequest $request, Category $category, Product $product): array
+    {
+        $target = $request->filled('category_id') ? Category::query()->findOrFail($request->integer('category_id')) : $category;
+
+        $copy = $this->catalogueService->duplicateProduct($product, $target);
+
+        Activity::event('admin:billing:products:duplicate')
+            ->subject($copy, $target)
+            ->property('source_product_id', $product->id)
+            ->description('A billing product was duplicated')
+            ->log();
+
+        return $this->transform($copy, ProductTransformer::class);
+    }
+
+    /**
+     * Move a product into another category.
+     */
+    public function transfer(TransferBillingProductRequest $request, Category $category, Product $product): array
+    {
+        $target = Category::query()->findOrFail($request->integer('category_id'));
+
+        $this->catalogueService->transferProduct($product, $target);
+
+        Activity::event('admin:billing:products:transfer')
+            ->subject($product, $target)
+            ->property('from_category_id', $category->id)
+            ->property('to_category_id', $target->id)
+            ->description('A billing product was moved to another category')
+            ->log();
 
         return $this->transform($product, ProductTransformer::class);
     }

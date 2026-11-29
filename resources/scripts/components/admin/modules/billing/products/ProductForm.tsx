@@ -1,121 +1,148 @@
-import type { Actions } from 'easy-peasy';
-import { useStoreActions } from 'easy-peasy';
+import { useEffect, useRef, useState } from 'react';
 import type { FormikHelpers } from 'formik';
 import { Form, Formik } from 'formik';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import Field, { FieldRow } from '@/elements/Field';
-import tw from 'twin.macro';
-import AdminContentBlock from '@/elements/AdminContentBlock';
-import { Button } from '@/elements/button';
-import type { ApplicationStore } from '@/state';
-import AdminBox from '@/elements/AdminBox';
 import { object, string, number } from 'yup';
-import { faArrowLeft, faBell, faMicrochip, faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
-import { createProduct, updateProduct } from '@/api/routes/admin/billing';
-import ProductDeleteButton from './ProductDeleteButton';
-import { CubeIcon } from '@heroicons/react/outline';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useEffect, useState } from 'react';
-import { getCategory } from '@/api/routes/admin/billing';
-import { Product } from '@definitions/admin';
-import { ProductValues } from '@/api/routes/admin/billing';
+import { faBell, faMicrochip, faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
+import { ArrowLeftIcon } from '@heroicons/react/outline';
+import Field, { FieldRow } from '@/elements/Field';
+import AdminContentBlock from '@/elements/AdminContentBlock';
+import AdminBox from '@/elements/AdminBox';
+import { Button } from '@/elements/button';
 import { Alert } from '@/elements/alert';
+import FlashMessageRender from '@/elements/FlashMessageRender';
+import useFlash from '@/plugins/useFlash';
+import { useStoreState } from '@/state/hooks';
+import { createProduct, getCategory, updateProduct, type ProductValues } from '@/api/routes/admin/billing';
+import type { Category, Product } from '@definitions/admin';
+import { SectionHeader, useMoney } from '@admin/modules/billing/shared';
+import ProductDeleteButton from './ProductDeleteButton';
+
+const FLASH_KEY = 'admin:billing:product:create';
+
+/** One-click starting points for the resource limits (memory/disk in MB). */
+const PRESETS = [
+    { label: 'Small', cpu: 100, memory: 2048, disk: 10240 },
+    { label: 'Medium', cpu: 200, memory: 4096, disk: 20480 },
+    { label: 'Large', cpu: 300, memory: 8192, disk: 40960 },
+    { label: 'Extra large', cpu: 400, memory: 16384, disk: 81920 },
+];
+
+const blankToNull = (value: unknown, original: unknown) => (original === '' ? null : value);
 
 export default ({ product }: { product?: Product }) => {
     const navigate = useNavigate();
     const params = useParams<'id'>();
-    const [uuid, setUuid] = useState<string>();
-
-    const { clearFlashes, clearAndAddHttpError } = useStoreActions(
-        (actions: Actions<ApplicationStore>) => actions.flashes,
-    );
-
-    const submit = (values: ProductValues, { setSubmitting }: FormikHelpers<ProductValues>) => {
-        clearFlashes('admin:billing:product:create');
-
-        if (!product) {
-            createProduct(Number(params.id), values)
-                .then(data => {
-                    setSubmitting(false);
-                    navigate(`/admin/billing/categories/${params.id}/products/${data.id}`);
-                })
-                .catch(error => {
-                    setSubmitting(false);
-                    clearAndAddHttpError({ key: 'admin:billing:product:create', error });
-                });
-        } else {
-            updateProduct(Number(params.id), product!.id, values)
-                .then(() => {
-                    setSubmitting(false);
-                    navigate(`/admin/billing/categories/${params.id}`);
-                })
-                .catch(error => {
-                    setSubmitting(false);
-                    clearAndAddHttpError({ key: 'admin:billing:product:create', error });
-                });
-        }
-    };
+    const categoryId = Number(params.id);
+    const money = useMoney();
+    const currency = useStoreState(s => s.everest.data!.billing.currency.code);
+    const [category, setCategory] = useState<Category>();
+    const addAnother = useRef(false);
+    const { clearFlashes, clearAndAddHttpError, addFlash } = useFlash();
 
     useEffect(() => {
-        getCategory(Number(params.id)).then(category => setUuid(category.uuid));
-    }, [params.id]);
+        getCategory(categoryId).then(setCategory);
+    }, [categoryId]);
+
+    const categoryPath = `/admin/billing/categories/${categoryId}`;
+
+    const submit = (values: ProductValues, { setSubmitting, resetForm }: FormikHelpers<ProductValues>) => {
+        clearFlashes(FLASH_KEY);
+
+        const request = product ? updateProduct(categoryId, product.id, values) : createProduct(categoryId, values);
+
+        request
+            .then(() => {
+                setSubmitting(false);
+
+                if (!product && addAnother.current) {
+                    addFlash({
+                        key: FLASH_KEY,
+                        type: 'success',
+                        message: `Created "${values.name}". Add the next one below.`,
+                    });
+                    // Keep the resource limits: the next product is usually the next tier up.
+                    resetForm({
+                        values: {
+                            ...values,
+                            name: '',
+                            description: '',
+                            icon: undefined,
+                            price: '' as unknown as number,
+                            yearlyPrice: '',
+                        },
+                    });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    return;
+                }
+
+                addFlash({
+                    key: 'admin:billing',
+                    type: 'success',
+                    message: product ? `Saved "${values.name}".` : `Created "${values.name}".`,
+                });
+                navigate(categoryPath);
+            })
+            .catch(error => {
+                setSubmitting(false);
+                clearAndAddHttpError({ key: FLASH_KEY, error });
+            })
+            .finally(() => (addAnother.current = false));
+    };
 
     return (
         <AdminContentBlock title={product ? 'Edit Product' : 'New Product'}>
-            <div css={tw`w-full flex flex-row items-center m-8`}>
-                {product?.icon ? (
-                    <img src={product.icon} className={'ww-8 h-8 mr-4'} />
-                ) : (
-                    <CubeIcon className={'w-8 h-8 mr-4'} />
-                )}
-                <div css={tw`flex flex-col flex-shrink`} style={{ minWidth: '0' }}>
-                    <h2 css={tw`text-2xl text-neutral-50 font-header font-medium`}>{product?.name ?? 'New Product'}</h2>
-                    <p
-                        css={tw`hidden lg:block text-base text-neutral-400 whitespace-nowrap overflow-ellipsis overflow-hidden`}
-                    >
-                        {product?.uuid ?? 'Add a new product to the billing interface.'}
-                    </p>
-                </div>
-                {product && (
-                    <div className={'hidden md:flex ml-auto mr-12'}>
-                        <Link to={`/admin/billing/categories/${Number(params.id)}`}>
-                            <Button>
-                                <FontAwesomeIcon icon={faArrowLeft} className={'mr-2'} />
-                                Return to Category
-                            </Button>
-                        </Link>
-                    </div>
-                )}
+            <div className={'mb-4'}>
+                <Link
+                    to={categoryPath}
+                    className={'inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-theme-primary'}
+                >
+                    <ArrowLeftIcon className={'h-4 w-4'} />
+                    {category?.name ?? 'Back to category'}
+                </Link>
             </div>
+            <SectionHeader
+                title={product ? product.name : 'New product'}
+                description={
+                    product
+                        ? `Changes apply to new orders and renewals. ${product.uuid}`
+                        : `Set the price and resources customers get${category ? ` in ${category.name}` : ''}.`
+                }
+            />
+            <FlashMessageRender byKey={FLASH_KEY} className={'mb-4'} />
             <Formik
                 onSubmit={submit}
                 initialValues={{
-                    categoryUuid: uuid!,
-                    name: product?.name ?? 'Plan Name',
+                    categoryUuid: category?.uuid ?? '',
+                    name: product?.name ?? '',
                     icon: product?.icon ?? undefined,
-                    // @ts-expect-error this is fine
-                    price: product?.price?.toString() ?? '9.99',
+                    // @ts-expect-error the form edits the price as text
+                    price: product?.price?.toString() ?? '',
                     yearlyPrice: product?.yearlyPrice?.toString() ?? '',
-                    description: product?.description ?? 'This is a server plan.',
+                    description: product?.description ?? '',
                     limits: {
                         cpu: product?.limits.cpu ?? 100,
-                        memory: product?.limits.memory ?? 1024,
-                        disk: product?.limits.disk ?? 4096,
-                        backup: product?.limits.backup ?? 0,
+                        memory: product?.limits.memory ?? 2048,
+                        disk: product?.limits.disk ?? 10240,
+                        backup: product?.limits.backup ?? 1,
                         database: product?.limits.database ?? 0,
                         allocation: product?.limits.allocation ?? 1,
                     },
                 }}
                 validationSchema={object().shape({
-                    name: string().required().max(191).min(3),
-                    icon: string().nullable().max(191).min(3),
-                    price: number().typeError('Price must be a number').required().min(0, 'Price cannot be negative'),
+                    name: string().required('Give the product a name').max(191).min(3),
+                    icon: string().transform(blankToNull).nullable().max(191).min(3),
+                    price: number()
+                        .typeError('Price must be a number')
+                        .required('Set a monthly price')
+                        .min(0, 'Price cannot be negative'),
                     yearlyPrice: number()
-                        .transform((value, original) => (original === '' ? null : value))
+                        .transform(blankToNull)
                         .nullable()
                         .typeError('Yearly price must be a number')
                         .moreThan(0, 'Yearly price must be greater than zero'),
-                    description: string().nullable().max(191).min(3),
+                    description: string().transform(blankToNull).nullable().max(191).min(3),
                     limits: object().shape({
                         cpu: number().required().min(10),
                         memory: number().required().min(128),
@@ -126,145 +153,194 @@ export default ({ product }: { product?: Product }) => {
                     }),
                 })}
             >
-                {({ values, isSubmitting, isValid, handleChange }) => (
-                    <Form>
-                        <div css={tw`grid grid-cols-1 lg:grid-cols-2 gap-4`}>
-                            <div css={tw`w-full flex flex-col mr-0 lg:mr-2`}>
-                                <AdminBox title={'General Details'} icon={faPuzzlePiece}>
-                                    <FieldRow>
-                                        <Field
-                                            id={'name'}
-                                            name={'name'}
-                                            type={'text'}
-                                            label={'Name'}
-                                            description={'A simple name to identify this product.'}
-                                        />
-                                        <Field
-                                            id={'description'}
-                                            name={'description'}
-                                            type={'text'}
-                                            label={'Description'}
-                                            description={'A tagline or description for this product.'}
-                                        />
-                                        <Field
-                                            id={'icon'}
-                                            name={'icon'}
-                                            type={'text'}
-                                            label={'Icon'}
-                                            description={'An icon to be displayed with this product.'}
-                                        />
-                                        <Field
-                                            id={'price'}
-                                            name={'price'}
-                                            type={'text'} // changed from number to text
-                                            onChange={handleChange}
-                                            label={'Monthly Cost'}
-                                            description={
-                                                'The cost of this product monthly in the selected billing currency.'
-                                            }
-                                        />
-                                        <Field
-                                            id={'yearlyPrice'}
-                                            name={'yearlyPrice'}
-                                            type={'text'}
-                                            onChange={handleChange}
-                                            label={'Yearly Cost (optional)'}
-                                            description={
-                                                'Lets customers pay for a year at a time. Leave empty to only offer monthly billing.'
-                                            }
-                                        />
-                                    </FieldRow>
-                                </AdminBox>
-                                <AdminBox title={'Resource Limits'} className={'lg:mt-4'} icon={faMicrochip}>
-                                    <FieldRow>
-                                        <Field
-                                            id={'limits.cpu'}
-                                            name={'limits.cpu'}
-                                            type={'text'}
-                                            label={'CPU Limit (%)'}
-                                            description={'The amount of a CPU thread a server can use.'}
-                                        />
-                                        <Field
-                                            id={'limits.memory'}
-                                            name={'limits.memory'}
-                                            type={'text'}
-                                            label={'Memory Limit (MB)'}
-                                            description={'The amount of memory a server is allowed to use.'}
-                                        />
-                                        <Field
-                                            id={'limits.disk'}
-                                            name={'limits.disk'}
-                                            type={'text'}
-                                            label={'Disk Limit (MB)'}
-                                            description={'The amount of disk a server is allowed to use.'}
-                                        />
-                                    </FieldRow>
-                                </AdminBox>
-                            </div>
-                            <div css={tw`w-full flex flex-col mr-0 lg:mr-2`}>
-                                <AdminBox title={'Feature Limits'} icon={faBell}>
-                                    <FieldRow>
-                                        <Field
-                                            id={'limits.backup'}
-                                            name={'limits.backup'}
-                                            type={'text'}
-                                            label={'Backup Limit'}
-                                            description={'The amount of backups this product can have.'}
-                                        />
-                                        <Field
-                                            id={'limits.database'}
-                                            name={'limits.database'}
-                                            type={'text'}
-                                            label={'Database Limit'}
-                                            description={'The amount of databases this product can have.'}
-                                        />
-                                        <Field
-                                            id={'limits.allocation'}
-                                            name={'limits.allocation'}
-                                            type={'text'}
-                                            label={'Allocation (Port) Limit'}
-                                            description={'The amount of ports this product can have.'}
-                                        />
-                                    </FieldRow>
-                                </AdminBox>
-                                {/* Dynamic alerts based on price */}
-                                {Number(values.price) === 0 && (
-                                    <Alert type={'warning'} className={'mt-4'}>
-                                        You have set this product to be free. Please confirm this choice before
-                                        proceeding, otherwise users will be able to use this plan without payment.
-                                    </Alert>
-                                )}
-                                {Number(values.price) === 0 && values.yearlyPrice !== '' && (
-                                    <Alert type={'warning'} className={'mt-4'}>
-                                        Free products are always renewed monthly, so the yearly cost will be ignored.
-                                    </Alert>
-                                )}
-                                {Number(values.price) > 0 &&
-                                    Number(values.yearlyPrice) > 0 &&
-                                    Number(values.yearlyPrice) >= Number(values.price) * 12 && (
-                                        <Alert type={'info'} className={'mt-4'}>
-                                            The yearly cost is not cheaper than paying monthly for 12 months, so
-                                            customers have no reason to choose it.
-                                        </Alert>
-                                    )}
-                                {Number(values.price) === 0 && (
-                                    <Alert type={'info'} className={'mt-4'}>
-                                        As this product is free, users will only be able to use it once to prevent
-                                        abuse.
-                                    </Alert>
-                                )}
-                                <div className={'glass'} css={tw`rounded-xl mt-4 py-2 pr-6`}>
-                                    <div css={tw`text-right`}>
-                                        {product && <ProductDeleteButton product={product} />}
+                {({ values, isSubmitting, isValid, handleChange, setFieldValue, submitForm }) => {
+                    const price = Number(values.price);
+                    const suggestedYearly = price > 0 ? Math.round(price * 10 * 100) / 100 : null;
+
+                    return (
+                        <Form>
+                            <div className={'grid grid-cols-1 gap-4 lg:grid-cols-2'}>
+                                <div className={'flex flex-col gap-4'}>
+                                    <AdminBox title={'Details'} icon={faPuzzlePiece}>
+                                        <FieldRow>
+                                            <Field
+                                                id={'name'}
+                                                name={'name'}
+                                                label={'Name'}
+                                                placeholder={'e.g. Starter'}
+                                                description={'Shown to customers on the store.'}
+                                            />
+                                            <Field
+                                                id={'description'}
+                                                name={'description'}
+                                                label={'Tagline (optional)'}
+                                                placeholder={'e.g. Perfect for small groups'}
+                                                description={'A short line under the name.'}
+                                            />
+                                            <Field
+                                                id={'icon'}
+                                                name={'icon'}
+                                                label={'Icon URL (optional)'}
+                                                placeholder={'https://…'}
+                                                description={'An image shown next to the product.'}
+                                            />
+                                        </FieldRow>
+                                    </AdminBox>
+                                    <AdminBox title={'Pricing'} icon={faBell}>
+                                        <FieldRow>
+                                            <Field
+                                                id={'price'}
+                                                name={'price'}
+                                                onChange={handleChange}
+                                                label={`Monthly price (${currency})`}
+                                                placeholder={'9.99'}
+                                                inputMode={'decimal'}
+                                                description={'Use 0 for a free product.'}
+                                            />
+                                            <Field
+                                                id={'yearlyPrice'}
+                                                name={'yearlyPrice'}
+                                                onChange={handleChange}
+                                                label={`Yearly price (${currency}, optional)`}
+                                                placeholder={
+                                                    suggestedYearly ? suggestedYearly.toFixed(2) : 'Monthly only'
+                                                }
+                                                inputMode={'decimal'}
+                                                description={'Leave empty to only offer monthly billing.'}
+                                            />
+                                        </FieldRow>
+                                        {suggestedYearly !== null && values.yearlyPrice === '' && (
+                                            <button
+                                                type={'button'}
+                                                onClick={() => setFieldValue('yearlyPrice', suggestedYearly.toFixed(2))}
+                                                className={
+                                                    'rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 ring-1 ring-white/10 transition-colors duration-150 hover:bg-theme-primary/20 hover:text-neutral-50'
+                                                }
+                                            >
+                                                Offer yearly with 2 months free ({money(suggestedYearly)})
+                                            </button>
+                                        )}
+                                        {price === 0 && String(values.price) !== '' && (
+                                            <Alert type={'warning'} className={'mt-4'}>
+                                                This product is free. Each user can only claim it once, and free
+                                                products always renew monthly
+                                                {values.yearlyPrice !== ''
+                                                    ? ', so the yearly price will be ignored'
+                                                    : ''}
+                                                .
+                                            </Alert>
+                                        )}
+                                        {price > 0 && Number(values.yearlyPrice) >= price * 12 && (
+                                            <Alert type={'info'} className={'mt-4'}>
+                                                The yearly price isn&apos;t cheaper than 12 monthly payments, so
+                                                customers have no reason to choose it.
+                                            </Alert>
+                                        )}
+                                    </AdminBox>
+                                </div>
+                                <div className={'flex flex-col gap-4'}>
+                                    <AdminBox title={'Resources'} icon={faMicrochip}>
+                                        <div
+                                            className={'mb-5 flex flex-wrap gap-2'}
+                                            role={'group'}
+                                            aria-label={'Presets'}
+                                        >
+                                            {PRESETS.map(preset => {
+                                                const active =
+                                                    Number(values.limits.cpu) === preset.cpu &&
+                                                    Number(values.limits.memory) === preset.memory &&
+                                                    Number(values.limits.disk) === preset.disk;
+
+                                                return (
+                                                    <button
+                                                        key={preset.label}
+                                                        type={'button'}
+                                                        aria-pressed={active}
+                                                        onClick={() => {
+                                                            setFieldValue('limits.cpu', preset.cpu);
+                                                            setFieldValue('limits.memory', preset.memory);
+                                                            setFieldValue('limits.disk', preset.disk);
+                                                        }}
+                                                        className={
+                                                            active
+                                                                ? 'rounded-lg bg-theme-primary/20 px-3 py-1.5 text-xs text-neutral-50 ring-1 ring-theme-primary/40'
+                                                                : 'rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 ring-1 ring-white/10 hover:bg-white/10'
+                                                        }
+                                                    >
+                                                        {preset.label}
+                                                        <span className={'ml-1.5 text-neutral-500'}>
+                                                            {preset.memory / 1024} GB · {preset.disk / 1024} GB
+                                                        </span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                        <FieldRow>
+                                            <Field
+                                                id={'limits.cpu'}
+                                                name={'limits.cpu'}
+                                                label={'CPU (%)'}
+                                                description={'100% is one full CPU thread.'}
+                                            />
+                                            <Field
+                                                id={'limits.memory'}
+                                                name={'limits.memory'}
+                                                label={'Memory (MB)'}
+                                                description={`${(Number(values.limits.memory) / 1024 || 0).toFixed(
+                                                    1,
+                                                )} GB`}
+                                            />
+                                            <Field
+                                                id={'limits.disk'}
+                                                name={'limits.disk'}
+                                                label={'Disk (MB)'}
+                                                description={`${(Number(values.limits.disk) / 1024 || 0).toFixed(
+                                                    1,
+                                                )} GB`}
+                                            />
+                                            <Field
+                                                id={'limits.allocation'}
+                                                name={'limits.allocation'}
+                                                label={'Ports'}
+                                                description={'Network allocations, including the primary one.'}
+                                            />
+                                            <Field id={'limits.backup'} name={'limits.backup'} label={'Backups'} />
+                                            <Field
+                                                id={'limits.database'}
+                                                name={'limits.database'}
+                                                label={'Databases'}
+                                            />
+                                        </FieldRow>
+                                    </AdminBox>
+                                    <div
+                                        className={'glass flex flex-wrap items-center justify-end gap-2 rounded-xl p-3'}
+                                    >
+                                        {product && (
+                                            <div className={'mr-auto'}>
+                                                <ProductDeleteButton product={product} />
+                                            </div>
+                                        )}
+                                        {!product && (
+                                            <Button.Text
+                                                type={'button'}
+                                                disabled={isSubmitting || !isValid}
+                                                onClick={() => {
+                                                    addAnother.current = true;
+                                                    submitForm();
+                                                }}
+                                            >
+                                                Create &amp; add another
+                                            </Button.Text>
+                                        )}
                                         <Button type={'submit'} disabled={isSubmitting || !isValid}>
-                                            {product ? 'Update Product' : 'Create Product'}
+                                            {product ? 'Save changes' : 'Create product'}
                                         </Button>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </Form>
-                )}
+                        </Form>
+                    );
+                }}
             </Formik>
         </AdminContentBlock>
     );

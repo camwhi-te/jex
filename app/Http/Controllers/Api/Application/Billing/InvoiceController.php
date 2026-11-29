@@ -32,9 +32,12 @@ class InvoiceController extends ApplicationApiController
             throw new QueryValueOutOfRangeHttpException('per_page', 1, 100);
         }
 
-        $invoices = QueryBuilder::for(Invoice::with('order.user'))
+        $invoices = QueryBuilder::for(Invoice::with(['order.user:id,username,email', 'order.server:id,uuid,name', 'order.product:id,name,category_uuid', 'order.product.category:id,uuid,name']))
             ->allowedFilters(...[
                 AllowedFilter::partial('number'),
+                AllowedFilter::exact('order_id'),
+                AllowedFilter::callback('user_id', fn ($query, $value) => $query->whereHas('order', fn ($q) => $q->where('user_id', $value))),
+                AllowedFilter::callback('server_id', fn ($query, $value) => $query->whereHas('order', fn ($q) => $q->where('server_id', $value))),
                 AllowedFilter::callback('user', function ($query, $value) {
                     $query->whereHas('order.user', function ($query) use ($value) {
                         $query->where('username', 'like', "%{$value}%")

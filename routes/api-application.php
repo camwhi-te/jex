@@ -76,6 +76,7 @@ Route::middleware([AdminSubject::class])->group(function () {
             Route::get('/{category:id}', [Application\Billing\CategoryController::class, 'view']);
             Route::patch('/{category:id}', [Application\Billing\CategoryController::class, 'update']);
             Route::delete('/{category:id}', [Application\Billing\CategoryController::class, 'delete']);
+            Route::post('/{category:id}/duplicate', [Application\Billing\CategoryController::class, 'duplicate']);
 
             Route::group(['prefix' => '/{category:id}/products'], function () {
                 Route::get('/', [Application\Billing\ProductController::class, 'index']);
@@ -84,11 +85,18 @@ Route::middleware([AdminSubject::class])->group(function () {
                 Route::get('/{product:id}', [Application\Billing\ProductController::class, 'view']);
                 Route::patch('/{product:id}', [Application\Billing\ProductController::class, 'update']);
                 Route::delete('/{product:id}', [Application\Billing\ProductController::class, 'delete']);
+                Route::post('/{product:id}/duplicate', [Application\Billing\ProductController::class, 'duplicate']);
+                Route::post('/{product:id}/transfer', [Application\Billing\ProductController::class, 'transfer']);
             });
         });
 
         Route::group(['prefix' => '/orders'], function () {
             Route::get('/', [Application\Billing\OrderController::class, 'index']);
+            Route::get('/{order:id}', [Application\Billing\OrderController::class, 'view']);
+        });
+
+        Route::group(['prefix' => '/customers'], function () {
+            Route::get('/{user:id}', [Application\Billing\CustomerController::class, 'view']);
         });
 
         Route::group(['prefix' => '/invoices'], function () {

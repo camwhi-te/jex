@@ -14,7 +14,9 @@ import Spinner from '@/elements/Spinner';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import type { ApplicationStore } from '@/state';
 import type { User } from '@definitions/admin';
-import { ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/outline';
+import { CashIcon, ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/outline';
+import UserBillingContainer from '@admin/management/users/view/BillingContainer';
+import { useStoreState } from '@/state/hooks';
 import ManageContainer from './view/ManageContainer';
 import { Button } from '@/elements/button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -35,6 +37,7 @@ export const Context: ReturnType<typeof createContextStore<ctx>> = createContext
 
 const UserRouter = () => {
     const params = useParams<'id'>();
+    const billingEnabled = useStoreState(state => state.everest.data?.billing.enabled ?? false);
 
     const { clearFlashes, clearAndAddHttpError } = useStoreActions(
         (actions: Actions<ApplicationStore>) => actions.flashes,
@@ -103,6 +106,12 @@ const UserRouter = () => {
                     <ClockIcon />
                 </SubNavigationLink>
 
+                {billingEnabled && (
+                    <SubNavigationLink to={`/admin/users/${params.id}/billing`} name={'Billing'}>
+                        <CashIcon />
+                    </SubNavigationLink>
+                )}
+
                 <SubNavigationLink to={`/admin/users/${params.id}/manage`} name={'Manage'}>
                     <CogIcon />
                 </SubNavigationLink>
@@ -112,6 +121,7 @@ const UserRouter = () => {
                 <Route path="" element={<UserAboutContainer />} />
                 <Route path="servers" element={<UserServers />} />
                 <Route path="activity" element={<UserActivityContainer />} />
+                <Route path="billing" element={<UserBillingContainer />} />
                 <Route path="manage" element={<ManageContainer />} />
             </Routes>
         </AdminContentBlock>

@@ -23,7 +23,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                     loading && 'text-gray-300',
                 )}
                 {...rest}
-                disabled={loading}
+                disabled={loading || rest.disabled}
             >
                 {children}
                 {Icon && <Icon className={'w-4 h-4'} />}

@@ -25,10 +25,16 @@ class OrderTransformer extends Transformer
             'total' => $model->total,
             'status' => $model->status,
             'product_id' => $model->product_id,
+            'server_id' => $model->server_id,
             'type' => $model->type ?? '?',
             'threat_index' => $model->threat_index,
             'created_at' => $model->created_at->toIso8601String(),
             'updated_at' => $model->updated_at->toIso8601String() ? $model->updated_at->toIso8601String() : null,
+            'user' => BillingSummaries::user($model->user),
+            'server' => BillingSummaries::server($model->server),
+            'product' => BillingSummaries::product($model->product),
+            'invoice' => BillingSummaries::invoice($model->invoice),
+            'exceptions_count' => (int) ($model->getAttribute('exceptions_count') ?? 0),
         ];
     }
 }

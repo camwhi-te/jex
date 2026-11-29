@@ -1,8 +1,15 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { debounce } from 'debounce';
-import { Link } from 'react-router-dom';
 import tw from 'twin.macro';
-import Pill, { PillStatus } from '@/elements/Pill';
+import {
+    CustomerLink,
+    OrderLink,
+    ProductLink,
+    ServerLink,
+    StatusBadge,
+    TypeLabel,
+    useMoney,
+} from '@admin/modules/billing/shared';
 import Input from '@/elements/Input';
 import CopyOnClick from '@/elements/CopyOnClick';
 import AdminTable, {
@@ -17,22 +24,9 @@ import AdminTable, {
     useTableHooks,
 } from '@/elements/AdminTable';
 import useFlash from '@/plugins/useFlash';
-import { formatDistanceToNowStrict } from 'date-fns';
+import { format, formatDistanceToNowStrict } from 'date-fns';
 import { InvoiceContext, InvoiceFilters, useGetInvoices, downloadInvoice } from '@/api/routes/admin/billing';
 import { DownloadIcon } from '@heroicons/react/outline';
-
-function type(state: string | null): PillStatus {
-    switch (state) {
-        case 'processed':
-            return 'success';
-        case 'failed':
-            return 'danger';
-        case 'pending':
-            return 'warn';
-        default:
-            return 'unknown';
-    }
-}
 
 const FilterField = ({
     label,
@@ -73,17 +67,26 @@ const FilterField = ({
     );
 };
 
-function InvoicesTable() {
+interface Props {
+    /** Embedded on a user's page: hide the customer column and filter. */
+    userId?: number;
+    /** Embedded on a server's page: hide the server column. */
+    serverId?: number;
+}
+
+function InvoicesTable({ userId, serverId }: Props) {
+    const money = useMoney();
     const { data: invoices, error } = useGetInvoices();
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { setSort, sort, setPage, sortDirection, filters, setFilters } = useContext(InvoiceContext);
     const [downloading, setDownloading] = useState<number | null>(null);
 
+    const direction = (key: string) => (sort === key ? (sortDirection ? 1 : 2) : null);
+
     const onSearch = (query: string): Promise<void> => {
-        return new Promise(resolve => {
-            setFilters(current => ({ ...current, number: query || undefined }));
-            return resolve();
-        });
+        setFilters(current => ({ ...current, number: query || undefined }));
+
+        return Promise.resolve();
     };
 
     const download = (id: number, number: string | null) => {
@@ -106,12 +109,14 @@ function InvoicesTable() {
     return (
         <AdminTable>
             <div css={tw`flex flex-wrap items-end gap-4 px-6 py-4`}>
-                <FilterField
-                    label={'Billed To'}
-                    placeholder={'Filter by username or email...'}
-                    value={filters?.user ?? ''}
-                    onChange={value => setFilters(current => ({ ...current, user: value || undefined }))}
-                />
+                {!userId && (
+                    <FilterField
+                        label={'Billed To'}
+                        placeholder={'Filter by username or email...'}
+                        value={filters?.user ?? ''}
+                        onChange={value => setFilters(current => ({ ...current, user: value || undefined }))}
+                    />
+                )}
                 <FilterField
                     label={'Status'}
                     placeholder={'pending, processed, failed, expired...'}
@@ -121,80 +126,103 @@ function InvoicesTable() {
             </div>
             <ContentWrapper onSearch={onSearch}>
                 <Pagination data={invoices} onPageSelect={setPage}>
-                    <div css={tw`overflow-x-auto`}>
-                        <table css={tw`w-full table-auto`}>
+                    <div className={'overflow-x-auto'}>
+                        <table className={'w-full table-auto'}>
                             <TableHead>
                                 <TableHeader
-                                    name={'Invoice #'}
-                                    direction={sort === 'number' ? (sortDirection ? 1 : 2) : null}
+                                    name={'Invoice'}
+                                    direction={direction('number')}
                                     onClick={() => setSort('number')}
                                 />
-                                <TableHeader name={'Billed To'} />
-                                <TableHeader name={'Total'} />
+                                {!userId && <TableHeader name={'Billed to'} />}
+                                <TableHeader name={'Order'} />
+                                {!serverId && <TableHeader name={'Server'} />}
                                 <TableHeader name={'Status'} />
                                 <TableHeader
-                                    name={'Generated At'}
-                                    direction={sort === 'generated_at' ? (sortDirection ? 1 : 2) : null}
+                                    name={'Generated'}
+                                    direction={direction('generated_at')}
                                     onClick={() => setSort('generated_at')}
                                 />
+                                <TableHeader name={'Total'} />
                                 <TableHeader />
                             </TableHead>
                             <TableBody>
-                                {invoices !== undefined &&
-                                    invoices.items.length > 0 &&
-                                    invoices.items.map(invoice => (
-                                        <TableRow key={invoice.id}>
-                                            <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                <CopyOnClick text={invoice.number ?? invoice.id}>
-                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
-                                                        {invoice.number ?? `#${invoice.id}`}
-                                                    </code>
-                                                </CopyOnClick>
+                                {invoices?.items.map(invoice => (
+                                    <TableRow key={invoice.id}>
+                                        <td className={'px-6 py-3 text-sm'}>
+                                            <CopyOnClick text={invoice.number ?? invoice.id}>
+                                                <span className={'font-mono text-neutral-200'}>
+                                                    {invoice.number ?? `#${invoice.id}`}
+                                                </span>
+                                            </CopyOnClick>
+                                            {invoice.product && (
+                                                <span className={'block text-xs text-neutral-500'}>
+                                                    <ProductLink product={invoice.product} withCategory />
+                                                </span>
+                                            )}
+                                        </td>
+                                        {!userId && (
+                                            <td className={'px-6 py-3 text-sm'}>
+                                                <CustomerLink
+                                                    user={invoice.user}
+                                                    fallback={`${
+                                                        invoice.user.username ?? invoice.user.email ?? 'Unknown'
+                                                    } (deleted)`}
+                                                />
                                             </td>
-                                            <td css={tw`px-6 py-4`}>
-                                                {invoice.user.id ? (
-                                                    <Link
-                                                        to={`/admin/users/${invoice.user.id}`}
-                                                        css={tw`hover:brightness-125`}
-                                                    >
-                                                        {invoice.user.username ?? invoice.user.email ?? 'Unknown'}
-                                                    </Link>
-                                                ) : (
-                                                    invoice.user.username ?? invoice.user.email ?? 'Unknown'
-                                                )}
+                                        )}
+                                        <td className={'px-6 py-3 text-sm'}>
+                                            {invoice.order ? (
+                                                <span className={'inline-flex items-center gap-2'}>
+                                                    <OrderLink id={invoice.order.id} />
+                                                    <TypeLabel type={invoice.order.type} />
+                                                </span>
+                                            ) : (
+                                                <span className={'text-neutral-500'}>
+                                                    Order #{invoice.order_id} (deleted)
+                                                </span>
+                                            )}
+                                        </td>
+                                        {!serverId && (
+                                            <td className={'max-w-[12rem] truncate px-6 py-3 text-sm'}>
+                                                <ServerLink server={invoice.server} billing />
                                             </td>
-                                            <td css={tw`px-6 py-4 text-white font-bold`}>
-                                                {invoice.total !== null ? `$${invoice.total}` : '—'}
-                                            </td>
-                                            <td css={tw`px-6 py-4 text-left`}>
-                                                {invoice.status ? (
-                                                    <Pill size={'small'} type={type(invoice.status)}>
-                                                        {invoice.status}
-                                                    </Pill>
-                                                ) : (
-                                                    '—'
-                                                )}
-                                            </td>
-                                            <td css={tw`px-6 py-4`}>
-                                                {invoice.generated_at
-                                                    ? formatDistanceToNowStrict(invoice.generated_at, {
-                                                          addSuffix: true,
-                                                      })
-                                                    : 'Pending'}
-                                            </td>
-                                            <td css={tw`pr-6 py-4 text-right`}>
-                                                <button
-                                                    type={'button'}
-                                                    aria-label={'Download invoice'}
-                                                    disabled={downloading === invoice.id}
-                                                    onClick={() => download(invoice.id, invoice.number)}
-                                                    css={tw`text-neutral-400 hover:text-neutral-100 transition-colors duration-150 disabled:opacity-50`}
-                                                >
-                                                    <DownloadIcon css={tw`w-5 h-5`} />
-                                                </button>
-                                            </td>
-                                        </TableRow>
-                                    ))}
+                                        )}
+                                        <td className={'px-6 py-3 text-sm'}>
+                                            {invoice.status ? <StatusBadge status={invoice.status} /> : '—'}
+                                        </td>
+                                        <td
+                                            className={'whitespace-nowrap px-6 py-3 text-sm text-neutral-400'}
+                                            title={
+                                                invoice.generated_at ? format(invoice.generated_at, 'PPpp') : undefined
+                                            }
+                                        >
+                                            {invoice.generated_at
+                                                ? formatDistanceToNowStrict(invoice.generated_at, { addSuffix: true })
+                                                : 'Pending'}
+                                        </td>
+                                        <td
+                                            className={
+                                                'whitespace-nowrap px-6 py-3 text-sm font-semibold tabular-nums text-neutral-50'
+                                            }
+                                        >
+                                            {invoice.total !== null ? money(invoice.total) : '—'}
+                                        </td>
+                                        <td className={'pr-6 text-right'}>
+                                            <button
+                                                type={'button'}
+                                                aria-label={`Download invoice ${invoice.number ?? invoice.id}`}
+                                                disabled={downloading === invoice.id}
+                                                onClick={() => download(invoice.id, invoice.number)}
+                                                className={
+                                                    'rounded-lg p-1.5 text-neutral-400 transition-colors duration-150 hover:bg-white/10 hover:text-neutral-100 disabled:opacity-50'
+                                                }
+                                            >
+                                                <DownloadIcon className={'h-5 w-5'} />
+                                            </button>
+                                        </td>
+                                    </TableRow>
+                                ))}
                             </TableBody>
                         </table>
                         {invoices === undefined ? <Loading /> : invoices.items.length < 1 ? <NoItems /> : null}
@@ -205,12 +233,15 @@ function InvoicesTable() {
     );
 }
 
-export default () => {
-    const hooks = useTableHooks<InvoiceFilters>();
+export default ({ userId, serverId }: Props) => {
+    const hooks = useTableHooks<InvoiceFilters>({
+        ...(userId ? { user_id: userId } : {}),
+        ...(serverId ? { server_id: serverId } : {}),
+    });
 
     return (
         <InvoiceContext.Provider value={hooks}>
-            <InvoicesTable />
+            <InvoicesTable userId={userId} serverId={serverId} />
         </InvoiceContext.Provider>
     );
 };

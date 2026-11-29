@@ -1,4 +1,3 @@
-import Pill, { PillStatus } from '@/elements/Pill';
 import PageContentBlock from '@/elements/PageContentBlock';
 import { useContext, useEffect, useState } from 'react';
 import useFlash from '@/plugins/useFlash';
@@ -19,31 +18,12 @@ import { getAllOrders, useGetOrders } from '@/api/routes/account/billing/orders'
 import { Context as OrderContext } from '@/api/routes/account/billing/orders/index';
 import { OrderFilters } from '@/api/routes/account/billing/orders/types';
 import { Order } from '@definitions/account/billing';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-    faCheckCircle,
-    faClockRotateLeft,
-    faReceipt,
-    faServer,
-    faWallet,
-    faXmarkCircle,
-} from '@fortawesome/free-solid-svg-icons';
+import { faClockRotateLeft, faReceipt, faServer, faWallet } from '@fortawesome/free-solid-svg-icons';
 import StatTile from '@/elements/billing/StatTile';
 import Money from '@/elements/billing/Money';
 import InvoiceIcon from './InvoiceIcon';
-
-export function type(state: string): PillStatus {
-    switch (state) {
-        case 'processed':
-            return 'success';
-        case 'failed':
-            return 'danger';
-        case 'pending':
-            return 'warn';
-        default:
-            return 'unknown';
-    }
-}
+import { Link } from 'react-router-dom';
+import { StatusBadge, TypeLabel } from '@/elements/billing/badges';
 
 function OrderTable({ server_id }: { server_id?: number }) {
     const { data: orders, error } = useGetOrders();
@@ -120,34 +100,29 @@ function OrderTable({ server_id }: { server_id?: number }) {
                                                 </CopyOnClick>
                                             </td>
                                             <td className={'px-6 py-4 text-white font-bold'}>
-                                                <Money value={order.total} suffix={'/mo'} />
+                                                <Money value={order.total} />
                                             </td>
                                             <td className={'px-6 py-4'}>{order.description}</td>
                                             <td className={'px-6 py-4'}>
                                                 {formatDistanceToNowStrict(order.created_at, { addSuffix: true })}
                                             </td>
                                             <td className={'px-6 py-4 text-left'}>
-                                                <Pill size={'small'} type={type(order.status)}>
-                                                    {order.status}
-                                                </Pill>
+                                                <StatusBadge status={order.status} />
                                             </td>
                                             <td className={'pr-12 py-4 text-center'}>
-                                                <Pill size={'small'} type={order.type === 'new' ? 'success' : 'info'}>
-                                                    {order.type.toUpperCase()}
-                                                </Pill>
+                                                <TypeLabel type={order.type} />
                                             </td>
                                             {!server_id && (
                                                 <td className={'px-6 py-4 text-left ml-4'}>
-                                                    {order.server_id ? (
-                                                        <FontAwesomeIcon
-                                                            icon={faCheckCircle}
-                                                            className={'text-green-400'}
-                                                        />
+                                                    {order.relationships.server ? (
+                                                        <Link
+                                                            to={`/server/${order.relationships.server.id}`}
+                                                            className={'text-neutral-200 hover:text-theme-primary'}
+                                                        >
+                                                            {order.relationships.server.name}
+                                                        </Link>
                                                     ) : (
-                                                        <FontAwesomeIcon
-                                                            icon={faXmarkCircle}
-                                                            className={'text-red-400'}
-                                                        />
+                                                        <span className={'text-neutral-500'}>—</span>
                                                     )}
                                                 </td>
                                             )}

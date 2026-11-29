@@ -1,5 +1,5 @@
-export type OrderStatus = 'pending' | 'expired' | 'failed' | 'processed';
-export type OrderType = 'new' | 'upg' | 'ren';
+export type OrderStatus = 'pending' | 'processing' | 'expired' | 'failed' | 'processed';
+export type OrderType = 'new' | 'upgrade' | 'renewal';
 
 export interface OrderFilters {
     id?: number;

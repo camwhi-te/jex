@@ -53,6 +53,7 @@ use Everest\Exceptions\Http\Server\ServerStateConflictException;
  * @property \Illuminate\Database\Eloquent\Collection|ActivityLog[] $activity
  * @property int|null $activity_count
  * @property Allocation|null $allocation
+ * @property Product|null $product
  * @property \Illuminate\Database\Eloquent\Collection|Allocation[] $allocations
  * @property int|null $allocations_count
  * @property \Illuminate\Database\Eloquent\Collection|Backup[] $backups

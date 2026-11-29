@@ -1,5 +1,8 @@
-import Pill, { PillStatus } from '@/elements/Pill';
-import { useGetOrders, OrderContext } from '@/api/routes/admin/billing';
+import { useContext, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { format, formatDistanceToNowStrict } from 'date-fns';
+import { ChevronRightIcon, DocumentTextIcon } from '@heroicons/react/outline';
+import { useGetOrders, OrderContext, OrderFilters } from '@/api/routes/admin/billing';
 import AdminTable, {
     ContentWrapper,
     Pagination,
@@ -11,47 +14,45 @@ import AdminTable, {
     NoItems,
     useTableHooks,
 } from '@/elements/AdminTable';
-import CopyOnClick from '@/elements/CopyOnClick';
-import tw from 'twin.macro';
-import { useContext, useEffect } from 'react';
-import useFlash from '@/plugins/useFlash';
-import { formatDistanceToNowStrict } from 'date-fns';
 import Spinner from '@/elements/Spinner';
-import { OrderFilters } from '@/api/routes/admin/billing';
+import useFlash from '@/plugins/useFlash';
+import {
+    CustomerLink,
+    ProductLink,
+    RiskBadge,
+    ServerLink,
+    StatusBadge,
+    TypeLabel,
+    billingPaths,
+    useMoney,
+} from '@admin/modules/billing/shared';
 
-export function type(state: string): PillStatus {
-    switch (state) {
-        case 'processed':
-            return 'success';
-        case 'failed':
-            return 'danger';
-        case 'pending':
-            return 'warn';
-        default:
-            return 'unknown';
-    }
+const cell = 'px-6 py-3 text-sm';
+
+interface Props {
+    /** Embedded on a user's page: hide the customer column. */
+    userId?: number;
+    /** Embedded on a server's page: hide the server column and the risk score. */
+    serverId?: number;
 }
 
-function getColor(index: number) {
-    if (index >= 50) return 'danger';
-    if (index >= 25) return 'warn';
-    else return 'success';
-}
-
-function OrderTable({ minimal }: { minimal?: boolean }) {
+function OrderTable({ userId, serverId }: Props) {
+    const money = useMoney();
     const { data: orders, error } = useGetOrders();
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { setSort, sort, setPage, sortDirection, setFilters } = useContext(OrderContext);
 
+    const direction = (key: string) => (sort === key ? (sortDirection ? 1 : 2) : null);
+    // Keep the embedding scope when searching.
+    const scope: OrderFilters = {
+        ...(userId ? { user_id: userId } : {}),
+        ...(serverId ? { server_id: serverId } : {}),
+    };
+
     const onSearch = (query: string): Promise<void> => {
-        return new Promise(resolve => {
-            if (query.length < 2) {
-                setFilters(null);
-            } else {
-                if (!minimal) setFilters({ description: query });
-            }
-            return resolve();
-        });
+        setFilters(query.length < 2 ? (Object.keys(scope).length ? scope : null) : { ...scope, description: query });
+
+        return Promise.resolve();
     };
 
     useEffect(() => {
@@ -64,124 +65,162 @@ function OrderTable({ minimal }: { minimal?: boolean }) {
     }, [error]);
 
     return (
-        <>
-            <AdminTable>
-                <ContentWrapper onSearch={onSearch}>
-                    <Pagination data={orders} onPageSelect={setPage}>
-                        <div css={tw`overflow-x-auto`}>
-                            <table css={tw`w-full table-auto`}>
-                                <TableHead>
-                                    {!minimal && (
-                                        <TableHeader
-                                            name={'ID'}
-                                            direction={sort === 'id' ? (sortDirection ? 1 : 2) : null}
-                                            onClick={() => setSort('id')}
-                                        />
-                                    )}
+        <AdminTable>
+            <ContentWrapper onSearch={onSearch}>
+                <Pagination data={orders} onPageSelect={setPage}>
+                    <div className={'overflow-x-auto'}>
+                        <table className={'w-full table-auto'}>
+                            <TableHead>
+                                <TableHeader name={'Order'} direction={direction('id')} onClick={() => setSort('id')} />
+                                {!userId && <TableHeader name={'Customer'} />}
+                                {!serverId && <TableHeader name={'Server'} />}
+                                <TableHeader name={'Product'} />
+                                <TableHeader name={'Status'} />
+                                {!serverId && (
                                     <TableHeader
-                                        name={'Total Price'}
-                                        direction={sort === 'total' ? (sortDirection ? 1 : 2) : null}
-                                        onClick={() => setSort('total')}
+                                        name={'Risk'}
+                                        direction={direction('threat_index')}
+                                        onClick={() => setSort('threat_index')}
                                     />
-                                    {!minimal && <TableHeader name={'Description'} />}
-                                    <TableHeader
-                                        name={'Created At'}
-                                        direction={sort === 'created_at' ? (sortDirection ? 1 : 2) : null}
-                                        onClick={() => setSort('created_at')}
-                                    />
-                                    <TableHeader name={'Payment State'} />
-                                    <TableHeader
-                                        name={'Order Type'}
-                                        direction={sort === 'type' ? (sortDirection ? 1 : 2) : null}
-                                        onClick={() => setSort('type')}
-                                    />
-                                    {!minimal && (
-                                        <TableHeader
-                                            name={'Threat Index'}
-                                            direction={sort === 'threat_index' ? (sortDirection ? 1 : 2) : null}
-                                            onClick={() => setSort('threat_index')}
-                                        />
-                                    )}
-                                    <TableHeader />
-                                </TableHead>
-                                <TableBody>
-                                    {orders !== undefined &&
-                                        orders.items.length > 0 &&
-                                        orders.items.map(order => (
-                                            <TableRow key={order.id}>
-                                                {!minimal && (
-                                                    <td
-                                                        css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}
+                                )}
+                                <TableHeader
+                                    name={'Placed'}
+                                    direction={direction('created_at')}
+                                    onClick={() => setSort('created_at')}
+                                />
+                                <TableHeader
+                                    name={'Amount'}
+                                    direction={direction('total')}
+                                    onClick={() => setSort('total')}
+                                />
+                                <TableHeader />
+                            </TableHead>
+                            <TableBody>
+                                {orders?.items.map(order => (
+                                    <TableRow key={order.id}>
+                                        <td className={cell}>
+                                            <Link to={billingPaths.order(order.id)} className={'group block min-w-0'}>
+                                                <span className={'flex items-center gap-2'}>
+                                                    <span
+                                                        className={
+                                                            'font-mono text-xs text-neutral-400 group-hover:text-theme-primary'
+                                                        }
                                                     >
-                                                        <CopyOnClick text={order.id}>
-                                                            <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
-                                                                {order.id}
-                                                            </code>
-                                                        </CopyOnClick>
-                                                    </td>
-                                                )}
-                                                <td className={'px-6 py-4 text-white font-bold'}>${order.total}</td>
-                                                {!minimal && (
-                                                    <td className={'px-6 py-4'}>
-                                                        {order.name.slice(0, 8)} {order.description}
-                                                    </td>
-                                                )}
-                                                <td className={'px-6 py-4'}>
-                                                    {formatDistanceToNowStrict(order.created_at, { addSuffix: true })}
-                                                </td>
-                                                <td className={'px-6 py-4 text-left'}>
-                                                    <Pill size={'small'} type={type(order.status)}>
-                                                        {order.status}
-                                                    </Pill>
-                                                </td>
-                                                <td className={'pr-12 py-4 text-right'}>
-                                                    <Pill
-                                                        size={'small'}
-                                                        type={order.type === 'new' ? 'success' : 'info'}
+                                                        #{order.id}
+                                                    </span>
+                                                    <TypeLabel type={order.type} />
+                                                    {order.invoice && (
+                                                        <DocumentTextIcon
+                                                            className={'h-3.5 w-3.5 text-neutral-500'}
+                                                            aria-label={`Invoice ${order.invoice.number ?? ''}`}
+                                                        />
+                                                    )}
+                                                </span>
+                                                <span
+                                                    className={
+                                                        'block max-w-xs truncate text-neutral-200 group-hover:text-neutral-50'
+                                                    }
+                                                    title={order.description}
+                                                >
+                                                    {order.description}
+                                                </span>
+                                            </Link>
+                                        </td>
+                                        {!userId && (
+                                            <td className={cell}>
+                                                <CustomerLink
+                                                    user={order.user}
+                                                    fallback={`User #${order.user_id} (deleted)`}
+                                                />
+                                            </td>
+                                        )}
+                                        {!serverId && (
+                                            <td className={`${cell} max-w-[12rem] truncate`}>
+                                                <ServerLink server={order.server} billing />
+                                            </td>
+                                        )}
+                                        <td className={`${cell} whitespace-nowrap`}>
+                                            <ProductLink product={order.product} withCategory />
+                                        </td>
+                                        <td className={cell}>
+                                            <span className={'inline-flex items-center gap-1.5'}>
+                                                <StatusBadge status={order.status} />
+                                                {order.exceptions_count > 0 && (
+                                                    <span
+                                                        className={
+                                                            'rounded-full bg-red-500/10 px-1.5 text-xs text-red-300 ring-1 ring-red-500/30'
+                                                        }
+                                                        title={`${order.exceptions_count} billing exception(s)`}
                                                     >
-                                                        {order.type.toUpperCase()}
-                                                    </Pill>
-                                                </td>
-                                                {!minimal && (
-                                                    <td className={'pr-12 py-4 text-right'}>
-                                                        <Pill
-                                                            size={'small'}
-                                                            type={
-                                                                order.threat_index > 0
-                                                                    ? getColor(order.threat_index)
-                                                                    : 'unknown'
-                                                            }
-                                                        >
-                                                            {order.threat_index < 0 ? (
-                                                                <span className={'text-xs inline-flex my-1'}>
-                                                                    <Spinner size={'small'} />
-                                                                    &nbsp;Processing
-                                                                </span>
-                                                            ) : (
-                                                                `${order.threat_index}/100`
-                                                            )}
-                                                        </Pill>
-                                                    </td>
+                                                        {order.exceptions_count}!
+                                                    </span>
                                                 )}
-                                            </TableRow>
-                                        ))}
-                                </TableBody>
-                            </table>
-                            {orders === undefined ? <Loading /> : orders.items.length < 1 ? <NoItems /> : null}
-                        </div>
-                    </Pagination>
-                </ContentWrapper>
-            </AdminTable>
-        </>
+                                            </span>
+                                        </td>
+                                        {!serverId && (
+                                            <td className={cell}>
+                                                {order.threat_index < 0 ? (
+                                                    <span
+                                                        className={
+                                                            'inline-flex items-center gap-2 text-xs text-neutral-400'
+                                                        }
+                                                    >
+                                                        <Spinner size={'small'} /> Scanning
+                                                    </span>
+                                                ) : (
+                                                    <span className={'inline-flex items-center gap-2'}>
+                                                        <span className={'tabular-nums text-neutral-300'}>
+                                                            {order.threat_index}
+                                                            <span className={'text-neutral-500'}>/100</span>
+                                                        </span>
+                                                        <RiskBadge index={order.threat_index} />
+                                                    </span>
+                                                )}
+                                            </td>
+                                        )}
+                                        <td
+                                            className={`${cell} whitespace-nowrap text-neutral-400`}
+                                            title={format(order.created_at, 'PPpp')}
+                                        >
+                                            {formatDistanceToNowStrict(order.created_at, { addSuffix: true })}
+                                        </td>
+                                        <td
+                                            className={`${cell} whitespace-nowrap font-semibold tabular-nums text-neutral-50`}
+                                        >
+                                            {money(order.total)}
+                                        </td>
+                                        <td className={'pr-4'}>
+                                            <Link
+                                                to={billingPaths.order(order.id)}
+                                                aria-label={`View order ${order.id}`}
+                                                className={
+                                                    'flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 hover:bg-white/10 hover:text-neutral-100'
+                                                }
+                                            >
+                                                <ChevronRightIcon className={'h-5 w-5'} />
+                                            </Link>
+                                        </td>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </table>
+                        {orders === undefined ? <Loading /> : orders.items.length < 1 ? <NoItems /> : null}
+                    </div>
+                </Pagination>
+            </ContentWrapper>
+        </AdminTable>
     );
 }
 
-export default ({ name, minimal }: { name?: string; minimal?: boolean }) => {
-    const hooks = useTableHooks<OrderFilters>({ name: name });
+export default ({ userId, serverId }: Props) => {
+    const hooks = useTableHooks<OrderFilters>({
+        ...(userId ? { user_id: userId } : {}),
+        ...(serverId ? { server_id: serverId } : {}),
+    });
 
     return (
         <OrderContext.Provider value={hooks}>
-            <OrderTable minimal={minimal} />
+            <OrderTable userId={userId} serverId={serverId} />
         </OrderContext.Provider>
     );
 };

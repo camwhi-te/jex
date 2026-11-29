@@ -6,6 +6,7 @@ use Everest\Models\User;
 use Everest\Models\Model;
 use Everest\Models\Server;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -27,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Server|null $server
  * @property Product $product
  * @property Invoice|null $invoice
+ * @property \Illuminate\Database\Eloquent\Collection|BillingException[] $exceptions
  */
 class Order extends Model
 {
@@ -113,6 +115,14 @@ class Order extends Model
     public function invoice(): HasOne
     {
         return $this->hasOne(Invoice::class, 'order_id');
+    }
+
+    /**
+     * Gets the billing exceptions raised while processing this order.
+     */
+    public function exceptions(): HasMany
+    {
+        return $this->hasMany(BillingException::class, 'order_id');
     }
 
     /**

@@ -5,6 +5,7 @@ namespace Everest\Http\Controllers\Api\Application\Billing;
 use Everest\Facades\Activity;
 use Illuminate\Http\Response;
 use Spatie\QueryBuilder\QueryBuilder;
+use Spatie\QueryBuilder\AllowedFilter;
 use Everest\Models\Billing\BillingException;
 use Everest\Exceptions\Http\QueryValueOutOfRangeHttpException;
 use Everest\Transformers\Api\Application\BillingExceptionTransformer;
@@ -32,9 +33,15 @@ class BillingExceptionController extends ApplicationApiController
             throw new QueryValueOutOfRangeHttpException('per_page', 1, 100);
         }
 
-        $exceptions = QueryBuilder::for(BillingException::query())
-            ->allowedFilters(...['id', 'title'])
+        $exceptions = QueryBuilder::for(BillingException::query()->with(['order.user:id,username,email', 'order.server:id,uuid,name']))
+            ->allowedFilters(...[
+                'id', 'title',
+                AllowedFilter::exact('order_id'),
+                AllowedFilter::exact('exception_type'),
+                AllowedFilter::callback('user_id', fn ($query, $value) => $query->whereHas('order', fn ($q) => $q->where('user_id', $value))),
+            ])
             ->allowedSorts(...['id', 'title', 'exception_type', 'created_at'])
+            ->defaultSort('-id')
             ->paginate($perPage);
 
         return $this->transform($exceptions, BillingExceptionTransformer::class);

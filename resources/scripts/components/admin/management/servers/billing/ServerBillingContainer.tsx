@@ -98,7 +98,7 @@ export default () => {
                     </div>
                 </AdminBox>
                 <div className={'lg:col-span-3'}>
-                    <OrdersTable minimal name={server.uuid.slice(0, 8)} />
+                    <OrdersTable serverId={server.id} />
                 </div>
             </div>
         </div>

@@ -9,6 +9,7 @@ import { SubNavigation, SubNavigationLink } from '@admin/SubNavigation';
 import OverviewContainer from '@/components/admin/modules/billing/overview/OverviewContainer';
 import CategoryTable from '@admin/modules/billing/products/CategoryTable';
 import OrdersContainer from '@admin/modules/billing/orders/OrdersContainer';
+import OrderDetailContainer from '@admin/modules/billing/orders/OrderDetailContainer';
 import InvoicesContainer from '@admin/modules/billing/invoices/InvoicesContainer';
 import ProductContainer from '@admin/modules/billing/products/ProductContainer';
 import CategoryContainer from '@admin/modules/billing/products/CategoryContainer';
@@ -82,6 +83,7 @@ export default () => {
                 <Route path={'/categories/:id/products/:productId'} element={<ProductContainer />} />
 
                 <Route path={'/orders'} element={<OrdersContainer />} />
+                <Route path={'/orders/:orderId'} element={<OrderDetailContainer />} />
 
                 <Route path={'/invoices'} element={<InvoicesContainer />} />
 

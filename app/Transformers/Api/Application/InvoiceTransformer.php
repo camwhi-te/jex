@@ -2,6 +2,7 @@
 
 namespace Everest\Transformers\Api\Application;
 
+use Everest\Models\Billing\Order;
 use Everest\Models\Billing\Invoice;
 use Everest\Transformers\Api\Transformer;
 
@@ -17,7 +18,7 @@ class InvoiceTransformer extends Transformer
      */
     public function transform(Invoice $model): array
     {
-        $order = $model->order;
+        $order = $model->getRelationValue('order');
 
         return [
             'id' => $model->id,
@@ -31,6 +32,10 @@ class InvoiceTransformer extends Transformer
                 'username' => $order->user->username ?? $model->snapshot['billed_to']['username'] ?? null,
                 'email' => $order->user->email ?? $model->snapshot['billed_to']['email'] ?? null,
             ],
+            'order' => BillingSummaries::order($order),
+            // invoices.order_id has no foreign key, so the order may have been removed.
+            'server' => $order instanceof Order ? BillingSummaries::server($order->server) : null,
+            'product' => $order instanceof Order ? BillingSummaries::product($order->getRelationValue('product')) : null,
             'generated_at' => $model->generated_at?->toIso8601String(),
             'created_at' => $model->created_at->toIso8601String(),
         ];

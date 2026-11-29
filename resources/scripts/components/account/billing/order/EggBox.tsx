@@ -1,9 +1,7 @@
-import { Dispatch, SetStateAction } from 'react';
-import GreyRowBox from '@/elements/GreyRowBox';
-import { CheckCircleIcon, CubeIcon } from '@heroicons/react/solid';
-import classNames from 'classnames';
-import { type Egg } from '@definitions/account/billing';
-import { colors } from '@/lib/theme';
+import type { Dispatch, SetStateAction } from 'react';
+import { CubeIcon } from '@heroicons/react/outline';
+import type { Egg } from '@definitions/account/billing';
+import OptionTile from '@/elements/billing/OptionTile';
 
 interface Props {
     egg: Egg;
@@ -11,19 +9,6 @@ interface Props {
     setSelected: Dispatch<SetStateAction<number | undefined>>;
 }
 
-export default ({ egg, selected, setSelected }: Props) => {
-    return (
-        <div onClick={() => setSelected(egg.id)} className={'relative'}>
-            <GreyRowBox>
-                <CheckCircleIcon
-                    className={classNames(
-                        'transition-colors duration-500 absolute w-5 h-5 top-2 right-2',
-                        selected === egg.id ? 'text-green-500' : 'text-gray-500',
-                    )}
-                />
-                <CubeIcon className={'mr-2 w-8 h-8'} style={{ color: colors.primary }} />
-                <p className={'text-gray-200 font-semibold'}>{egg.name}</p>
-            </GreyRowBox>
-        </div>
-    );
-};
+export default ({ egg, selected, setSelected }: Props) => (
+    <OptionTile selected={selected === egg.id} onSelect={() => setSelected(egg.id)} icon={CubeIcon} title={egg.name} />
+);

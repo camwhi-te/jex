@@ -44,3 +44,16 @@ export const yearlySavings = (product: PricedProduct): number => {
 
     return saving > 0 ? Math.floor(saving * 100) : 0;
 };
+
+/** Currency formatter that degrades to "symbol + amount" for unknown currency codes. */
+export function moneyFormatter(code: string, symbol: string, options: Intl.NumberFormatOptions = {}) {
+    try {
+        const formatter = new Intl.NumberFormat(undefined, { style: 'currency', currency: code, ...options });
+
+        return (value: number) => formatter.format(value);
+    } catch {
+        const digits = options.maximumFractionDigits ?? 2;
+
+        return (value: number) => `${symbol}${value.toFixed(digits)}`;
+    }
+}

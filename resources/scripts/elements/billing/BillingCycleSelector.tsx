@@ -1,9 +1,7 @@
-import classNames from 'classnames';
-import { CalendarIcon, CheckCircleIcon } from '@heroicons/react/solid';
-import GreyRowBox from '@/elements/GreyRowBox';
+import { CalendarIcon, RefreshIcon } from '@heroicons/react/outline';
+import { BillingCycle, priceFor, yearlySavings } from '@/lib/billing';
+import OptionTile from '@/elements/billing/OptionTile';
 import Money from '@/elements/billing/Money';
-import { BillingCycle, cycleSuffix, priceFor, yearlySavings } from '@/lib/billing';
-import { colors } from '@/lib/theme';
 
 interface Props {
     product: { price: number; yearlyPrice: number | null };
@@ -11,52 +9,47 @@ interface Props {
     setSelected: (cycle: BillingCycle) => void;
 }
 
-const CYCLES: { cycle: BillingCycle; label: string }[] = [
-    { cycle: 'monthly', label: 'Monthly' },
-    { cycle: 'yearly', label: 'Yearly' },
-];
-
 /**
  * Lets a customer choose whether to pay monthly or yearly. Only render this for products that
  * offer yearly billing.
  */
 export default ({ product, selected, setSelected }: Props) => {
     const savings = yearlySavings(product);
+    const yearly = priceFor(product, 'yearly');
 
     return (
-        <div className={'grid lg:grid-cols-2 gap-4'}>
-            {CYCLES.map(({ cycle, label }) => (
-                <div
-                    key={cycle}
-                    role={'radio'}
-                    aria-checked={selected === cycle}
-                    tabIndex={0}
-                    onClick={() => setSelected(cycle)}
-                    onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSelected(cycle)}
-                    className={'relative cursor-pointer'}
-                >
-                    <GreyRowBox>
-                        <CheckCircleIcon
-                            className={classNames(
-                                'transition-colors duration-500 absolute w-5 h-5 top-2 right-2',
-                                selected === cycle ? 'text-green-500' : 'text-gray-500',
-                            )}
-                        />
-                        <CalendarIcon className={'mr-2 w-8 h-8'} style={{ color: colors.primary }} />
-                        <p className={'text-gray-200 font-semibold'}>
-                            {label}
-                            <span className={'font-medium ml-2 text-gray-400 text-sm'}>
-                                <Money value={priceFor(product, cycle)} suffix={` ${cycleSuffix(cycle)}`} />
-                            </span>
-                            {cycle === 'yearly' && savings > 0 && (
-                                <span className={'block text-xs text-green-400 mt-0.5'}>
-                                    Save {savings}% compared to paying monthly
-                                </span>
-                            )}
-                        </p>
-                    </GreyRowBox>
-                </div>
-            ))}
+        <div className={'grid gap-3 lg:grid-cols-2'} role={'radiogroup'} aria-label={'Billing cycle'}>
+            <OptionTile
+                selected={selected === 'monthly'}
+                onSelect={() => setSelected('monthly')}
+                icon={RefreshIcon}
+                title={'Monthly'}
+                description={'Pay as you go, cancel any time.'}
+                aside={
+                    <span className={'font-medium text-neutral-100'}>
+                        <Money value={priceFor(product, 'monthly')} />
+                        <span className={'block text-xs font-normal text-neutral-500'}>per month</span>
+                    </span>
+                }
+            />
+            <OptionTile
+                selected={selected === 'yearly'}
+                onSelect={() => setSelected('yearly')}
+                icon={CalendarIcon}
+                title={'Yearly'}
+                badge={savings > 0 ? `Save ${savings}%` : undefined}
+                description={
+                    <>
+                        One payment for 12 months (≈ <Money value={yearly / 12} /> per month).
+                    </>
+                }
+                aside={
+                    <span className={'font-medium text-neutral-100'}>
+                        <Money value={yearly} />
+                        <span className={'block text-xs font-normal text-neutral-500'}>per year</span>
+                    </span>
+                }
+            />
         </div>
     );
 };

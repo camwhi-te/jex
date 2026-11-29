@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Everest\Models\Billing\Category;
 use Spatie\QueryBuilder\QueryBuilder;
 use Everest\Exceptions\DisplayException;
+use Everest\Services\Billing\CatalogueService;
 use Everest\Transformers\Api\Application\CategoryTransformer;
 use Everest\Exceptions\Http\QueryValueOutOfRangeHttpException;
 use Everest\Http\Requests\Api\Application\ApplicationApiRequest;
@@ -19,13 +20,14 @@ use Everest\Http\Requests\Api\Application\Billing\Categories\GetBillingCategorie
 use Everest\Http\Requests\Api\Application\Billing\Categories\StoreBillingCategoryRequest;
 use Everest\Http\Requests\Api\Application\Billing\Categories\DeleteBillingCategoryRequest;
 use Everest\Http\Requests\Api\Application\Billing\Categories\UpdateBillingCategoryRequest;
+use Everest\Http\Requests\Api\Application\Billing\Categories\DuplicateBillingCategoryRequest;
 
 class CategoryController extends ApplicationApiController
 {
     /**
      * CategoryController constructor.
      */
-    public function __construct()
+    public function __construct(private CatalogueService $catalogueService)
     {
         parent::__construct();
     }
@@ -114,6 +116,23 @@ class CategoryController extends ApplicationApiController
     public function view(GetBillingCategoryRequest $request, Category $category): array
     {
         return $this->transform($category, CategoryTransformer::class);
+    }
+
+    /**
+     * Copy a category (hidden from customers until reviewed), with its products by default.
+     */
+    public function duplicate(DuplicateBillingCategoryRequest $request, Category $category): array
+    {
+        $copy = $this->catalogueService->duplicateCategory($category, $request->boolean('with_products', true));
+
+        Activity::event('admin:billing:categories:duplicate')
+            ->subject($copy)
+            ->property('source_category_id', $category->id)
+            ->property('with_products', $request->boolean('with_products', true))
+            ->description('A billing category was duplicated')
+            ->log();
+
+        return $this->transform($copy, CategoryTransformer::class);
     }
 
     /**

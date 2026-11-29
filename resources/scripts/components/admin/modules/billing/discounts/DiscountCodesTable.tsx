@@ -16,7 +16,7 @@ import { useContext, useEffect } from 'react';
 import useFlash from '@/plugins/useFlash';
 import { DiscountCodeFilters } from '@/api/routes/admin/billing';
 import { formatDistanceToNowStrict } from 'date-fns';
-import { useStoreState } from '@/state/hooks';
+import { useMoney } from '@admin/modules/billing/shared';
 import DiscountCodeDialog from './DiscountCodeDialog';
 import DeleteDiscountCodeButton from './DeleteDiscountCodeButton';
 
@@ -25,7 +25,7 @@ function DiscountCodesTable() {
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { setSort, sort, setPage, sortDirection, setFilters } = useContext(DiscountCodeContext);
 
-    const currency = useStoreState(state => state.everest.data!.billing.currency.symbol);
+    const money = useMoney();
 
     const onSearch = (query: string): Promise<void> => {
         return new Promise(resolve => {
@@ -96,8 +96,10 @@ function DiscountCodesTable() {
                                                     </CopyOnClick>
                                                 </td>
                                                 <td className={'px-6 py-4'}>
-                                                    {discountCode.value}
-                                                    {discountCode.type === 'percentage' ? '%' : currency} off
+                                                    {discountCode.type === 'percentage'
+                                                        ? `${discountCode.value}%`
+                                                        : money(discountCode.value)}{' '}
+                                                    off
                                                 </td>
                                                 <td className={'px-6 py-4'}>
                                                     {discountCode.uses ? `${discountCode.uses} remaining` : 'Unlimited'}

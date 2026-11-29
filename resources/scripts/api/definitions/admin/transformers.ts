@@ -186,6 +186,12 @@ export default class Transformers {
         threat_index: data.threat_index,
         created_at: new Date(data.created_at),
         updated_at: data.updated_at ? new Date(data.updated_at) : null,
+        server_id: data.server_id ?? null,
+        user: data.user ?? null,
+        server: data.server ?? null,
+        product: data.product ?? null,
+        invoice: data.invoice ?? null,
+        exceptions_count: data.exceptions_count ?? 0,
     });
 
     static toInvoice = ({ attributes: data }: FractalResponseData): Models.Invoice => ({
@@ -196,6 +202,9 @@ export default class Transformers {
         total: data.total,
         status: data.status,
         user: data.user,
+        order: data.order ?? null,
+        server: data.server ?? null,
+        product: data.product ?? null,
         generated_at: data.generated_at ? new Date(data.generated_at) : null,
         created_at: new Date(data.created_at),
     });
@@ -367,8 +376,12 @@ export default class Transformers {
         description: attributes.description,
         title: attributes.title,
         exception_type: attributes.exception_type,
+        order_id: attributes.order_id ?? undefined,
+        order: attributes.order ?? null,
+        user: attributes.user ?? null,
+        server: attributes.server ?? null,
         created_at: new Date(attributes.created_at),
-        updated_at: new Date(attributes.last_used_at),
+        updated_at: attributes.updated_at ? new Date(attributes.updated_at) : null,
     });
 
     static toDiscountCode = ({ attributes }: FractalResponseData): Models.DiscountCode => ({

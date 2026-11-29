@@ -1,7 +1,12 @@
+import { useContext, useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { format } from 'date-fns';
+import { PlusIcon, ShoppingBagIcon } from '@heroicons/react/outline';
+import { ProductContext, ProductFilters, useGetProducts } from '@/api/routes/admin/billing';
+import type { Product } from '@definitions/admin';
 import AdminTable, {
     ContentWrapper,
     Loading,
-    NoItems,
     Pagination,
     TableBody,
     TableHead,
@@ -9,22 +14,35 @@ import AdminTable, {
     TableRow,
     useTableHooks,
 } from '@/elements/AdminTable';
-import CopyOnClick from '@/elements/CopyOnClick';
-import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
-import { NavLink, useParams } from 'react-router-dom';
-import tw from 'twin.macro';
-import { useContext, useEffect } from 'react';
+import { Button } from '@/elements/button';
 import useFlash from '@/plugins/useFlash';
-import { ShoppingBagIcon } from '@heroicons/react/outline';
-import { ProductContext, useGetProducts } from '@/api/routes/admin/billing';
-import { ProductFilters } from '@/api/routes/admin/billing';
-import { colors } from '@/lib/theme';
+import { useMoney } from '@admin/modules/billing/shared';
+import { ProductActions } from './CatalogueActions';
+
+const cell = 'px-6 py-3 text-sm';
+
+const size = (mb: number) => (mb <= 0 ? 'Unlimited' : mb >= 1024 ? `${+(mb / 1024).toFixed(1)} GB` : `${mb} MB`);
+
+/** A compact one-line summary of what a customer gets. */
+const limitsSummary = ({ limits }: Product) =>
+    [
+        `${size(limits.memory)} RAM`,
+        `${size(limits.disk)} disk`,
+        limits.cpu <= 0 ? 'Unlimited CPU' : `${limits.cpu}% CPU`,
+        `${limits.backup} ${limits.backup === 1 ? 'backup' : 'backups'}`,
+        `${limits.database} ${limits.database === 1 ? 'database' : 'databases'}`,
+        `${limits.allocation} ${limits.allocation === 1 ? 'port' : 'ports'}`,
+    ].join(' · ');
 
 function ProductTable() {
+    const money = useMoney();
     const params = useParams<'id'>();
-    const { data: products, error } = useGetProducts(Number(params.id));
+    const categoryId = Number(params.id);
+    const { data: products, error, mutate } = useGetProducts(categoryId);
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { setPage, setFilters, sort, setSort, sortDirection } = useContext(ProductContext);
+
+    const direction = (key: string) => (sort === key ? (sortDirection ? 1 : 2) : null);
 
     useEffect(() => {
         if (!error) {
@@ -50,82 +68,114 @@ function ProductTable() {
         <AdminTable className={'mb-12'}>
             <ContentWrapper onSearch={onSearch}>
                 <Pagination data={products} onPageSelect={setPage}>
-                    <div css={tw`overflow-x-auto`}>
-                        <table css={tw`w-full table-auto`}>
+                    <div className={'overflow-x-auto'}>
+                        <table className={'w-full table-auto'}>
                             <TableHead>
-                                <TableHeader />
                                 <TableHeader
-                                    name={'ID'}
-                                    direction={sort === 'id' ? (sortDirection ? 1 : 2) : null}
-                                    onClick={() => setSort('id')}
-                                />
-                                <TableHeader
-                                    name={'Name'}
-                                    direction={sort === 'name' ? (sortDirection ? 1 : 2) : null}
+                                    name={'Product'}
+                                    direction={direction('name')}
                                     onClick={() => setSort('name')}
                                 />
                                 <TableHeader
                                     name={'Price'}
-                                    direction={sort === 'price' ? (sortDirection ? 1 : 2) : null}
+                                    direction={direction('price')}
                                     onClick={() => setSort('price')}
                                 />
-                                <TableHeader name={'Description'} />
-                                <TableHeader name={'Created At'} />
+                                <TableHeader name={'Resources'} />
+                                <TableHeader
+                                    name={'Created'}
+                                    direction={direction('id')}
+                                    onClick={() => setSort('id')}
+                                />
+                                <TableHeader />
                             </TableHead>
                             <TableBody>
-                                {products !== undefined &&
-                                    products.items.length > 0 &&
-                                    products.items.map(product => (
-                                        <TableRow key={product.id}>
-                                            <td css={tw`pl-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
+                                {products?.items.map(product => (
+                                    <TableRow key={product.id}>
+                                        <td className={cell}>
+                                            <Link
+                                                to={`/admin/billing/categories/${categoryId}/products/${product.id}`}
+                                                className={'group flex items-center gap-3'}
+                                            >
                                                 {product.icon ? (
-                                                    <img src={product.icon} className={'w-6 h-6 rounded-full'} />
+                                                    <img
+                                                        src={product.icon}
+                                                        alt={''}
+                                                        className={
+                                                            'h-9 w-9 shrink-0 rounded-lg object-cover ring-1 ring-white/10'
+                                                        }
+                                                    />
                                                 ) : (
-                                                    <ShoppingBagIcon className={'w-6 h-6'} />
+                                                    <span
+                                                        className={
+                                                            'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5 ring-1 ring-white/10'
+                                                        }
+                                                    >
+                                                        <ShoppingBagIcon className={'h-5 w-5 text-neutral-400'} />
+                                                    </span>
                                                 )}
-                                            </td>
-                                            <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                <CopyOnClick text={product.id}>
-                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
-                                                        {product.id}
-                                                    </code>
-                                                </CopyOnClick>
-                                            </td>
-                                            <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                <NavLink
-                                                    to={`/admin/billing/categories/${Number(params.id)}/products/${
-                                                        product.id
-                                                    }`}
-                                                    style={{ color: colors.primary }}
-                                                    className={'hover:brightness-125 duration-300'}
-                                                >
-                                                    {product.name}
-                                                </NavLink>
-                                            </td>
-                                            <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                <code css={tw`font-mono bg-black/30 rounded py-1 px-2`}>
-                                                    ${product.price.toFixed(2)} / monthly
-                                                </code>
-                                                {product.yearlyPrice !== null && (
-                                                    <code css={tw`font-mono bg-black/30 rounded py-1 px-2 ml-2`}>
-                                                        ${product.yearlyPrice.toFixed(2)} / yearly
-                                                    </code>
-                                                )}
-                                            </td>
-                                            <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                {product.description}
-                                            </td>
-                                            <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
-                                                {Math.abs(differenceInHours(product.createdAt, new Date())) > 48
-                                                    ? format(product.createdAt, 'MMM do, yyyy h:mma')
-                                                    : formatDistanceToNow(product.createdAt, { addSuffix: true })}
-                                            </td>
-                                        </TableRow>
-                                    ))}
+                                                <span className={'min-w-0'}>
+                                                    <span
+                                                        className={
+                                                            'block font-medium text-neutral-100 group-hover:text-theme-primary'
+                                                        }
+                                                    >
+                                                        {product.name}
+                                                    </span>
+                                                    <span
+                                                        className={'block max-w-xs truncate text-xs text-neutral-500'}
+                                                    >
+                                                        {product.description}
+                                                    </span>
+                                                </span>
+                                            </Link>
+                                        </td>
+                                        <td className={`${cell} whitespace-nowrap`}>
+                                            {product.price <= 0 ? (
+                                                <span className={'font-medium text-[#53c556]'}>Free</span>
+                                            ) : (
+                                                <>
+                                                    <span className={'font-medium tabular-nums text-neutral-100'}>
+                                                        {money(product.price)}
+                                                    </span>
+                                                    <span className={'text-neutral-500'}> /mo</span>
+                                                    {product.yearlyPrice !== null && (
+                                                        <span className={'block text-xs tabular-nums text-neutral-400'}>
+                                                            {money(product.yearlyPrice)} /yr
+                                                        </span>
+                                                    )}
+                                                </>
+                                            )}
+                                        </td>
+                                        <td className={`${cell} text-xs text-neutral-400`}>{limitsSummary(product)}</td>
+                                        <td className={`${cell} whitespace-nowrap text-neutral-400`}>
+                                            {format(product.createdAt, 'd MMM yyyy')}
+                                        </td>
+                                        <td className={'px-4 py-3 text-right'}>
+                                            <ProductActions
+                                                categoryId={categoryId}
+                                                product={product}
+                                                onChanged={() => mutate()}
+                                            />
+                                        </td>
+                                    </TableRow>
+                                ))}
                             </TableBody>
                         </table>
 
-                        {products === undefined ? <Loading /> : products.items.length < 1 ? <NoItems /> : null}
+                        {products === undefined ? (
+                            <Loading />
+                        ) : products.items.length < 1 ? (
+                            <div className={'flex flex-col items-center gap-3 px-6 py-12 text-center'}>
+                                <p className={'text-neutral-200'}>No products in this category yet.</p>
+                                <p className={'max-w-sm text-sm text-neutral-400'}>
+                                    Products set the price and resources customers get when they order.
+                                </p>
+                                <Link to={`/admin/billing/categories/${categoryId}/products/new`}>
+                                    <Button icon={PlusIcon}>Add product</Button>
+                                </Link>
+                            </div>
+                        ) : null}
                     </div>
                 </Pagination>
             </ContentWrapper>

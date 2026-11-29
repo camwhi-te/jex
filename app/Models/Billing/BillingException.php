@@ -4,17 +4,19 @@ namespace Everest\Models\Billing;
 
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @property int $id
  * @property string $uuid
- * @property int $order_id
+ * @property int|null $order_id
  * @property string $title
  * @property string $description
  * @property string $exception_type
  * @property \Carbon\Carbon $created_at
  * @property \Carbon\Carbon $updated_at
+ * @property Order|null $order
  *
  * @method static create(array $array)
  */
@@ -61,5 +63,13 @@ class BillingException extends Model
                 $model->uuid = Str::uuid()->toString();
             }
         });
+    }
+
+    /**
+     * Gets the order this exception was raised for, if any.
+     */
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class, 'order_id');
     }
 }

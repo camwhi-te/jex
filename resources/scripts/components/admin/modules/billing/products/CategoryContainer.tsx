@@ -1,10 +1,12 @@
-import Spinner from '@/elements/Spinner';
 import { Link } from 'react-router-dom';
+import { EyeOffIcon, PlusIcon } from '@heroicons/react/outline';
+import Spinner from '@/elements/Spinner';
 import { Button } from '@/elements/button';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import { useCategoryFromRoute } from '@/api/routes/admin/billing';
 import CategoryForm from '@admin/modules/billing/products/CategoryForm';
 import ProductTable from '@admin/modules/billing/products/ProductTable';
+import { SectionHeader } from '@admin/modules/billing/shared';
 
 export default () => {
     const { data } = useCategoryFromRoute();
@@ -13,26 +15,35 @@ export default () => {
 
     return (
         <AdminContentBlock title={data.name || 'View Category'}>
-            <CategoryForm category={data} />
-            <div className={'h-px border-2 border-white/10 rounded-full w-full mt-12 mb-4'} />
-            <div className={'w-full flex flex-row items-center p-8'}>
-                <div className={'flex flex-col flex-shrink'} style={{ minWidth: '0' }}>
-                    <h2 className={'text-2xl text-neutral-50 font-header font-medium'}>Products</h2>
-                    <p
-                        className={
-                            'hidden lg:block text-base text-neutral-400 whitespace-nowrap overflow-ellipsis overflow-hidden'
-                        }
-                    >
-                        A list of the available products in the {data.name} category.
-                    </p>
-                </div>
-                <div className={'flex ml-auto pl-4'}>
+            <SectionHeader
+                title={data.name}
+                description={
+                    <span className={'inline-flex items-center gap-2'}>
+                        Products customers can order in this category.
+                        {!data.visible && (
+                            <span
+                                className={
+                                    'inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-px text-xs text-neutral-300'
+                                }
+                            >
+                                <EyeOffIcon className={'h-3.5 w-3.5'} /> Hidden from customers
+                            </span>
+                        )}
+                    </span>
+                }
+                actions={
                     <Link to={`/admin/billing/categories/${data.id}/products/new`}>
-                        <Button>Create Product</Button>
+                        <Button icon={PlusIcon}>Add product</Button>
                     </Link>
-                </div>
-            </div>
+                }
+            />
             <ProductTable />
+
+            <SectionHeader
+                title={'Category settings'}
+                description={'Name, visibility and the game servers deploy with.'}
+            />
+            <CategoryForm category={data} />
         </AdminContentBlock>
     );
 };

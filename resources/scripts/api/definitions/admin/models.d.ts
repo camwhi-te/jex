@@ -2,8 +2,8 @@ import { ModelWithRelationships, Model, UUID } from '@definitions';
 import { OrderType } from '@/api/routes/account/billing/orders/types';
 import { type Database } from '@definitions/server';
 
-type BillingExceptionType = 'payment' | 'deployment' | 'storefront';
-type OrderStatus = 'pending' | 'expired' | 'failed' | 'processed';
+type BillingExceptionType = 'payment' | 'deployment' | 'storefront' | 'invoice';
+type OrderStatus = 'pending' | 'processing' | 'expired' | 'failed' | 'processed';
 export type DiscountCodeType = 'percentage' | 'numeric';
 
 interface NodePorts {
@@ -475,11 +475,46 @@ interface ApiKey extends Model {
     last_used_at: Date | null;
 }
 
+// Compact related records embedded in billing API responses (see BillingSummaries.php).
+interface BillingUserRef {
+    id: number;
+    username: string;
+    email: string;
+}
+
+interface BillingServerRef {
+    id: number;
+    uuid: string;
+    name: string;
+}
+
+interface BillingProductRef {
+    id: number;
+    name: string;
+    category: { id: number; name: string } | null;
+}
+
+interface BillingInvoiceRef {
+    id: number;
+    number: string | null;
+}
+
+interface BillingOrderRef {
+    id: number;
+    type: OrderType;
+    status: OrderStatus;
+    total: number;
+    created_at: string;
+}
+
 interface BillingException extends Model {
     id: number;
     uuid: string;
     exception_type: BillingExceptionType;
     order_id?: number;
+    order: BillingOrderRef | null;
+    user: BillingUserRef | null;
+    server: BillingServerRef | null;
     title: string;
     description: string;
     created_at: Date;
@@ -507,10 +542,74 @@ interface TicketMessage extends Model {
     updated_at?: Date | null;
 }
 
+// The analytics endpoint returns raw models (snake_case), not transformer output.
+interface BillingAnalyticsOrder {
+    id: number;
+    name: string;
+    user_id: number;
+    description: string;
+    total: number;
+    status: OrderStatus;
+    product_id: number;
+    type: OrderType;
+    threat_index: number;
+    created_at: string;
+}
+
+interface BillingAnalyticsProduct {
+    id: number;
+    name: string;
+    price: number;
+    yearly_price: number | null;
+    category_uuid: string;
+}
+
+interface BillingAnalyticsCategory {
+    id: number;
+    uuid: string;
+    name: string;
+}
+
+interface BillingAnalyticsUser {
+    id: number;
+    username: string;
+    email: string;
+}
+
+interface BillingAnalyticsAmount {
+    count: number;
+    amount: number;
+}
+
 interface BillingAnalytics extends Model {
-    orders: Order[];
-    products: Product[];
-    categories: Category[];
+    orders: BillingAnalyticsOrder[];
+    products: BillingAnalyticsProduct[];
+    categories: BillingAnalyticsCategory[];
+    recent_orders: (Omit<BillingAnalyticsOrder, 'user_id' | 'description'> & { user: BillingAnalyticsUser | null })[];
+    subscriptions: {
+        active: number;
+        suspended: number;
+        paying: number;
+        yearly: number;
+        mrr: number;
+        renewals: {
+            overdue: BillingAnalyticsAmount;
+            next_7_days: BillingAnalyticsAmount;
+            next_30_days: BillingAnalyticsAmount;
+        };
+        upcoming: {
+            server: { id: number; uuid: string; name: string };
+            user: BillingAnalyticsUser;
+            product: string;
+            cycle: 'monthly' | 'yearly';
+            amount: number;
+            renewal_date: string;
+        }[];
+    };
+    exceptions: {
+        total: number;
+        by_type: Partial<Record<BillingExceptionType, number>>;
+    };
 }
 
 interface Order extends Model {
@@ -525,6 +624,12 @@ interface Order extends Model {
     threat_index: number;
     created_at: Date;
     updated_at?: Date | null;
+    server_id: number | null;
+    user: BillingUserRef | null;
+    server: BillingServerRef | null;
+    product: BillingProductRef | null;
+    invoice: BillingInvoiceRef | null;
+    exceptions_count: number;
 }
 
 interface Invoice extends Model {
@@ -539,6 +644,9 @@ interface Invoice extends Model {
         username: string | null;
         email: string | null;
     };
+    order: BillingOrderRef | null;
+    server: BillingServerRef | null;
+    product: BillingProductRef | null;
     generated_at: Date | null;
     created_at: Date;
 }
@@ -621,4 +729,86 @@ interface ServerPreset extends Model {
 
     created_at: Date;
     updated_at?: Date | null;
+}
+
+interface BillingOrderDetail {
+    order: {
+        id: number;
+        name: string;
+        description: string;
+        total: number;
+        status: OrderStatus;
+        type: OrderType;
+        threat_index: number;
+        transaction_id: string | null;
+        metadata: {
+            billing_cycle?: 'monthly' | 'yearly';
+            discount_code?: string | null;
+            subtotal?: number | string;
+            deployment_fee?: number | string;
+            node_id?: string;
+            egg_id?: string;
+        };
+        created_at: string;
+        updated_at: string;
+    };
+    user: BillingUserRef | null;
+    customer: { orders: number; spend: number };
+    server:
+        | (BillingServerRef & { suspended: boolean; renewal_date: string | null; billing_cycle: 'monthly' | 'yearly' })
+        | null;
+    product: (BillingProductRef & { price: number; yearly_price: number | null }) | null;
+    invoice: (BillingInvoiceRef & { generated_at: string | null }) | null;
+    exceptions: {
+        id: number;
+        uuid: string;
+        title: string;
+        description: string;
+        exception_type: BillingExceptionType;
+        created_at: string;
+    }[];
+    history: BillingOrderRef[];
+}
+
+type BillingTimelineEvent =
+    | {
+          kind: 'order';
+          at: string;
+          order: BillingOrderRef;
+          description: string;
+          server: BillingServerRef | null;
+          product: BillingProductRef | null;
+      }
+    | { kind: 'invoice'; at: string; invoice: BillingInvoiceRef; order_id: number }
+    | { kind: 'exception'; at: string; title: string; exception_type: BillingExceptionType; order_id: number | null };
+
+interface BillingCustomer {
+    user: BillingUserRef & { suspended: boolean; created_at: string | null };
+    stats: {
+        lifetime_spend: number;
+        orders: number;
+        paid_orders: number;
+        failed_orders: number;
+        abandoned_orders: number;
+        pending_orders: number;
+        average_order: number | null;
+        first_order_at: string | null;
+        last_paid_at: string | null;
+        highest_threat_index: number | null;
+        discount_codes: { code: string; uses: number }[];
+    };
+    spend_by_month: { month: string; total: number }[];
+    subscriptions: {
+        mrr: number;
+        servers: (BillingServerRef & {
+            suspended: boolean;
+            product: BillingProductRef | null;
+            cycle: 'monthly' | 'yearly';
+            amount: number;
+            monthly_value: number;
+            renewal_date: string | null;
+        })[];
+    };
+    exceptions_count: number;
+    timeline: BillingTimelineEvent[];
 }

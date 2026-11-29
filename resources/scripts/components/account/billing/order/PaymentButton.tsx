@@ -1,7 +1,6 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import useFlash from '@/plugins/useFlash';
 import { Button } from '@/elements/button';
-import FlashMessageRender from '@/elements/FlashMessageRender';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { Product } from '@definitions/account/billing';
 import { createCheckoutSession } from '@/api/routes/account/billing/orders/process';
@@ -15,6 +14,9 @@ interface Props {
     discount_code?: string | undefined;
     egg?: number;
     billingCycle?: BillingCycle;
+    /** Extra condition that must be met before paying, e.g. accepting the terms. */
+    disabled?: boolean;
+    label?: ReactNode;
 }
 
 export interface BillingServerVariables {
@@ -51,19 +53,20 @@ export default (data: Props) => {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className={'relative'}>
             <SpinnerOverlay visible={loading} />
-            <FlashMessageRender byKey={'account:billing:order'} className={'mb-4'} />
             {isNaN(data.node) ? (
                 <Alert type={'warning'}>A valid node must be selected to continue with your order.</Alert>
             ) : eggMissing ? (
                 <Alert type={'warning'}>An egg must be selected to continue with your order.</Alert>
             ) : (
-                <div className={'text-right'}>
-                    <Button disabled={isNaN(data.node) || eggMissing} size={Button.Sizes.Large}>
-                        Pay Now
-                    </Button>
-                </div>
+                <Button
+                    disabled={isNaN(data.node) || eggMissing || data.disabled}
+                    size={Button.Sizes.Large}
+                    className={'w-full'}
+                >
+                    {data.label ?? 'Pay now'}
+                </Button>
             )}
         </form>
     );

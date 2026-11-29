@@ -1,97 +1,249 @@
-import Stepper from '@/elements/Stepper';
-import { faArrowRight, faCheck, faEllipsis } from '@fortawesome/free-solid-svg-icons';
-import { useEffect, useState } from 'react';
-import Spinner from '@/elements/Spinner';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import classNames from 'classnames';
+import { CashIcon, ReceiptTaxIcon, RefreshIcon, ShoppingBagIcon, TrendingUpIcon } from '@heroicons/react/outline';
 import { useStoreState } from '@/state/hooks';
-import ContentBox from '@/elements/ContentBox';
-import { differenceInDays, parseISO } from 'date-fns';
-import SuccessChart from './SuccessChart';
-import RevenueChart from './RevenueChart';
-import Select from '@/elements/Select';
-import SetupStripe from '@admin/modules/billing/guides/SetupStripe';
+import { httpErrorToHuman } from '@/api/http';
 import { getBillingAnalytics } from '@/api/routes/admin/billing';
-import { BillingAnalytics, Order } from '@definitions/admin';
+import type { BillingAnalytics } from '@definitions/admin';
+import SetupStripe from '@admin/modules/billing/guides/SetupStripe';
+import { Button } from '@/elements/button';
+import RevenueChart from './RevenueChart';
+import {
+    PERIODS,
+    type PeriodDays,
+    change,
+    ordersBetween,
+    periodWindows,
+    revenueSeries,
+    summarise,
+    topProducts,
+} from './metrics';
+import { COMPACT_MONEY, Delta, Panel, StatCard, useMoney } from '../shared';
+import {
+    AttentionStrip,
+    OrderStatusPanel,
+    RecentOrdersPanel,
+    RenewalsPanel,
+    TopProductsPanel,
+    type AttentionItem,
+} from './panels';
+
+const Skeleton = () => (
+    <div className={'animate-pulse space-y-4'} aria-busy aria-label={'Loading billing overview'}>
+        <div className={'glass h-12 rounded-xl'} />
+        <div className={'grid gap-4 sm:grid-cols-2 xl:grid-cols-4'}>
+            {[0, 1, 2, 3].map(i => (
+                <div key={i} className={'glass h-32 rounded-xl'} />
+            ))}
+        </div>
+        <div className={'grid gap-4 xl:grid-cols-3'}>
+            <div className={'glass h-80 rounded-xl xl:col-span-2'} />
+            <div className={'glass h-80 rounded-xl'} />
+        </div>
+    </div>
+);
 
 export default () => {
-    const now = new Date();
-    const [history, setHistory] = useState<number>(14);
     const settings = useStoreState(s => s.everest.data!.billing);
+    const [days, setDays] = useState<PeriodDays>(30);
     const [analytics, setAnalytics] = useState<BillingAnalytics>();
+    const [error, setError] = useState<string>();
+    const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
+    const load = useCallback(() => {
+        setLoading(true);
+        setError(undefined);
+
         getBillingAnalytics()
-            .then(data => setAnalytics(data))
-            .catch(error => console.error(error));
+            .then(setAnalytics)
+            .catch(e => setError(httpErrorToHuman(e)))
+            .finally(() => setLoading(false));
     }, []);
 
-    if (!analytics || !analytics.orders) return <Spinner size={'large'} centered />;
+    useEffect(load, [load]);
 
-    const hasProducts = analytics.products?.length ?? 0 >= 1;
-    const hasOrders = analytics.orders?.length ?? 0 >= 1;
+    const money = useMoney();
+    const compactMoney = useMoney(COMPACT_MONEY);
 
-    const successfulOrders: Order[] = analytics.orders.filter(
-        x => x.status === 'processed' && differenceInDays(now, parseISO(x.created_at.toString())) <= history,
-    );
-    const allOrders: Order[] = analytics.orders.filter(
-        x => differenceInDays(now, parseISO(x.created_at.toString())) <= history,
-    );
-    const successRate: string = ((successfulOrders.length / allOrders.length) * 100).toFixed(1);
+    const period = PERIODS.find(p => p.days === days)!;
 
-    const revenue: string = successfulOrders.reduce((total, order) => total + order.total, 0).toFixed(2);
+    const metrics = useMemo(() => {
+        if (!analytics) return null;
+
+        const { current, previous } = periodWindows(days);
+        const now = summarise(ordersBetween(analytics.orders, current.start, current.end));
+        const before = summarise(ordersBetween(analytics.orders, previous.start, previous.end));
+
+        return {
+            now,
+            before,
+            series: revenueSeries(analytics.orders, days),
+            products: topProducts(
+                ordersBetween(analytics.orders, current.start, current.end),
+                analytics.products,
+                analytics.categories,
+            ),
+        };
+    }, [analytics, days]);
+
+    if (!analytics || !metrics) {
+        if (error) {
+            return (
+                <div className={'glass flex flex-col items-center gap-4 rounded-xl px-6 py-12 text-center'}>
+                    <p className={'text-neutral-100'}>The billing overview couldn&apos;t be loaded.</p>
+                    <p className={'max-w-lg text-sm text-neutral-400'}>{error}</p>
+                    <Button onClick={load} loading={loading}>
+                        Try again
+                    </Button>
+                </div>
+            );
+        }
+
+        return <Skeleton />;
+    }
+
+    const { now, before, series, products } = metrics;
+    const { subscriptions, exceptions } = analytics;
+    const pending = (now.statusCounts.pending ?? 0) + (now.statusCounts.processing ?? 0);
+
+    const attention: AttentionItem[] = [];
+    if (!settings.keys.secret) {
+        attention.push({
+            level: 'critical',
+            message: 'Stripe is not configured, so customers cannot pay.',
+            to: '/admin/billing/settings',
+        });
+    }
+    if (exceptions.total > 0) {
+        attention.push({
+            level: 'critical',
+            message: `${exceptions.total} unresolved billing ${exceptions.total === 1 ? 'exception' : 'exceptions'}`,
+            to: '/admin/billing/exceptions',
+        });
+    }
+    if (subscriptions.renewals.overdue.count > 0) {
+        const { count, amount } = subscriptions.renewals.overdue;
+        attention.push({
+            level: 'warning',
+            message: `${count} active ${count === 1 ? 'server is' : 'servers are'} past renewal (${money(
+                amount,
+            )} outstanding)`,
+        });
+    }
+    if (now.highRisk > 0) {
+        attention.push({
+            level: 'warning',
+            message: `${now.highRisk} high-risk ${now.highRisk === 1 ? 'order' : 'orders'} in the ${period.name}`,
+            to: '/admin/billing/orders',
+        });
+    }
+    if (analytics.products.length === 0) {
+        attention.push({
+            level: 'info',
+            message: 'Add your first product to start selling.',
+            to: '/admin/billing/categories',
+        });
+    } else if (pending > 0) {
+        attention.push({
+            level: 'info',
+            message: `${pending} ${pending === 1 ? 'order is' : 'orders are'} awaiting payment`,
+            to: '/admin/billing/orders',
+        });
+    }
 
     return (
-        <div className={'grid lg:grid-cols-5 gap-4'}>
+        <div className={'space-y-4'}>
             <SetupStripe />
-            <ol className="space-y-4 w-full">
-                <Select onChange={e => setHistory(Number(e.currentTarget.value))}>
-                    <option value={7}>Last 7 days</option>
-                    <option selected value={14}>
-                        Last 14 days
-                    </option>
-                    <option value={30}>Last month</option>
-                    <option value={60}>Last 2 months</option>
-                    <option value={90}>Last 3 months</option>
-                    <option value={180}>Last 6 months</option>
-                    <option value={360}>Last year</option>
-                </Select>
-                <h2 className={'text-neutral-300 mb-4 px-4 text-2xl'}>Suggested Actions</h2>
-                <Stepper className={'text-green-500'} icon={faCheck} content={'Enable billing module'} />
-                <Stepper
-                    className={hasProducts ? 'text-green-500' : 'text-blue-500'}
-                    icon={hasProducts ? faCheck : faArrowRight}
-                    content={'Add your first product'}
-                    link={'/admin/billing/categories'}
-                />
-                <Stepper
-                    className={hasOrders ? 'text-green-500' : hasProducts ? 'text-blue-500' : 'text-gray-500'}
-                    icon={hasOrders ? faCheck : faEllipsis}
-                    content={'Secure your first sale'}
-                    link={'/admin/billing/orders'}
-                />
-            </ol>
-            <div className={'flex flex-col items-center rounded-lg shadow md:flex-row col-span-4'}>
-                <div className={'w-full grid grid-cols-3 mb-auto gap-6'}>
-                    <ContentBox>
-                        <h1 className={'text-2xl font-bold'}>
-                            <span className={'text-4xl'}>{successRate}</span>% conversion rate
-                        </h1>
-                        <p className={'text-gray-400 text-sm mt-2'}>
-                            Out of {allOrders.length} orders, {successfulOrders.length} were processed.
-                        </p>
-                        <SuccessChart data={analytics} history={history} />
-                    </ContentBox>
-                    <ContentBox className={'col-span-2'}>
-                        <h1 className={'text-2xl font-bold'}>
-                            {settings.currency.symbol}
-                            <span className={'text-4xl'}>{revenue}</span> total revenue
-                        </h1>
-                        <p className={'text-gray-400 text-sm mt-2'}>
-                            Your {successfulOrders.length} successful orders have generated {settings.currency.symbol}
-                            {revenue} {settings.currency.code} over the last {history} days.
-                        </p>
-                        <RevenueChart data={analytics} history={history} />
-                    </ContentBox>
+
+            <div className={'flex flex-wrap items-center justify-between gap-3'}>
+                <div className={'glass inline-flex rounded-xl p-1'} role={'radiogroup'} aria-label={'Reporting period'}>
+                    {PERIODS.map(option => (
+                        <button
+                            key={option.days}
+                            type={'button'}
+                            role={'radio'}
+                            aria-checked={days === option.days}
+                            title={option.name}
+                            onClick={() => setDays(option.days)}
+                            className={classNames(
+                                'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150',
+                                days === option.days
+                                    ? 'bg-theme-primary/20 text-neutral-50 ring-1 ring-theme-primary/40'
+                                    : 'text-neutral-400 hover:text-neutral-100',
+                            )}
+                        >
+                            {option.label}
+                        </button>
+                    ))}
                 </div>
+                <button
+                    type={'button'}
+                    onClick={load}
+                    disabled={loading}
+                    className={
+                        'inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-neutral-400 transition-colors duration-150 hover:bg-white/5 hover:text-neutral-100 disabled:opacity-50'
+                    }
+                >
+                    <RefreshIcon className={classNames('h-4 w-4', loading && 'animate-spin')} aria-hidden />
+                    Refresh
+                </button>
+            </div>
+
+            <AttentionStrip items={attention} />
+
+            <div className={'grid gap-4 sm:grid-cols-2 xl:grid-cols-4'}>
+                <StatCard
+                    label={'Revenue'}
+                    icon={CashIcon}
+                    value={money(now.revenue)}
+                    footer={<Delta value={change(now.revenue, before.revenue)} period={period.label} />}
+                />
+                <StatCard
+                    label={'Monthly recurring revenue'}
+                    icon={TrendingUpIcon}
+                    value={money(subscriptions.mrr)}
+                    footer={
+                        <span className={'text-neutral-400'}>
+                            {subscriptions.active} active {subscriptions.active === 1 ? 'server' : 'servers'}
+                            {subscriptions.yearly > 0 && <> &middot; {subscriptions.yearly} yearly</>}
+                            {subscriptions.suspended > 0 && <> &middot; {subscriptions.suspended} suspended</>}
+                        </span>
+                    }
+                />
+                <StatCard
+                    label={'Paid orders'}
+                    icon={ShoppingBagIcon}
+                    value={now.paidOrders.toLocaleString()}
+                    footer={<Delta value={change(now.paidOrders, before.paidOrders)} period={period.label} />}
+                />
+                <StatCard
+                    label={'Average order'}
+                    icon={ReceiptTaxIcon}
+                    value={now.averageOrder === null ? '—' : money(now.averageOrder)}
+                    footer={<Delta value={change(now.averageOrder, before.averageOrder)} period={period.label} />}
+                />
+            </div>
+
+            <div className={'grid gap-4 xl:grid-cols-3'}>
+                <Panel
+                    title={'Revenue'}
+                    description={`Paid orders over the ${period.name}, by order type.`}
+                    className={'xl:col-span-2'}
+                >
+                    <RevenueChart
+                        series={series}
+                        totals={now.revenueByType}
+                        money={money}
+                        compactMoney={compactMoney}
+                    />
+                </Panel>
+                <OrderStatusPanel summary={now} period={period.name} />
+            </div>
+
+            <div className={'grid gap-4 xl:grid-cols-3'}>
+                <RecentOrdersPanel orders={analytics.recent_orders} money={money} />
+                <RenewalsPanel subscriptions={subscriptions} money={money} />
+                <TopProductsPanel products={products} money={money} />
             </div>
         </div>
     );

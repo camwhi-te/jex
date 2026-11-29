@@ -5,9 +5,7 @@ namespace Everest\Http\Controllers\Api\Application\Billing;
 use Everest\Models\Setting;
 use Everest\Facades\Activity;
 use Illuminate\Http\Response;
-use Everest\Models\Billing\Order;
-use Everest\Models\Billing\Product;
-use Everest\Models\Billing\Category;
+use Everest\Services\Billing\BillingAnalyticsService;
 use Everest\Http\Controllers\Api\Application\ApplicationApiController;
 use Everest\Http\Requests\Api\Application\Billing\DeleteStripeKeysRequest;
 use Everest\Http\Requests\Api\Application\Billing\GetBillingAnalyticsRequest;
@@ -18,7 +16,7 @@ class BillingController extends ApplicationApiController
     /**
      * BillingController constructor.
      */
-    public function __construct()
+    public function __construct(private BillingAnalyticsService $analyticsService)
     {
         parent::__construct();
     }
@@ -48,11 +46,7 @@ class BillingController extends ApplicationApiController
      */
     public function analytics(GetBillingAnalyticsRequest $request): array
     {
-        return [
-            'orders' => Order::all(),
-            'categories' => Category::all(),
-            'products' => Product::all(),
-        ];
+        return $this->analyticsService->handle();
     }
 
     /**
