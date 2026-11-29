@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { FractalResponseData } from '@/api/http';
 import { Transformers as ServerTransformers } from '../../server';
 import * as Models from '@definitions/account/billing/models';

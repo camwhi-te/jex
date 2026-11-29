@@ -5,7 +5,7 @@ import { usePermissions } from '@/plugins/usePermissions';
 import InputSpinner from '@/elements/InputSpinner';
 import Input from '@/elements/Input';
 import Switch from '@/elements/Switch';
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import { updateStartupVariable, getServerStartup } from '@/api/routes/server/startup';
 import useFlash from '@/plugins/useFlash';
 import FlashMessageRender from '@/elements/FlashMessageRender';

@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import { format, formatDistanceToNowStrict } from 'date-fns';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import AdminTable, {
@@ -15,7 +15,7 @@ import AdminTable, {
     useTableHooks,
 } from '@/elements/AdminTable';
 import { styles as btnStyles } from '@/elements/button/index';
-import { XCircleIcon, ArrowNarrowRightIcon, TerminalIcon, FolderOpenIcon, CogIcon } from '@heroicons/react/solid';
+import { XCircleIcon, ArrowLongRightIcon, CommandLineIcon, FolderOpenIcon, CogIcon } from '@heroicons/react/20/solid';
 import CopyOnClick from '@/elements/CopyOnClick';
 import Avatar from '@/elements/Avatar';
 import Translate from '@/elements/Translate';
@@ -70,7 +70,6 @@ const FilterField = ({
         setText(value);
     }, [value]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     const debounced = useCallback(
         debounce((query: string) => onChange(query), 250),
         [onChange],
@@ -248,7 +247,7 @@ function ActivityLogsContainer() {
                                                                                 'flex items-center gap-1.5 text-slate-400'
                                                                             }
                                                                         >
-                                                                            <ArrowNarrowRightIcon
+                                                                            <ArrowLongRightIcon
                                                                                 className={'h-4 w-4 flex-shrink-0'}
                                                                             />
                                                                             {href ? (
@@ -279,7 +278,7 @@ function ActivityLogsContainer() {
                                                                         'flex items-center gap-1.5 text-slate-500'
                                                                     }
                                                                 >
-                                                                    <ArrowNarrowRightIcon
+                                                                    <ArrowLongRightIcon
                                                                         className={'h-4 w-4 flex-shrink-0'}
                                                                     />
                                                                     <CogIcon className={'h-3.5 w-3.5'} />
@@ -304,7 +303,7 @@ function ActivityLogsContainer() {
                                                         </Link>
                                                         {item.isApi && (
                                                             <Tooltip placement={'top'} content={'Using API Key'}>
-                                                                <TerminalIcon className={'h-4 w-4 text-slate-400'} />
+                                                                <CommandLineIcon className={'h-4 w-4 text-slate-400'} />
                                                             </Tooltip>
                                                         )}
                                                         {item.event.startsWith('server:sftp.') && (

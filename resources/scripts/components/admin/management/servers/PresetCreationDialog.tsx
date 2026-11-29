@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button';
-import { SparklesIcon } from '@heroicons/react/outline';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 import { createServerFromPreset, getServerPresets } from '@/api/routes/admin/servers';
 import Select from '@/elements/Select';
 import { ServerPreset } from '@/api/definitions/admin';

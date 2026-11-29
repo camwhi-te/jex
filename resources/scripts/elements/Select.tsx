@@ -50,7 +50,7 @@ const selectStyle = () => {
     `;
 };
 
-const Select = styled.select`
+const Select = styled.select<Props>`
     ${selectStyle}
 `;
 

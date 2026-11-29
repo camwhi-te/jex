@@ -4,7 +4,7 @@ import FlashMessageRender from '@/elements/FlashMessageRender';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import ServersTable from '@admin/management/servers/ServersTable';
 import { Button } from '@/elements/button';
-import { AdjustmentsIcon, ArchiveIcon, TerminalIcon } from '@heroicons/react/outline';
+import { AdjustmentsVerticalIcon, ArchiveBoxIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 import { SubNavigation, SubNavigationLink } from '@admin/SubNavigation';
 import PresetCreationDialog from './PresetCreationDialog';
 
@@ -34,13 +34,13 @@ export default () => (
 
         <SubNavigation>
             <SubNavigationLink to="/admin/servers" name="All Servers" base>
-                <TerminalIcon />
+                <CommandLineIcon />
             </SubNavigationLink>
             <SubNavigationLink to="/admin/servers/presets" name="Presets">
-                <AdjustmentsIcon />
+                <AdjustmentsVerticalIcon />
             </SubNavigationLink>
             <SubNavigationLink to="/admin/nests" name="Nests">
-                <ArchiveIcon />
+                <ArchiveBoxIcon />
             </SubNavigationLink>
         </SubNavigation>
 

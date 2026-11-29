@@ -3,7 +3,7 @@ import { ActivityLogFilters, useActivityLogs } from '@/api/routes/account/activi
 import { useFlashKey } from '@/plugins/useFlash';
 import { Link } from 'react-router-dom';
 import PaginationFooter from '@/elements/table/PaginationFooter';
-import { DesktopComputerIcon, XCircleIcon } from '@heroicons/react/solid';
+import { ComputerDesktopIcon, XCircleIcon } from '@heroicons/react/20/solid';
 import Spinner from '@/elements/Spinner';
 import { styles as btnStyles } from '@/elements/button/index';
 import classNames from 'classnames';
@@ -54,7 +54,7 @@ export default () => {
                             {typeof activity.properties.useragent === 'string' && (
                                 <Tooltip content={activity.properties.useragent} placement={'top'}>
                                     <span>
-                                        <DesktopComputerIcon />
+                                        <ComputerDesktopIcon />
                                     </span>
                                 </Tooltip>
                             )}

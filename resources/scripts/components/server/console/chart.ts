@@ -35,7 +35,9 @@ const options: ChartOptions<'line'> = {
             type: 'linear',
             grid: {
                 display: false,
-                drawBorder: false,
+            },
+            border: {
+                display: false,
             },
             ticks: {
                 display: false,
@@ -47,7 +49,9 @@ const options: ChartOptions<'line'> = {
             grid: {
                 display: true,
                 color: theme('colors.slate.700'),
-                drawBorder: false,
+            },
+            border: {
+                display: false,
             },
             ticks: {
                 display: true,
@@ -56,7 +60,7 @@ const options: ChartOptions<'line'> = {
                 font: {
                     family: theme('fontFamily.sans'),
                     size: 11,
-                    weight: '400',
+                    weight: 400,
                 },
             },
         },
@@ -72,7 +76,6 @@ const options: ChartOptions<'line'> = {
 };
 
 function getOptions(opts?: DeepPartial<ChartOptions<'line'>> | undefined): ChartOptions<'line'> {
-    // @ts-expect-error go away
     return deepmerge(options, opts ?? {});
 }
 

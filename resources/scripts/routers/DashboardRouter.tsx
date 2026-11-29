@@ -8,7 +8,13 @@ import { getTransitionKey } from '@/routers/routes/utils';
 import { useStoreState } from '@/state/hooks';
 import { usePersistedState } from '@/plugins/usePersistedState';
 import Sidebar from '@/elements/Sidebar';
-import { CogIcon, DesktopComputerIcon, ExternalLinkIcon, LogoutIcon, PuzzleIcon } from '@heroicons/react/outline';
+import {
+    CogIcon,
+    ComputerDesktopIcon,
+    ArrowTopRightOnSquareIcon,
+    ArrowRightStartOnRectangleIcon,
+    PuzzlePieceIcon,
+} from '@heroicons/react/24/outline';
 import Avatar from '@/elements/Avatar';
 import MobileSidebar from '@/elements/MobileSidebar';
 import { CustomLink } from '@definitions/admin';
@@ -47,7 +53,7 @@ function DashboardRouter() {
                     .map(route => (
                         <MobileSidebar.Link
                             key={route.route}
-                            icon={route.icon ?? PuzzleIcon}
+                            icon={route.icon ?? PuzzlePieceIcon}
                             text={route.name}
                             linkTo={route.path !== '' ? `/account/${route.path}` : ''}
                             end={route.end}
@@ -76,14 +82,14 @@ function DashboardRouter() {
                 </div>
                 <Sidebar.Wrapper>
                     <NavLink to={'/'} end className={'mb-[18px]'}>
-                        <DesktopComputerIcon />
+                        <ComputerDesktopIcon />
                         <span>Dashboard</span>
                     </NavLink>
                     {routes.account
                         .filter(route => route.name && (!route.condition || route.condition(flags)))
                         .map(route => (
                             <NavLink to={`/account/${route.path}`} key={route.path} end={route.end}>
-                                <Sidebar.Icon icon={route.icon ?? PuzzleIcon} />
+                                <Sidebar.Icon icon={route.icon ?? PuzzlePieceIcon} />
                                 <span>{route.name}</span>
                             </NavLink>
                         ))}
@@ -99,7 +105,7 @@ function DashboardRouter() {
                                     rel={'noreferrer'}
                                     className={'group'}
                                 >
-                                    <ExternalLinkIcon
+                                    <ArrowTopRightOnSquareIcon
                                         className={
                                             'transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
                                         }
@@ -116,7 +122,7 @@ function DashboardRouter() {
                         </NavLink>
                     )}
                     <NavLink to={'/'} onClick={onTriggerLogout}>
-                        <LogoutIcon />
+                        <ArrowRightStartOnRectangleIcon />
                         <span className={collapsed ? 'hidden' : ''}>Logout</span>
                     </NavLink>
                 </span>

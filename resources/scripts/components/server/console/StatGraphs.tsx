@@ -6,7 +6,7 @@ import { Line } from 'react-chartjs-2';
 import { useChart, useChartTickLabel } from '@server/console/chart';
 import { hexToRgba } from '@/lib/helpers';
 import { bytesToString } from '@/lib/formatters';
-import { CloudDownloadIcon, CloudUploadIcon } from '@heroicons/react/solid';
+import { CloudArrowDownIcon, CloudArrowUpIcon } from '@heroicons/react/20/solid';
 import { theme } from 'twin.macro';
 import ChartBlock from '@server/console/ChartBlock';
 import Tooltip from '@/elements/tooltip/Tooltip';
@@ -53,7 +53,7 @@ export default () => {
     }, [status]);
 
     useWebsocketEvent(SocketEvent.STATS, (data: string) => {
-        let values: any = {};
+        let values: any;
         try {
             values = JSON.parse(data);
         } catch (e) {
@@ -82,10 +82,10 @@ export default () => {
                 legend={
                     <>
                         <Tooltip arrow content={'Inbound'}>
-                            <CloudDownloadIcon className={'mr-2 h-4 w-4 text-green-400'} />
+                            <CloudArrowDownIcon className={'mr-2 h-4 w-4 text-green-400'} />
                         </Tooltip>
                         <Tooltip arrow content={'Outbound'}>
-                            <CloudUploadIcon className={'h-4 w-4 text-cyan-400'} />
+                            <CloudArrowUpIcon className={'h-4 w-4 text-cyan-400'} />
                         </Tooltip>
                     </>
                 }

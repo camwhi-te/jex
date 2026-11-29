@@ -5,7 +5,7 @@ import { applyColor, resolveColor } from '@/lib/theme';
 import AdminBox from '@/elements/AdminBox';
 import { faCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { CheckCircleIcon } from '@heroicons/react/outline';
+import { CheckCircleIcon } from '@heroicons/react/24/outline';
 
 const colorOptions = [
     { hex: '#16a34a', name: 'JexpanelGreen' },

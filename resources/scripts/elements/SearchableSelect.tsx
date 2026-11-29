@@ -1,4 +1,4 @@
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import React, { createRef, ReactElement, useEffect, useState } from 'react';
 import tw, { styled } from 'twin.macro';
 import Input from '@/elements/Input';
@@ -46,7 +46,6 @@ export const Option = <T extends IdObj>({
 
     // This should never be true, but just in-case we set it to an empty function to make sure shit doesn't blow up.
     if (onClick === undefined) {
-        // eslint-disable-next-line @typescript-eslint/no-empty-function
         onClick = () => () => {};
     }
 
@@ -294,7 +293,7 @@ export const SearchableSelect = <T extends IdObj>({
 
     // This shit is really stupid but works, so is it really stupid?
     const c = React.Children.map(children, child =>
-        React.cloneElement(child as ReactElement, {
+        React.cloneElement(child as ReactElement<Record<string, unknown>>, {
             isHighlighted: ((child as ReactElement).props as OptionProps<T>).id === highlighted,
             onClick: onClick.bind(child),
         }),

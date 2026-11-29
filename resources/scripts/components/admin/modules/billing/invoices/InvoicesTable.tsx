@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import tw from 'twin.macro';
 import {
     CustomerLink,
@@ -26,7 +26,7 @@ import AdminTable, {
 import useFlash from '@/plugins/useFlash';
 import { format, formatDistanceToNowStrict } from 'date-fns';
 import { InvoiceContext, InvoiceFilters, useGetInvoices, downloadInvoice } from '@/api/routes/admin/billing';
-import { DownloadIcon } from '@heroicons/react/outline';
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 
 const FilterField = ({
     label,
@@ -45,7 +45,6 @@ const FilterField = ({
         setText(value);
     }, [value]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     const debounced = useCallback(
         debounce((query: string) => onChange(query), 250),
         [onChange],
@@ -218,7 +217,7 @@ function InvoicesTable({ userId, serverId }: Props) {
                                                     'rounded-lg p-1.5 text-neutral-400 transition-colors duration-150 hover:bg-white/10 hover:text-neutral-100 disabled:opacity-50'
                                                 }
                                             >
-                                                <DownloadIcon className={'h-5 w-5'} />
+                                                <ArrowDownTrayIcon className={'h-5 w-5'} />
                                             </button>
                                         </td>
                                     </TableRow>

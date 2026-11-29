@@ -1,4 +1,5 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
+import babel from '@rolldown/plugin-babel';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { dirname, resolve } from 'pathe';
@@ -7,11 +8,10 @@ import { defineConfig, PluginOption } from 'vite';
 import { compression } from 'vite-plugin-compression2';
 
 const plugins: PluginOption[] = [
-    react({
-        babel: {
-            plugins: ['babel-plugin-macros', 'babel-plugin-styled-components'],
-        },
-    }),
+    react(),
+    babel({
+        plugins: ['babel-plugin-macros', 'babel-plugin-styled-components'],
+    }) as PluginOption,
 ];
 
 if (process.env.VITEST === undefined) {

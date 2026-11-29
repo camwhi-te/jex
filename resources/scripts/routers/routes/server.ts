@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import * as Icon from '@heroicons/react/outline';
+import * as Icon from '@heroicons/react/24/outline';
 import { route, type ServerRouteDefinition } from '@/routers/routes/utils';
 
 const ServerConsoleContainer = lazy(() => import('@server/console/ServerConsoleContainer'));
@@ -21,7 +21,7 @@ const server: ServerRouteDefinition[] = [
         permission: 'control.console',
         name: 'Console',
         end: true,
-        icon: Icon.TerminalIcon,
+        icon: Icon.CommandLineIcon,
     }),
     route('files/*', FileManagerContainer, {
         permission: 'file.*',
@@ -33,7 +33,7 @@ const server: ServerRouteDefinition[] = [
     route('databases/*', DatabasesContainer, {
         permission: 'database.*',
         name: 'Databases',
-        icon: Icon.DatabaseIcon,
+        icon: Icon.CircleStackIcon,
         category: 'data',
     }),
     route('schedules/*', ScheduleContainer, {
@@ -52,7 +52,7 @@ const server: ServerRouteDefinition[] = [
     route('backups/*', BackupContainer, {
         permission: 'backup.*',
         name: 'Backups',
-        icon: Icon.ArchiveIcon,
+        icon: Icon.ArchiveBoxIcon,
         category: 'data',
     }),
     route('network/*', NetworkContainer, {
@@ -76,7 +76,7 @@ const server: ServerRouteDefinition[] = [
     route('billing', ServerBillingContainer, {
         permission: 'billing.*',
         name: 'Billing',
-        icon: Icon.CashIcon,
+        icon: Icon.BanknotesIcon,
         condition: flags => flags.billable,
     }),
     route('billing/upgrade', UpgradeContainer, { condition: flags => flags.billable }),

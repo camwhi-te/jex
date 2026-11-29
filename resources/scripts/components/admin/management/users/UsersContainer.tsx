@@ -28,7 +28,7 @@ import AdminTable, {
 } from '@/elements/AdminTable';
 import Pill from '@/elements/Pill';
 import { SubNavigation, SubNavigationLink } from '../../SubNavigation';
-import { UsersIcon, UserAddIcon } from '@heroicons/react/outline';
+import { UsersIcon, UserPlusIcon } from '@heroicons/react/24/outline';
 import { colors } from '@/lib/theme';
 
 function UsersContainer() {
@@ -76,7 +76,7 @@ function UsersContainer() {
                     <UsersIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to={`/admin/users/roles`} name={'Administrator Roles'}>
-                    <UserAddIcon />
+                    <UserPlusIcon />
                 </SubNavigationLink>
             </SubNavigation>
             <AdminTable>

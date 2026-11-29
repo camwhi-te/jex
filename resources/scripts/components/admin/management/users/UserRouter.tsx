@@ -14,7 +14,7 @@ import Spinner from '@/elements/Spinner';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import type { ApplicationStore } from '@/state';
 import type { User } from '@definitions/admin';
-import { CashIcon, ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/outline';
+import { BanknotesIcon, ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/24/outline';
 import UserBillingContainer from '@admin/management/users/view/BillingContainer';
 import { useStoreState } from '@/state/hooks';
 import ManageContainer from './view/ManageContainer';
@@ -108,7 +108,7 @@ const UserRouter = () => {
 
                 {billingEnabled && (
                     <SubNavigationLink to={`/admin/users/${params.id}/billing`} name={'Billing'}>
-                        <CashIcon />
+                        <BanknotesIcon />
                     </SubNavigationLink>
                 )}
 

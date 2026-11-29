@@ -178,7 +178,7 @@ interface Values {
 export default function EggSettingsContainer() {
     const navigate = useNavigate();
 
-    const ref = useRef<EggProcessContainerRef>();
+    const ref = useRef<EggProcessContainerRef>(undefined);
 
     const { clearFlashes, clearAndAddHttpError } = useFlash();
 

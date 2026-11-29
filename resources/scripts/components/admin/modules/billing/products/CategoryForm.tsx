@@ -15,7 +15,7 @@ import { faLayerGroup, faShoppingBasket } from '@fortawesome/free-solid-svg-icon
 import Label from '@/elements/Label';
 import { Dispatch, SetStateAction, useState } from 'react';
 import CategoryNestEggSelect from './CategoryNestEggSelect';
-import { ShoppingCartIcon } from '@heroicons/react/outline';
+import { ShoppingCartIcon } from '@heroicons/react/24/outline';
 import CategoryDeleteButton from './CategoryDeleteButton';
 import { Category } from '@definitions/admin';
 import { CategoryValues } from '@/api/routes/admin/billing';

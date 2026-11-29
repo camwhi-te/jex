@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { format } from 'date-fns';
-import { PlusIcon, ShoppingBagIcon } from '@heroicons/react/outline';
+import { PlusIcon, ShoppingBagIcon } from '@heroicons/react/24/outline';
 import { ProductContext, ProductFilters, useGetProducts } from '@/api/routes/admin/billing';
 import type { Product } from '@definitions/admin';
 import AdminTable, {

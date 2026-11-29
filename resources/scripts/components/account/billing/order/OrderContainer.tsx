@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import classNames from 'classnames';
-import { ArrowLeftIcon, LockClosedIcon, ShoppingBagIcon } from '@heroicons/react/outline';
-import { CheckIcon } from '@heroicons/react/solid';
+import { ArrowLeftIcon, LockClosedIcon, ShoppingBagIcon } from '@heroicons/react/24/outline';
+import { CheckIcon } from '@heroicons/react/20/solid';
 import Spinner from '@/elements/Spinner';
 import PageContentBlock from '@/elements/PageContentBlock';
 import { Alert } from '@/elements/alert';
@@ -109,7 +109,7 @@ export default () => {
                 const nodesData = await getViableNodes(productData.id);
                 setNodes(nodesData);
                 const firstEligible = nodesData.find(node => (productData.price === 0 ? node.deployableFree : true));
-                setSelectedNode(Number(firstEligible?.id) ?? 0);
+                setSelectedNode(Number(firstEligible?.id ?? 0));
 
                 if (productData.eggId === null) {
                     setAvailableEggs(await getProductEggs(productData.id));
@@ -169,12 +169,11 @@ export default () => {
     const editableVariables = (variables ?? []).filter(variable => variable.isEditable);
     const showVariablesStep = editableVariables.length > 0;
 
-    let step = 1;
     const steps = {
-        location: step++,
-        cycle: yearlyAvailable ? step++ : 0,
-        egg: needsEggSelection ? step++ : 0,
-        variables: showVariablesStep ? step++ : 0,
+        location: 1,
+        cycle: yearlyAvailable ? 2 : 0,
+        egg: needsEggSelection ? (yearlyAvailable ? 3 : 2) : 0,
+        variables: showVariablesStep ? 1 + Number(yearlyAvailable) + Number(needsEggSelection) : 0,
     };
 
     const nodeChosen = !!selectedNode && (nodes?.length ?? 0) > 0;

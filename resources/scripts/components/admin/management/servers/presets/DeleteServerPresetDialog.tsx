@@ -2,7 +2,7 @@ import { deleteServerPreset } from '@/api/routes/admin/servers';
 import { Button } from '@/elements/button';
 import { Dialog } from '@/elements/dialog';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
-import { TrashIcon } from '@heroicons/react/outline';
+import { TrashIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 

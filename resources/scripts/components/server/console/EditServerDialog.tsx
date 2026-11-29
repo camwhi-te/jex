@@ -4,7 +4,7 @@ import FormikFieldWrapper from '@/elements/FormikFieldWrapper';
 import { Textarea } from '@/elements/Input';
 import Label from '@/elements/Label';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
-import { PencilAltIcon } from '@heroicons/react/outline';
+import { PencilSquareIcon } from '@heroicons/react/24/outline';
 import { Field as FormikField, Form, useFormikContext, FormikHelpers, Formik } from 'formik';
 import { useState } from 'react';
 import tw from 'twin.macro';
@@ -83,7 +83,7 @@ export default () => {
                     </Formik>
                 </Can>
             </Dialog>
-            <PencilAltIcon
+            <PencilSquareIcon
                 className={'text-white/50 hover:text-gray-200 transition duration-300 w-4'}
                 onClick={() => setOpen(true)}
             />

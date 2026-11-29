@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
-import { PlusIcon, ShoppingCartIcon } from '@heroicons/react/outline';
+import { PlusIcon, ShoppingCartIcon } from '@heroicons/react/24/outline';
 import { useGetCategories, CategoryContext, CategoryFilters } from '@/api/routes/admin/billing';
 import AdminTable, {
     ContentWrapper,

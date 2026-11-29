@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import * as Icon from '@heroicons/react/outline';
+import * as Icon from '@heroicons/react/24/outline';
 import { route, type AdminRouteDefinition } from '@/routers/routes/utils';
 
 import ServerPresetContainer from '@/components/admin/management/servers/presets/ServerPresetContainer';
@@ -50,13 +50,13 @@ const admin: AdminRouteDefinition[] = [
     route('', OverviewContainer, {
         name: 'Overview',
         end: true,
-        icon: Icon.OfficeBuildingIcon,
+        icon: Icon.BuildingOfficeIcon,
         category: 'general',
         permission: 'overview.read',
     }),
     route('activity', ActivityLogsContainer, {
         name: 'Activity',
-        icon: Icon.ClipboardListIcon,
+        icon: Icon.ClipboardDocumentListIcon,
         category: 'general',
         permission: 'activity.read',
         condition: ({ activityEnabled }: { activityEnabled: boolean }) => activityEnabled,
@@ -70,7 +70,7 @@ const admin: AdminRouteDefinition[] = [
     route('settings/webhooks/*', WebhookRouter, { permission: 'webhooks.read' }),
     route('api/*', ApplicationApiRouter, {
         name: 'API',
-        icon: Icon.CodeIcon,
+        icon: Icon.CodeBracketIcon,
         category: 'general',
         advanced: true,
         permission: 'api.read',
@@ -88,7 +88,7 @@ const admin: AdminRouteDefinition[] = [
     }),
     route('billing/*', BillingRouter, {
         name: 'Billing',
-        icon: Icon.CashIcon,
+        icon: Icon.BanknotesIcon,
         category: 'modules',
         advanced: true,
         permission: 'billing.read',
@@ -113,7 +113,7 @@ const admin: AdminRouteDefinition[] = [
      */
     route('theme', ThemeContainer, {
         name: 'Theme',
-        icon: Icon.PencilAltIcon,
+        icon: Icon.PencilSquareIcon,
         category: 'appearance',
         permission: 'theme.read',
     }),
@@ -135,7 +135,7 @@ const admin: AdminRouteDefinition[] = [
      */
     route('databases', DatabasesContainer, {
         name: 'Databases',
-        icon: Icon.DatabaseIcon,
+        icon: Icon.CircleStackIcon,
         category: 'management',
         advanced: true,
         permission: 'databases.read',
@@ -152,7 +152,7 @@ const admin: AdminRouteDefinition[] = [
 
     route('servers', ServersContainer, {
         name: 'Servers',
-        icon: Icon.TerminalIcon,
+        icon: Icon.CommandLineIcon,
         category: 'management',
         permission: 'servers.read',
     }),

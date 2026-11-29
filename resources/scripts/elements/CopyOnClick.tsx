@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import copy from 'copy-to-clipboard';
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent, ReactElement, ReactNode } from 'react';
 import { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
 
 import Portal from '@/elements/Portal';
@@ -31,16 +31,16 @@ const CopyOnClick = ({ text, showInNotification = true, children }: CopyOnClickP
         throw new Error('Component passed to <CopyOnClick/> must be a valid React element.');
     }
 
+    const childProps = children.props as { className?: string; onClick?: (e: MouseEvent<HTMLElement>) => void };
     const child = !text
         ? Children.only(children)
-        : cloneElement(Children.only(children), {
-              // @ts-expect-error I don't know
-              className: classNames(children.props.className || '', 'cursor-pointer'),
+        : cloneElement(Children.only(children) as ReactElement<Record<string, unknown>>, {
+              className: classNames(childProps.className || '', 'cursor-pointer'),
               onClick: (e: MouseEvent<HTMLElement>) => {
                   copy(String(text));
                   setCopied(true);
-                  if (typeof children.props.onClick === 'function') {
-                      children.props.onClick(e);
+                  if (typeof childProps.onClick === 'function') {
+                      childProps.onClick(e);
                   }
               },
           });

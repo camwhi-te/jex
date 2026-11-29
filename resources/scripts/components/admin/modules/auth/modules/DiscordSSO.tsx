@@ -5,7 +5,7 @@ import { useStoreState } from '@/state/hooks';
 import Label from '@/elements/Label';
 import Input from '@/elements/Input';
 import AdminBox from '@/elements/AdminBox';
-import { TrashIcon } from '@heroicons/react/outline';
+import { TrashIcon } from '@heroicons/react/24/outline';
 import { Dialog } from '@/elements/dialog';
 import { faDiscord } from '@fortawesome/free-brands-svg-icons';
 import RequiredFieldIcon from '@/elements/RequiredFieldIcon';

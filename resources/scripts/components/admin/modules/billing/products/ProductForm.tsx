@@ -4,7 +4,7 @@ import { Form, Formik } from 'formik';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { object, string, number } from 'yup';
 import { faBell, faMicrochip, faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
-import { ArrowLeftIcon } from '@heroicons/react/outline';
+import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import Field, { FieldRow } from '@/elements/Field';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import AdminBox from '@/elements/AdminBox';

@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { GlobeAltIcon } from '@heroicons/react/outline';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
 import type { Node } from '@definitions/account/billing';
 import OptionTile from '@/elements/billing/OptionTile';
 import Money from '@/elements/billing/Money';

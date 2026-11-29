@@ -18,7 +18,9 @@ const checkboxStyle = css<Props>`
     ${tw`bg-white/20 cursor-pointer appearance-none inline-block align-middle select-none flex-shrink-0 w-4 h-4 text-theme-primary border border-white/30 rounded-sm`};
     color-adjust: exact;
     background-origin: border-box;
-    transition: all 75ms linear, box-shadow 25ms linear;
+    transition:
+        all 75ms linear,
+        box-shadow 25ms linear;
 
     &:checked {
         ${tw`border-transparent bg-no-repeat bg-center`};

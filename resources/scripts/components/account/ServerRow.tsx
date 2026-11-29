@@ -177,7 +177,7 @@ export default ({
 
     const cpuUsed =
         server.limits.cpu === 0
-            ? stats?.cpuUsagePercent ?? 0
+            ? (stats?.cpuUsagePercent ?? 0)
             : (stats?.cpuUsagePercent ?? 0) / (server.limits.cpu / 100);
     const memoryUsed = ((stats?.memoryUsageInBytes ?? 0) / 1024 / 1024 / server.limits.memory) * 100;
 
@@ -199,10 +199,10 @@ export default ({
                     powerState === 'running'
                         ? 'bg-emerald-500/50'
                         : powerState === 'starting'
-                        ? 'bg-sky-500/50'
-                        : powerState === 'stopping'
-                        ? 'bg-amber-500/50'
-                        : 'bg-red-500/30',
+                          ? 'bg-sky-500/50'
+                          : powerState === 'stopping'
+                            ? 'bg-amber-500/50'
+                            : 'bg-red-500/30',
                 )}
             />
 
@@ -243,15 +243,15 @@ export default ({
                                     isSuspended
                                         ? 'bg-red-500/10 border-red-500/20 text-red-400'
                                         : isTransferring
-                                        ? 'bg-violet-500/10 border-violet-500/20 text-violet-400'
-                                        : statusToBg(powerState) + ' ' + statusToColor(powerState),
+                                          ? 'bg-violet-500/10 border-violet-500/20 text-violet-400'
+                                          : statusToBg(powerState) + ' ' + statusToColor(powerState),
                                 )}
                             >
                                 {isSuspended
                                     ? 'Suspended'
                                     : isTransferring
-                                    ? 'Transferring'
-                                    : statusToLabel(powerState)}
+                                      ? 'Transferring'
+                                      : statusToLabel(powerState)}
                             </span>
                             {hasGroup ? (
                                 <span
@@ -335,8 +335,8 @@ export default ({
                                 {isTransferring
                                     ? 'Transfer in progress…'
                                     : isSuspended
-                                    ? 'This server is suspended'
-                                    : `Server is ${server.status ?? 'offline'}`}
+                                      ? 'This server is suspended'
+                                      : `Server is ${server.status ?? 'offline'}`}
                             </span>
                         </div>
                     ) : (

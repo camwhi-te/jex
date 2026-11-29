@@ -18,7 +18,7 @@ import { useGetApiKeys, Context as ApiContext, ContextFilters } from '@/api/rout
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import DeleteApiKeyButton from './DeleteApiKeyButton';
 import FlashMessageRender from '@/elements/FlashMessageRender';
-import { PlusIcon } from '@heroicons/react/outline';
+import { PlusIcon } from '@heroicons/react/24/outline';
 import { colors } from '@/lib/theme';
 
 function ApiContainer() {

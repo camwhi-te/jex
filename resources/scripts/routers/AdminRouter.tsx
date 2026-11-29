@@ -14,7 +14,7 @@ import routes from './routes';
 import { getTransitionKey } from './routes/utils';
 import Spinner from '@/elements/Spinner';
 import { NotFound } from '@/elements/ScreenBlock';
-import { PuzzleIcon, ReplyIcon } from '@heroicons/react/outline';
+import { PuzzlePieceIcon, ArrowUturnLeftIcon } from '@heroicons/react/24/outline';
 import { Fragment } from 'react';
 import PageTransition from '@/elements/transitions/PageTransition';
 
@@ -47,7 +47,7 @@ function AdminRouter() {
                     .map(route => (
                         <MobileSidebar.Link
                             key={route.route}
-                            icon={route.icon ?? PuzzleIcon}
+                            icon={route.icon ?? PuzzlePieceIcon}
                             text={route.name}
                             linkTo={route.path}
                             end={route.end}
@@ -73,7 +73,7 @@ function AdminRouter() {
                 </div>
                 <Sidebar.Wrapper $admin>
                     <NavLink to="/" className={'mb-[18px]'}>
-                        <Sidebar.Icon icon={ReplyIcon} />
+                        <Sidebar.Icon icon={ArrowUturnLeftIcon} />
                         <span>Return</span>
                     </NavLink>
                     {categories.map(category => {
@@ -90,8 +90,12 @@ function AdminRouter() {
                             <Fragment key={category}>
                                 <Sidebar.Section>{category[0]!.toUpperCase() + category.slice(1)}</Sidebar.Section>
                                 {categoryRoutes.map(route => (
-                                    <NavLink to={route.path} key={route.path} end={route.end}>
-                                        <Sidebar.Icon icon={route.icon ?? PuzzleIcon} />
+                                    <NavLink
+                                        to={`/admin/${route.path}`.replace(/\/$/, '')}
+                                        key={route.path}
+                                        end={route.end}
+                                    >
+                                        <Sidebar.Icon icon={route.icon ?? PuzzlePieceIcon} />
                                         <span>{route.name}</span>
                                     </NavLink>
                                 ))}

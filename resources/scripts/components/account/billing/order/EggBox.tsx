@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { CubeIcon } from '@heroicons/react/outline';
+import { CubeIcon } from '@heroicons/react/24/outline';
 import type { Egg } from '@definitions/account/billing';
 import OptionTile from '@/elements/billing/OptionTile';
 

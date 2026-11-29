@@ -15,7 +15,7 @@ import AdminTable, {
 import CopyOnClick from '@/elements/CopyOnClick';
 import useFlash from '@/plugins/useFlash';
 import { ServerPresetFilters } from '@/api/routes/admin/servers';
-import { CheckCircleIcon, XCircleIcon } from '@heroicons/react/outline';
+import { CheckCircleIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import { colors } from '@/lib/theme';
 
 interface Props {

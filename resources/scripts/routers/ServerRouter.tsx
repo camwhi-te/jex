@@ -19,7 +19,7 @@ import routes from '@/routers/routes';
 import { getTransitionKey } from '@/routers/routes/utils';
 import Sidebar from '@/elements/Sidebar';
 import { usePersistedState } from '@/plugins/usePersistedState';
-import { CogIcon, DesktopComputerIcon, PuzzleIcon, ReplyIcon } from '@heroicons/react/outline';
+import { CogIcon, ComputerDesktopIcon, PuzzlePieceIcon, ArrowUturnLeftIcon } from '@heroicons/react/24/outline';
 import SidebarControls from '@server/console/SidebarControls';
 import classNames from 'classnames';
 import NavigationBar from '@/elements/NavigationBar';
@@ -103,7 +103,7 @@ function ServerRouter() {
                         .map(route => (
                             <MobileSidebar.Link
                                 key={route.route}
-                                icon={route.icon ?? PuzzleIcon}
+                                icon={route.icon ?? PuzzlePieceIcon}
                                 text={route.name}
                                 linkTo={route.path}
                                 end={route.end}
@@ -132,7 +132,7 @@ function ServerRouter() {
                     </div>
                     <Sidebar.Wrapper className={'mb-auto'}>
                         <NavLink to={'/'} end className={'mb-[18px]'}>
-                            <DesktopComputerIcon />
+                            <ComputerDesktopIcon />
                             <span>Dashboard</span>
                         </NavLink>
                         <Sidebar.Section>Server {server?.uuid?.slice(0, 8)}</Sidebar.Section>
@@ -144,8 +144,12 @@ function ServerRouter() {
                                     (!route.condition || route.condition({ billable, activityEnabled })),
                             )
                             .map(route => (
-                                <NavLink to={route.path} key={route.path} end={route.end}>
-                                    <Sidebar.Icon icon={route.icon ?? PuzzleIcon} />
+                                <NavLink
+                                    to={`/server/${params.id}/${route.path}`.replace(/\/$/, '')}
+                                    key={route.path}
+                                    end={route.end}
+                                >
+                                    <Sidebar.Icon icon={route.icon ?? PuzzlePieceIcon} />
                                     <span>{route.name}</span>
                                 </NavLink>
                             ))}
@@ -159,8 +163,12 @@ function ServerRouter() {
                                 <Fragment key={category}>
                                     <Sidebar.Section>{category[0]!.toUpperCase() + category.slice(1)}</Sidebar.Section>
                                     {categoryRoutes.map(route => (
-                                        <NavLink to={route.path} key={route.path} end={route.end}>
-                                            <Sidebar.Icon icon={route.icon ?? PuzzleIcon} />
+                                        <NavLink
+                                            to={`/server/${params.id}/${route.path}`.replace(/\/$/, '')}
+                                            key={route.path}
+                                            end={route.end}
+                                        >
+                                            <Sidebar.Icon icon={route.icon ?? PuzzlePieceIcon} />
                                             <span>{route.name}</span>
                                         </NavLink>
                                     ))}
@@ -169,7 +177,7 @@ function ServerRouter() {
                         })}
                         {user.rootAdmin && (
                             <NavLink to={`/admin/servers/${server?.internalId}`}>
-                                <ReplyIcon />
+                                <ArrowUturnLeftIcon />
                                 <span>View as Admin</span>
                             </NavLink>
                         )}

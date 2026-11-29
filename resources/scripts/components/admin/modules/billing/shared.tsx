@@ -1,10 +1,10 @@
 import { Fragment, type ComponentType, type ReactNode } from 'react';
 import { Menu, Transition } from '@headlessui/react';
-import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react-dom-interactions';
-import { DotsHorizontalIcon } from '@heroicons/react/outline';
+import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
+import { EllipsisHorizontalIcon } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
-import { ArrowSmDownIcon, ArrowSmUpIcon, ChevronRightIcon } from '@heroicons/react/solid';
+import { ArrowSmallDownIcon, ArrowSmallUpIcon, ChevronRightIcon } from '@heroicons/react/20/solid';
 import { RISK_ELEVATED, RISK_HIGH } from './overview/metrics';
 
 export { Dot, STATUS_META, StatusBadge, TYPE_META, TypeLabel } from '@/elements/billing/badges';
@@ -84,7 +84,7 @@ export const Delta = ({ value, period }: { value: number | null; period: string 
 
     const up = value > 0;
     const flat = Math.abs(value) < 0.0005;
-    const Icon = up ? ArrowSmUpIcon : ArrowSmDownIcon;
+    const Icon = up ? ArrowSmallUpIcon : ArrowSmallDownIcon;
 
     return (
         <span className={'inline-flex items-center gap-1'}>
@@ -161,7 +161,7 @@ export interface RowAction {
  * so the table's overflow container doesn't clip it.
  */
 export const RowActions = ({ label, actions }: { label: string; actions: RowAction[] }) => {
-    const { x, y, reference, floating, strategy } = useFloating({
+    const { x, y, refs, strategy } = useFloating({
         placement: 'bottom-end',
         strategy: 'fixed',
         middleware: [offset(4), flip(), shift({ padding: 8 })],
@@ -174,13 +174,13 @@ export const RowActions = ({ label, actions }: { label: string; actions: RowActi
     return (
         <Menu as={'div'} className={'relative inline-block text-left'}>
             <Menu.Button
-                ref={reference}
+                ref={refs.setReference}
                 aria-label={label}
                 className={
                     'flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 transition-colors duration-150 hover:bg-white/10 hover:text-neutral-100'
                 }
             >
-                <DotsHorizontalIcon className={'h-5 w-5'} />
+                <EllipsisHorizontalIcon className={'h-5 w-5'} />
             </Menu.Button>
             <Transition
                 as={Fragment}
@@ -192,7 +192,7 @@ export const RowActions = ({ label, actions }: { label: string; actions: RowActi
                 leaveTo={'opacity-0 scale-95'}
             >
                 <Menu.Items
-                    ref={floating}
+                    ref={refs.setFloating}
                     style={{ position: strategy, top: y ?? 0, left: x ?? 0 }}
                     className={'glass-popover z-50 w-56 rounded-xl p-1 focus:outline-none'}
                 >

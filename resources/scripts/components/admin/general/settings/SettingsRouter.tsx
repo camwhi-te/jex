@@ -1,4 +1,4 @@
-import { AdjustmentsIcon, ChipIcon, LinkIcon, TerminalIcon } from '@heroicons/react/outline';
+import { AdjustmentsVerticalIcon, CpuChipIcon, LinkIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 import { Route, Routes } from 'react-router-dom';
 import tw from 'twin.macro';
 
@@ -30,16 +30,16 @@ const SettingsRouter = () => {
 
             <SubNavigation>
                 <SubNavigationLink to="/admin/settings" name="Core" base>
-                    <ChipIcon />
+                    <CpuChipIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/settings/mode" name="Modes">
-                    <AdjustmentsIcon />
+                    <AdjustmentsVerticalIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/settings/webhooks" name="Webhooks">
                     <LinkIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/settings/debug" name="Debug">
-                    <TerminalIcon />
+                    <CommandLineIcon />
                 </SubNavigationLink>
             </SubNavigation>
 

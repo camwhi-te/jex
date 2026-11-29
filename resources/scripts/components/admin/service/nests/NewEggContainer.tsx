@@ -35,7 +35,7 @@ export default () => {
 
     const { clearFlashes, clearAndAddHttpError } = useFlash();
 
-    const ref = useRef<EggProcessContainerRef>();
+    const ref = useRef<EggProcessContainerRef>(undefined);
 
     const submit = async (values: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes('egg:create');

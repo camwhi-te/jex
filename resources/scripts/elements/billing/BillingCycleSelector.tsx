@@ -1,4 +1,4 @@
-import { CalendarIcon, RefreshIcon } from '@heroicons/react/outline';
+import { CalendarIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import { BillingCycle, priceFor, yearlySavings } from '@/lib/billing';
 import OptionTile from '@/elements/billing/OptionTile';
 import Money from '@/elements/billing/Money';
@@ -22,7 +22,7 @@ export default ({ product, selected, setSelected }: Props) => {
             <OptionTile
                 selected={selected === 'monthly'}
                 onSelect={() => setSelected('monthly')}
-                icon={RefreshIcon}
+                icon={ArrowPathIcon}
                 title={'Monthly'}
                 description={'Pay as you go, cancel any time.'}
                 aside={

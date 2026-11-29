@@ -17,15 +17,15 @@ import ChmodFileModal from '@server/files/ChmodFileModal';
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button';
 import {
-    ArchiveIcon,
+    ArchiveBoxIcon,
     ArrowUpIcon,
-    ClipboardCopyIcon,
+    ClipboardDocumentIcon,
     CogIcon,
-    DownloadIcon,
+    ArrowDownTrayIcon,
     InboxIcon,
     PencilIcon,
     TrashIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 
 type ModalType = 'rename' | 'move' | 'chmod';
 
@@ -165,7 +165,7 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                         {file.isFile && (
                             <Can action={'file.create'}>
                                 <Button.Text onClick={doCopy}>
-                                    <ClipboardCopyIcon className={'w-4 mt-0.5 mr-2'} />
+                                    <ClipboardDocumentIcon className={'w-4 mt-0.5 mr-2'} />
                                     Copy File
                                 </Button.Text>
                             </Can>
@@ -180,14 +180,14 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                         ) : (
                             <Can action={'file.archive'}>
                                 <Button.Text onClick={doArchive}>
-                                    <ArchiveIcon className={'w-4 mt-0.5 mr-2'} />
+                                    <ArchiveBoxIcon className={'w-4 mt-0.5 mr-2'} />
                                     Archive File
                                 </Button.Text>
                             </Can>
                         )}
                         {file.isFile && (
                             <Button.Text onClick={doDownload}>
-                                <DownloadIcon className={'w-4 mt-0.5 mr-2'} />
+                                <ArrowDownTrayIcon className={'w-4 mt-0.5 mr-2'} />
                                 Download
                             </Button.Text>
                         )}

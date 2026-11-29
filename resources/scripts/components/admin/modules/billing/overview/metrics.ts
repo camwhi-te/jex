@@ -150,7 +150,8 @@ export function revenueSeries(orders: BillingAnalyticsOrder[], days: number, now
         if (at < interval.start || at > interval.end) continue;
 
         const i = index.get(bucketOf(at));
-        if (i !== undefined && byType[order.type]) byType[order.type][i] += order.total;
+        const series = byType[order.type];
+        if (i !== undefined && series) series[i] = (series[i] ?? 0) + order.total;
     }
 
     const labelFormat = unit === 'month' ? 'MMM yyyy' : 'd MMM';

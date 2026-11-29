@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { NavLink, useParams } from 'react-router-dom';
 import tw from 'twin.macro';
@@ -6,7 +7,7 @@ import { ServerContext } from '@/state/server';
 import { encodePathSegments } from '@/lib/helpers';
 
 interface Props {
-    renderLeft?: JSX.Element;
+    renderLeft?: React.JSX.Element;
     withinFileEditor?: boolean;
     isNewFile?: boolean;
 }

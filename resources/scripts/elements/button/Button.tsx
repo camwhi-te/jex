@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import type { ButtonProps } from '@/elements/button/types';
 import { Options } from '@/elements/button/types';
 import styles from './style.module.css';
-import { RefreshIcon } from '@heroicons/react/outline';
+import { ArrowPathIcon } from '@heroicons/react/24/outline';
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ({ children, shape, size, variant, className, loading, icon: Icon, ...rest }, ref) => {
@@ -27,44 +27,37 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             >
                 {children}
                 {Icon && <Icon className={'w-4 h-4'} />}
-                {loading && <RefreshIcon className={'w-4 h-4 animate-spin'} />}
+                {loading && <ArrowPathIcon className={'w-4 h-4 animate-spin'} />}
             </button>
         );
     },
 );
 
 const StandardButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.theme, className)} {...props} />
 ));
 
 const TextButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.text, className)} {...props} />
 ));
 
 const DangerButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.danger, className)} {...props} />
 ));
 
 const InfoButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.info, className)} {...props} />
 ));
 
 const WarnButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.warn, className)} {...props} />
 ));
 
 const SuccessButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.success, className)} {...props} />
 ));
 
 const DarkButton = forwardRef<HTMLButtonElement, ButtonProps>(({ className, ...props }, ref) => (
-    // @ts-expect-error not sure how to get this correct
     <Button ref={ref} className={classNames(styles.dark, className)} {...props} />
 ));
 

@@ -10,7 +10,7 @@ import { faChartBar, faCube, faPencilSquare } from '@fortawesome/free-solid-svg-
 import Input from '@/elements/Input';
 import Label from '@/elements/Label';
 import { Button } from '@/elements/button';
-import { ChevronLeftIcon } from '@heroicons/react/outline';
+import { ChevronLeftIcon } from '@heroicons/react/24/outline';
 import DeleteServerPresetDialog from './DeleteServerPresetDialog';
 
 export default () => {
