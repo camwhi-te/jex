@@ -2,12 +2,7 @@ import http from '@/api/http';
 import { Server, ServerStats, Transformers } from '@definitions/server';
 
 export type ServerStatus =
-    | 'installing'
-    | 'install_failed'
-    | 'reinstall_failed'
-    | 'suspended'
-    | 'restoring_backup'
-    | null;
+    'installing' | 'install_failed' | 'reinstall_failed' | 'suspended' | 'restoring_backup' | null;
 
 const getServer = (uuid: string): Promise<[Server, string[]]> => {
     return new Promise((resolve, reject) => {
@@ -15,7 +10,7 @@ const getServer = (uuid: string): Promise<[Server, string[]]> => {
             .then(({ data }) =>
                 resolve([
                     Transformers.toServer(data),
-                    // eslint-disable-next-line camelcase
+
                     data.meta?.is_server_owner ? ['*'] : data.meta?.user_permissions || [],
                 ]),
             )

@@ -4,7 +4,13 @@ import { Dialog } from '@/elements/dialog';
 import Input from '@/elements/Input';
 import Label from '@/elements/Label';
 import { useTypedForm } from '@/plugins/useTypedForm';
-import { CheckCircleIcon, ChevronLeftIcon, ChevronRightIcon, PencilAltIcon, PlusIcon } from '@heroicons/react/outline';
+import {
+    CheckCircleIcon,
+    ChevronLeftIcon,
+    ChevronRightIcon,
+    PencilSquareIcon,
+    PlusIcon,
+} from '@heroicons/react/24/outline';
 import { useEffect, useState } from 'react';
 import NestEggSelect from '@admin/management/servers/presets/NestEggSelect';
 import { createServerPreset, updateServerPreset } from '@/api/routes/admin/servers';
@@ -172,7 +178,7 @@ export default function ServerPresetDialog({ preset }: { preset?: ServerPreset }
             >
                 {preset ? (
                     <>
-                        <PencilAltIcon className={'w-5 h-5 mr-1'} /> Update
+                        <PencilSquareIcon className={'w-5 h-5 mr-1'} /> Update
                     </>
                 ) : (
                     <>

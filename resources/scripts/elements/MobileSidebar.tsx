@@ -1,7 +1,7 @@
 import { ElementType, ReactNode, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useStoreState } from '@/state/hooks';
-import { HomeIcon } from '@heroicons/react/outline';
+import { HomeIcon } from '@heroicons/react/24/outline';
 import { withSubComponents } from '@/lib/helpers';
 
 const MobileSidebar = ({ children }: { children: ReactNode[] }) => {

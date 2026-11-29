@@ -18,7 +18,7 @@ import { useState } from 'react';
 import { Dialog } from '@/elements/dialog';
 import CopyOnClick from '@/elements/CopyOnClick';
 import { Link } from 'react-router-dom';
-import { XIcon } from '@heroicons/react/solid';
+import { XMarkIcon } from '@heroicons/react/20/solid';
 
 const initialValues: Values = {
     memo: 'Your API Key',
@@ -59,7 +59,7 @@ export default () => {
         <>
             <div css={tw`flex ml-auto pl-4 mb-2`}>
                 <Link to={'/admin/api'}>
-                    <Button.Text icon={XIcon}>Cancel</Button.Text>
+                    <Button.Text icon={XMarkIcon}>Cancel</Button.Text>
                 </Link>
             </div>
             <FlashMessageRender byKey={'api:create'} />

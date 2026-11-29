@@ -16,7 +16,7 @@ import CopyOnClick from '@/elements/CopyOnClick';
 import tw from 'twin.macro';
 import { formatDistanceToNowStrict } from 'date-fns';
 import { Button } from '@/elements/button';
-import { CheckCircleIcon } from '@heroicons/react/outline';
+import { CheckCircleIcon } from '@heroicons/react/24/outline';
 import Pill, { PillStatus } from '@/elements/Pill';
 import { BillingExceptionType } from '@definitions/admin';
 

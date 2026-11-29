@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react';
 import * as React from 'react';
-import { Dialog as HDialog } from '@headlessui/react';
+import { Dialog as HDialog, DialogPanel, DialogTitle } from '@headlessui/react';
 import { Button } from '@/elements/button/index';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { DialogContext, IconPosition, RenderDialogProps } from './';
-import { ReplyIcon, XIcon } from '@heroicons/react/outline';
+import { ArrowUturnLeftIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import styles from './style.module.css';
 
-const variants = {
+const variants: Variants = {
     open: {
         scale: 1,
         opacity: 1,
@@ -23,14 +23,15 @@ const variants = {
         scale: 0.75,
         opacity: 0,
         transition: {
-            type: 'easeIn',
+            type: 'tween',
+            ease: 'easeIn',
             duration: 0.15,
         },
     },
     bounce: {
         scale: 0.95,
         opacity: 1,
-        transition: { type: 'linear', duration: 0.075 },
+        transition: { type: 'tween', ease: 'linear', duration: 0.075 },
     },
 };
 
@@ -74,71 +75,71 @@ export default ({
         <AnimatePresence>
             {open && (
                 <DialogContext.Provider value={{ setIcon, setFooter, setIconPosition }}>
-                    <HDialog
-                        static
-                        as={motion.div}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                        open={open}
-                        onClose={onDialogClose}
-                    >
-                        <div className="fixed inset-0 z-40 bg-slate-900/50" />
-                        <div className="fixed inset-0 z-50 overflow-y-auto">
-                            <div
-                                ref={container}
-                                className={styles.container}
-                                onMouseDown={e => onContainerClick(true, e)}
-                                onMouseUp={e => onContainerClick(false, e)}
-                            >
-                                <HDialog.Panel
-                                    as={motion.div}
-                                    initial="closed"
-                                    animate={down ? 'bounce' : 'open'}
-                                    exit="closed"
-                                    variants={variants}
-                                    className={classNames(styles.panel, sizeMap[size])}
+                    <HDialog static open={open} onClose={onDialogClose}>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15 }}
+                        >
+                            <div className="fixed inset-0 z-40 bg-slate-900/50" />
+                            <div className="fixed inset-0 z-50 overflow-y-auto">
+                                <div
+                                    ref={container}
+                                    className={styles.container}
+                                    onMouseDown={e => onContainerClick(true, e)}
+                                    onMouseUp={e => onContainerClick(false, e)}
                                 >
-                                    <div className="flex overflow-y-auto p-6 pb-0">
-                                        {iconPosition === 'container' && icon}
-                                        <div className="max-h-[70vh] min-w-0 flex-1">
-                                            <div className="flex items-center">
-                                                {iconPosition !== 'container' && icon}
-                                                <div>
-                                                    {title && (
-                                                        <HDialog.Title className={styles.title}>{title}</HDialog.Title>
-                                                    )}
-                                                    {description && (
-                                                        <p className={'text-gray-400 italic text-sm'}>{description}</p>
-                                                    )}
+                                    <DialogPanel
+                                        as={motion.div}
+                                        initial="closed"
+                                        animate={down ? 'bounce' : 'open'}
+                                        exit="closed"
+                                        variants={variants}
+                                        className={classNames(styles.panel, sizeMap[size])}
+                                    >
+                                        <div className="flex overflow-y-auto p-6 pb-0">
+                                            {iconPosition === 'container' && icon}
+                                            <div className="max-h-[70vh] min-w-0 flex-1">
+                                                <div className="flex items-center">
+                                                    {iconPosition !== 'container' && icon}
+                                                    <div>
+                                                        {title && (
+                                                            <DialogTitle className={styles.title}>{title}</DialogTitle>
+                                                        )}
+                                                        {description && (
+                                                            <p className={'text-gray-400 italic text-sm'}>
+                                                                {description}
+                                                            </p>
+                                                        )}
+                                                    </div>
                                                 </div>
+                                                <div className="invisible h-6" />
+                                                {children}
+                                                <div className="invisible h-6" />
                                             </div>
-                                            <div className="invisible h-6" />
-                                            {children}
-                                            <div className="invisible h-6" />
                                         </div>
-                                    </div>
-                                    {footer}
-                                    {!hideCloseIcon && (
-                                        <div className="absolute right-0 top-0 m-4">
-                                            <Button.Text
-                                                size={Button.Sizes.Small}
-                                                shape={Button.Shapes.IconSquare}
-                                                onClick={onClose}
-                                                className="group"
-                                            >
-                                                {subDialog ? (
-                                                    <ReplyIcon className={styles.close_icon} />
-                                                ) : (
-                                                    <XIcon className={styles.close_icon} />
-                                                )}
-                                            </Button.Text>
-                                        </div>
-                                    )}
-                                </HDialog.Panel>
+                                        {footer}
+                                        {!hideCloseIcon && (
+                                            <div className="absolute right-0 top-0 m-4">
+                                                <Button.Text
+                                                    size={Button.Sizes.Small}
+                                                    shape={Button.Shapes.IconSquare}
+                                                    onClick={onClose}
+                                                    className="group"
+                                                >
+                                                    {subDialog ? (
+                                                        <ArrowUturnLeftIcon className={styles.close_icon} />
+                                                    ) : (
+                                                        <XMarkIcon className={styles.close_icon} />
+                                                    )}
+                                                </Button.Text>
+                                            </div>
+                                        )}
+                                    </DialogPanel>
+                                </div>
                             </div>
-                        </div>
+                        </motion.div>
                     </HDialog>
                 </DialogContext.Provider>
             )}

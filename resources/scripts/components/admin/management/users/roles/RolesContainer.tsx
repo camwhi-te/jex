@@ -19,7 +19,7 @@ import AdminTable, {
     useTableHooks,
 } from '@/elements/AdminTable';
 import CopyOnClick from '@/elements/CopyOnClick';
-import { UsersIcon, UserAddIcon } from '@heroicons/react/outline';
+import { UsersIcon, UserPlusIcon } from '@heroicons/react/24/outline';
 import { SubNavigation, SubNavigationLink } from '../../../SubNavigation';
 
 const RolesContainer = () => {
@@ -77,7 +77,7 @@ const RolesContainer = () => {
                     <UsersIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to={`/admin/users/roles`} name={'Administrator Roles'}>
-                    <UserAddIcon />
+                    <UserPlusIcon />
                 </SubNavigationLink>
             </SubNavigation>
 

@@ -112,7 +112,6 @@ export default () => {
     useEffect(() => {
         setSortField(persistedSortField);
         setSortDirection(persistedSortDirection);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // Persist sort settings when they change

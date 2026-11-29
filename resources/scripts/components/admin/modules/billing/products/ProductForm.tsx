@@ -14,7 +14,7 @@ import { faArrowLeft, faBell, faMicrochip, faPuzzlePiece } from '@fortawesome/fr
 import { useStoreState } from '@/state/hooks';
 import { createProduct, updateProduct } from '@/api/routes/admin/billing';
 import ProductDeleteButton from './ProductDeleteButton';
-import { CubeIcon } from '@heroicons/react/outline';
+import { CubeIcon } from '@heroicons/react/24/outline';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useState } from 'react';
 import { getCategory } from '@/api/routes/admin/billing';

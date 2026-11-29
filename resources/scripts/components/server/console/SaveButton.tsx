@@ -5,7 +5,7 @@ import { ServerContext } from '@/state/server';
 import { SocketEvent } from '@server/events';
 import { saveFileContents } from '@/api/routes/server/files';
 import classNames from 'classnames';
-import { DownloadIcon } from '@heroicons/react/outline';
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const [log, setLog] = useState<string[]>([]);
@@ -54,7 +54,7 @@ export default () => {
             )}
             onClick={submit}
         >
-            <DownloadIcon className={'w-5 mr-1'} /> Save
+            <ArrowDownTrayIcon className={'w-5 mr-1'} /> Save
         </div>
     );
 };

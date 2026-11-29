@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { FractalResponseData, FractalResponseList } from '@/api/http';
 import * as Models from '@definitions/admin/models';
 import {
@@ -250,7 +249,7 @@ export default class Transformers {
                     Transformers.toProduct,
                 ),
             },
-        } as Models.Category);
+        }) as Models.Category;
 
     static toUser = ({ attributes }: FractalResponseData): Models.User => {
         return {
@@ -560,7 +559,7 @@ export default class Transformers {
                     Transformers.toServerVariableEntry,
                 ),
             },
-        } as ServerEntry);
+        }) as ServerEntry;
 
     static toEggVariableEntry = ({ attributes }: FractalResponseData): EggVariableEntry => ({
         id: attributes.id,

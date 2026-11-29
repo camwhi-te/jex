@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import * as Icon from '@heroicons/react/outline';
+import * as Icon from '@heroicons/react/24/outline';
 import { redirectTo, route, type RouteDefinition } from '@/routers/routes/utils';
 
 const SecurityRouter = lazy(() => import('@account/security/SecurityRouter'));
@@ -47,13 +47,13 @@ const account: RouteDefinition[] = [
      */
     route('billing/order', ProductsContainer, {
         name: 'Billing',
-        icon: Icon.CashIcon,
+        icon: Icon.BanknotesIcon,
         condition: flags => flags.billing.enabled,
     }),
     route('billing/order/:id', OrderContainer),
     route('billing/orders', OrdersContainer, {
         name: 'Orders',
-        icon: Icon.ClipboardListIcon,
+        icon: Icon.ClipboardDocumentListIcon,
         condition: flags => flags.billing.enabled,
     }),
     route('billing/processing', Processing),

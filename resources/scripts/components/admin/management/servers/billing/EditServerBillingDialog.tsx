@@ -3,7 +3,7 @@ import { Button } from '@/elements/button';
 import { Dialog } from '@/elements/dialog';
 import Input from '@/elements/Input';
 import Label from '@/elements/Label';
-import { CashIcon, ClockIcon, PencilAltIcon } from '@heroicons/react/outline';
+import { BanknotesIcon, ClockIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import { Form, Formik } from 'formik';
 import { useEffect, useState } from 'react';
@@ -114,7 +114,7 @@ export default ({ server }: { server: Server }) => {
                             <div>
                                 <div className={'flex'}>
                                     <Label>
-                                        <CashIcon className={'w-4 inline-flex'} /> Billing Status
+                                        <BanknotesIcon className={'w-4 inline-flex'} /> Billing Status
                                     </Label>
                                     <span className={'ml-2 italic text-gray-400 text-sm'}>
                                         Should this server be billed automatically?
@@ -148,7 +148,7 @@ export default ({ server }: { server: Server }) => {
                                     <div>
                                         <div className={'flex'}>
                                             <Label>
-                                                <CashIcon className={'w-4 inline-flex'} /> Billing Category
+                                                <BanknotesIcon className={'w-4 inline-flex'} /> Billing Category
                                             </Label>
                                             <span className={'ml-2 italic text-gray-400 text-sm'}>
                                                 Select the category for billing.
@@ -174,7 +174,7 @@ export default ({ server }: { server: Server }) => {
                                     <div>
                                         <div className={'flex'}>
                                             <Label>
-                                                <CashIcon className={'w-4 inline-flex'} /> Billing Product
+                                                <BanknotesIcon className={'w-4 inline-flex'} /> Billing Product
                                             </Label>
                                             <span className={'ml-2 italic text-gray-400 text-sm'}>
                                                 Select the product to assign to this server.
@@ -250,7 +250,7 @@ export default ({ server }: { server: Server }) => {
             </Dialog>
 
             <Button size={Button.Sizes.Small} onClick={() => setOpen(true)}>
-                Edit <PencilAltIcon className={'ml-1 w-4'} />
+                Edit <PencilSquareIcon className={'ml-1 w-4'} />
             </Button>
         </>
     );

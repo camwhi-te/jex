@@ -17,8 +17,8 @@ import NodeAllocationContainer from '@admin/management/nodes/NodeAllocationConta
 import NodeServers from '@admin/management/nodes/NodeServers';
 import type { ApplicationStore } from '@/state';
 import NodeStatus from './NodeStatus';
-import { CodeIcon, OfficeBuildingIcon, ServerIcon, WifiIcon } from '@heroicons/react/outline';
-import { CogIcon } from '@heroicons/react/solid';
+import { CodeBracketIcon, BuildingOfficeIcon, ServerIcon, WifiIcon } from '@heroicons/react/24/outline';
+import { CogIcon } from '@heroicons/react/20/solid';
 
 interface ctx {
     node: Node | undefined;
@@ -87,7 +87,7 @@ const NodeRouter = () => {
 
             <SubNavigation>
                 <SubNavigationLink to={`/admin/nodes/${node.id}`} name={'About'} base>
-                    <OfficeBuildingIcon />
+                    <BuildingOfficeIcon />
                 </SubNavigationLink>
 
                 <SubNavigationLink to={`/admin/nodes/${node.id}/settings`} name={'Settings'}>
@@ -95,7 +95,7 @@ const NodeRouter = () => {
                 </SubNavigationLink>
 
                 <SubNavigationLink to={`/admin/nodes/${node.id}/configuration`} name={'Configuration'}>
-                    <CodeIcon />
+                    <CodeBracketIcon />
                 </SubNavigationLink>
 
                 <SubNavigationLink to={`/admin/nodes/${node.id}/allocations`} name={'Allocations'}>

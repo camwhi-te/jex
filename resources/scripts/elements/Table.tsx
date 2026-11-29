@@ -1,7 +1,7 @@
 import { useStoreState } from '@/state/hooks';
 import { UsePaginationResult } from '@/plugins/usePagination';
 import { Button } from './button';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/outline';
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 
 const PaginatedFooter = ({
     pagination,

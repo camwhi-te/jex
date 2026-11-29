@@ -12,16 +12,16 @@ import ServerSettingsContainer from '@admin/management/servers/ServerSettingsCon
 import useFlash from '@/plugins/useFlash';
 import { useServerFromRoute } from '@/api/routes/admin/servers';
 import {
-    AdjustmentsIcon,
+    AdjustmentsVerticalIcon,
     ClockIcon,
     CogIcon,
     CurrencyDollarIcon,
-    DatabaseIcon,
-    ExternalLinkIcon,
+    CircleStackIcon,
+    ArrowTopRightOnSquareIcon,
     InformationCircleIcon,
     ServerIcon,
     ShieldExclamationIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 import { useStoreState } from '@/state/hooks';
 import ServerDatabases from './ServerDatabases';
 import ServerBillingContainer from './billing/ServerBillingContainer';
@@ -83,11 +83,15 @@ export default () => {
 
             <SubNavigation>
                 <SubNavigationLink to={`/admin/servers/${params.id}`} name={'Settings'} icon={CogIcon} base />
-                <SubNavigationLink to={`/admin/servers/${params.id}/startup`} name={'Startup'} icon={AdjustmentsIcon} />
+                <SubNavigationLink
+                    to={`/admin/servers/${params.id}/startup`}
+                    name={'Startup'}
+                    icon={AdjustmentsVerticalIcon}
+                />
                 <SubNavigationLink
                     to={`/admin/servers/${params.id}/databases`}
                     name={'Databases'}
-                    icon={DatabaseIcon}
+                    icon={CircleStackIcon}
                 />
                 <SubNavigationLink
                     to={`/admin/servers/${params.id}/billing`}
@@ -104,7 +108,7 @@ export default () => {
                 <SubNavigationLink
                     to={`/server/${server.uuid.split('-')[0]}`}
                     name={'View as user'}
-                    icon={ExternalLinkIcon}
+                    icon={ArrowTopRightOnSquareIcon}
                 />
             </SubNavigation>
 

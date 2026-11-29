@@ -2,7 +2,7 @@ import { useStoreState } from '@/state/hooks';
 import { Dispatch, SetStateAction } from 'react';
 import GreyRowBox from '@/elements/GreyRowBox';
 import Money from '@/elements/billing/Money';
-import { CheckCircleIcon, ServerIcon } from '@heroicons/react/solid';
+import { CheckCircleIcon, ServerIcon } from '@heroicons/react/20/solid';
 import classNames from 'classnames';
 import { type Node } from '@definitions/account/billing';
 

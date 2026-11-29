@@ -18,7 +18,7 @@ import { useStoreState } from '@/state/hooks';
 import { useContext, useEffect } from 'react';
 import { Button } from '@/elements/button';
 import classNames from 'classnames';
-import { ShoppingCartIcon } from '@heroicons/react/outline';
+import { ShoppingCartIcon } from '@heroicons/react/24/outline';
 import useFlash from '@/plugins/useFlash';
 import { CategoryFilters } from '@/api/routes/admin/billing';
 

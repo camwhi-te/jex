@@ -14,7 +14,7 @@ import Spinner from '@/elements/Spinner';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import type { ApplicationStore } from '@/state';
 import type { User } from '@definitions/admin';
-import { ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/outline';
+import { ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/24/outline';
 import ManageContainer from './view/ManageContainer';
 import { Button } from '@/elements/button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';

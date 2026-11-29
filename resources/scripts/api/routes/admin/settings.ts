@@ -55,15 +55,13 @@ export const getLogFiles = async (): Promise<LogFile[]> => {
         http.get(`/api/application/settings/debug`)
             .then(({ data }) =>
                 resolve(
-                    (data.data || []).map(
-                        (entry: any): LogFile => ({
-                            name: entry.attributes.name,
-                            size: entry.attributes.size,
-                            modifiedAt: new Date(entry.attributes.modified_at),
-                            errors: entry.attributes.errors,
-                            warnings: entry.attributes.warnings,
-                        }),
-                    ),
+                    (data.data || []).map((entry: any): LogFile => ({
+                        name: entry.attributes.name,
+                        size: entry.attributes.size,
+                        modifiedAt: new Date(entry.attributes.modified_at),
+                        errors: entry.attributes.errors,
+                        warnings: entry.attributes.warnings,
+                    })),
                 ),
             )
             .catch(reject);

@@ -4,7 +4,7 @@ import { deleteDatabaseEntry as deleteDatabase } from '@/api/routes/admin/databa
 import { Button } from '@/elements/button';
 import { Shape } from '@/elements/button/types';
 import ConfirmationModal from '@/elements/ConfirmationModal';
-import { TrashIcon } from '@heroicons/react/outline';
+import { TrashIcon } from '@heroicons/react/24/outline';
 
 interface Props {
     databaseId: number;

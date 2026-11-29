@@ -5,7 +5,7 @@ import Can from '@/elements/Can';
 import { ServerContext } from '@/state/server';
 import { PowerAction } from '@server/console/ServerConsoleContainer';
 import { Dialog } from '@/elements/dialog';
-import { PlayIcon, StopIcon, BanIcon, RefreshIcon } from '@heroicons/react/outline';
+import { PlayIcon, StopIcon, NoSymbolIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import SaveButton from '@server/console/SaveButton';
 
 interface PowerButtonProps {
@@ -59,7 +59,7 @@ export default ({ className }: PowerButtonProps) => {
             </Can>
             <Can action={'control.restart'}>
                 <Button.Dark disabled={!status} onClick={onButtonClick.bind(this, 'restart')}>
-                    <RefreshIcon className={'w-5 mr-1'} /> Restart
+                    <ArrowPathIcon className={'w-5 mr-1'} /> Restart
                 </Button.Dark>
             </Can>
             <Can action={'control.stop'}>
@@ -69,7 +69,7 @@ export default ({ className }: PowerButtonProps) => {
                 >
                     {killable ? (
                         <>
-                            <BanIcon className={'w-5 mr-1'} /> Kill
+                            <NoSymbolIcon className={'w-5 mr-1'} /> Kill
                         </>
                     ) : (
                         <>

@@ -5,7 +5,7 @@ import tw from 'twin.macro';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { useStoreState } from '@/state/hooks';
 import Spinner from '@/elements/Spinner';
-import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/outline';
+import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import { Status } from '@/plugins/useStatus';
 import classNames from 'classnames';

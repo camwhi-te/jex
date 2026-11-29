@@ -12,15 +12,16 @@ interface Props {
     children: ReactNode;
 }
 
-function FadeTransition({ children, duration, ...props }: Props) {
+function FadeTransition({ children, duration, as = 'div', ...props }: Props) {
     const [enterDuration, exitDuration] = Array.isArray(duration)
         ? duration
         : !duration
-        ? ['duration-200', 'duration-100']
-        : [duration, duration];
+          ? ['duration-200', 'duration-100']
+          : [duration, duration];
 
     return (
         <Transition
+            as={as}
             {...props}
             enter={`ease-out ${enterDuration}`}
             enterFrom={'opacity-0'}

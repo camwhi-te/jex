@@ -5,7 +5,7 @@ import Translate from '@/elements/Translate';
 import { format, formatDistanceToNowStrict } from 'date-fns';
 import { ActivityLog } from '@definitions/account';
 import ActivityLogMetaButton from '@/elements/activity/ActivityLogMetaButton';
-import { FolderOpenIcon, TerminalIcon } from '@heroicons/react/solid';
+import { FolderOpenIcon, CommandLineIcon } from '@heroicons/react/20/solid';
 import classNames from 'classnames';
 import style from './style.module.css';
 import Avatar from '@/elements/Avatar';
@@ -24,12 +24,15 @@ export function wrapProperties(value: unknown): any {
     }
 
     if (isObject(value)) {
-        return getObjectKeys(value).reduce((obj, key) => {
-            if (key === 'count' || (typeof key === 'string' && key.endsWith('_count'))) {
-                return { ...obj, [key]: value[key] };
-            }
-            return { ...obj, [key]: wrapProperties(value[key]) };
-        }, {} as Record<string, unknown>);
+        return getObjectKeys(value).reduce(
+            (obj, key) => {
+                if (key === 'count' || (typeof key === 'string' && key.endsWith('_count'))) {
+                    return { ...obj, [key]: value[key] };
+                }
+                return { ...obj, [key]: wrapProperties(value[key]) };
+            },
+            {} as Record<string, unknown>,
+        );
     }
 
     if (Array.isArray(value)) {
@@ -75,7 +78,7 @@ export default ({ activity, children }: Props) => {
                         <div className={classNames(style.icons, 'group-hover:text-slate-300')}>
                             {activity.isApi && (
                                 <Tooltip placement={'top'} content={'Using API Key'}>
-                                    <TerminalIcon />
+                                    <CommandLineIcon />
                                 </Tooltip>
                             )}
                             {activity.event.startsWith('server:sftp.') && (

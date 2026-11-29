@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import type { ReactNode } from 'react';
 
 import { ServerError } from '@/elements/ScreenBlock';
@@ -9,7 +10,7 @@ interface Props {
     permission?: string | string[];
 }
 
-function PermissionRoute({ children, permission }: Props): JSX.Element {
+function PermissionRoute({ children, permission }: Props): React.JSX.Element {
     if (permission === undefined) {
         return <>{children}</>;
     }

@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import FlashMessageRender from '@/elements/FlashMessageRender';
-import { EyeIcon, ShieldExclamationIcon } from '@heroicons/react/outline';
+import { EyeIcon, ShieldExclamationIcon } from '@heroicons/react/24/outline';
 import { SubNavigation, SubNavigationLink } from '@admin/SubNavigation';
 import AlertSettings from './AlertSettings';
 import AlertAppearance from './AlertAppearance';

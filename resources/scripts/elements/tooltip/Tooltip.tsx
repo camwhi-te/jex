@@ -15,7 +15,7 @@ import {
     useHover,
     useInteractions,
     useRole,
-} from '@floating-ui/react-dom-interactions';
+} from '@floating-ui/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import classNames from 'classnames';
 
@@ -24,7 +24,7 @@ type Interaction = 'hover' | 'click' | 'focus';
 interface Props {
     rest?: number;
     delay?: number | Partial<{ open: number; close: number }>;
-    content: string | React.ReactChild;
+    content: string | React.ReactElement | number;
     disabled?: boolean;
     arrow?: boolean;
     interactions?: Interaction[];
@@ -45,7 +45,7 @@ export default ({ children, ...props }: Props) => {
     const arrowEl = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(props.open || false);
 
-    const { x, y, reference, floating, middlewareData, strategy, context } = useFloating({
+    const { x, y, refs, middlewareData, strategy, context } = useFloating({
         open,
         strategy: 'fixed',
         placement: props.placement || 'top',
@@ -81,7 +81,10 @@ export default ({ children, ...props }: Props) => {
 
     return (
         <>
-            {cloneElement(children, getReferenceProps({ ref: reference, ...children.props }))}
+            {cloneElement(
+                children,
+                getReferenceProps({ ref: refs.setReference, ...(children.props as Record<string, unknown>) }),
+            )}
             <AnimatePresence>
                 {open && (
                     <motion.div
@@ -90,7 +93,7 @@ export default ({ children, ...props }: Props) => {
                         exit={{ opacity: 0 }}
                         transition={{ type: 'spring', damping: 20, stiffness: 300, duration: 0.075 }}
                         {...getFloatingProps({
-                            ref: floating,
+                            ref: refs.setFloating,
                             className:
                                 'z-50 bg-slate-900 text-sm text-slate-200 px-3 py-2 rounded pointer-events-none max-w-[24rem] normal-case',
                             style: {

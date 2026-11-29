@@ -20,7 +20,7 @@ import NewNestButton from '@admin/service/nests/NewNestButton';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import useFlash from '@/plugins/useFlash';
 import { useStoreState } from '@/state/hooks';
-import { TerminalIcon, AdjustmentsIcon, ArchiveIcon } from '@heroicons/react/outline';
+import { CommandLineIcon, AdjustmentsVerticalIcon, ArchiveBoxIcon } from '@heroicons/react/24/outline';
 import { SubNavigation, SubNavigationLink } from '../../SubNavigation';
 
 const NestsContainer = () => {
@@ -70,13 +70,13 @@ const NestsContainer = () => {
 
             <SubNavigation>
                 <SubNavigationLink to="/admin/servers" name="All Servers" base>
-                    <TerminalIcon />
+                    <CommandLineIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/servers/presets" name="Presets">
-                    <AdjustmentsIcon />
+                    <AdjustmentsVerticalIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/nests" name="Nests">
-                    <ArchiveIcon />
+                    <ArchiveBoxIcon />
                 </SubNavigationLink>
             </SubNavigation>
 

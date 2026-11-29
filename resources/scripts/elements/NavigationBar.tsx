@@ -5,7 +5,7 @@ import tw from 'twin.macro';
 import styled from 'styled-components';
 import { SiteTheme } from '@/state/theme';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronRightIcon, EyeIcon, HeartIcon, HomeIcon, IdentificationIcon } from '@heroicons/react/outline';
+import { ChevronRightIcon, EyeIcon, HeartIcon, HomeIcon, IdentificationIcon } from '@heroicons/react/24/outline';
 import { useActivityLogs } from '@/api/routes/account/activity';
 import { formatDistanceToNow } from 'date-fns';
 

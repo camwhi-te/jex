@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { CalendarIcon, CheckCircleIcon } from '@heroicons/react/solid';
+import { CalendarIcon, CheckCircleIcon } from '@heroicons/react/20/solid';
 import GreyRowBox from '@/elements/GreyRowBox';
 import Money from '@/elements/billing/Money';
 import { useStoreState } from '@/state/hooks';
