@@ -3,7 +3,7 @@
 namespace Everest\Tests\Integration\Api\Client;
 
 use Everest\Models\User;
-use phpseclib3\Crypt\EC;
+use phpseclib4\Crypt\EC;
 use Everest\Models\UserSSHKey;
 
 class SSHKeyControllerTest extends ClientApiIntegrationTestCase

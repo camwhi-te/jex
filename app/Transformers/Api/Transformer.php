@@ -112,7 +112,7 @@ abstract class Transformer extends TransformerAbstract
      */
     protected static function assertSameNamespace($transformer)
     {
-        Assert::subclassOf($transformer, TransformerAbstract::class);
+        Assert::isInstanceOf($transformer, TransformerAbstract::class);
 
         $namespace = substr(get_class($transformer), 0, strlen(class_basename($transformer)) * -1);
         $expected = substr(static::class, 0, strlen(class_basename(static::class)) * -1);

@@ -31,7 +31,7 @@ class DownloadLinkServiceTest extends IntegrationTestCase
 
         $config = Configuration::forSymmetricSigner(new Sha256(), $key = InMemory::plainText($server->node->getDecryptedKey()));
 
-        /** @var \Lcobucci\JWT\Token\Plain $token */
+        /** @var \Lcobucci\JWT\UnencryptedToken $token */
         $token = $config->parser()->parse(substr($url, strlen($prefix)));
 
         $this->assertTrue(

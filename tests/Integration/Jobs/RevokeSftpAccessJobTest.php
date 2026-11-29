@@ -4,6 +4,7 @@ namespace Everest\Tests\Integration\Jobs;
 
 use Everest\Models\Node;
 use Everest\Models\Server;
+use GuzzleHttp\Psr7\Request;
 use Everest\Jobs\RevokeSftpAccessJob;
 use PHPUnit\Framework\Attributes\TestWith;
 use GuzzleHttp\Exception\TransferException;
@@ -33,7 +34,7 @@ class RevokeSftpAccessJobTest extends IntegrationTestCase
 
         $mock = $this->mock(DaemonRevocationRepository::class, function ($mock) {
             $mock->expects('setNode->deauthorize')->andThrows(
-                new DaemonConnectionException(new TransferException('Connection failed'))
+                new DaemonConnectionException(new TransferException('Connection failed', new Request('POST', '/api/deauthorize-user')))
             );
         });
 

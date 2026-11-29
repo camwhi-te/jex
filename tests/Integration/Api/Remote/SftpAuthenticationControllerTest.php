@@ -4,7 +4,7 @@ namespace Everest\Tests\Integration\Api\Remote;
 
 use Everest\Models\Node;
 use Everest\Models\User;
-use phpseclib3\Crypt\EC;
+use phpseclib4\Crypt\EC;
 use Everest\Models\Server;
 use Everest\Models\Permission;
 use Everest\Models\UserSSHKey;
@@ -94,14 +94,13 @@ class SftpAuthenticationControllerTest extends IntegrationTestCase
     /**
      * Test that providing an invalid key and/or invalid username triggers the throttle on
      * the endpoint.
-     *
-     * @dataProvider authorizationTypeDataProvider
      */
-    public function testUserIsThrottledIfInvalidCredentialsAreProvided()
+    #[\PHPUnit\Framework\Attributes\DataProvider('authorizationTypeDataProvider')]
+    public function testUserIsThrottledIfInvalidCredentialsAreProvided(string $type)
     {
         for ($i = 0; $i <= 10; ++$i) {
             $this->postJson('/api/remote/sftp/auth', [
-                'type' => 'public_key',
+                'type' => $type,
                 'username' => $i % 2 === 0 ? $this->user->username : $this->getUsername(),
                 'password' => 'invalid key',
             ])
@@ -128,9 +127,8 @@ class SftpAuthenticationControllerTest extends IntegrationTestCase
     /**
      * Test that a request is rejected if the credentials are valid but the username indicates
      * a server on a different node.
-     *
-     * @dataProvider authorizationTypeDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('authorizationTypeDataProvider')]
     public function testRequestIsRejectedIfServerBelongsToDifferentNode(string $type)
     {
         $node2 = $this->createServerModel()->node;
@@ -165,9 +163,7 @@ class SftpAuthenticationControllerTest extends IntegrationTestCase
             ->assertJsonPath('errors.0.detail', 'You do not have permission to access SFTP for this server.');
     }
 
-    /**
-     * @dataProvider serverStateDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('serverStateDataProvider')]
     public function testInvalidServerStateReturnsConflictError(string $status)
     {
         $this->server->update(['status' => $status]);

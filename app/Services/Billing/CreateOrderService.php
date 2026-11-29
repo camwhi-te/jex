@@ -3,6 +3,7 @@
 namespace Everest\Services\Billing;
 
 use Everest\Models\User;
+use Illuminate\Support\Str;
 use Everest\Models\Billing\Order;
 use Everest\Models\Billing\Product;
 
@@ -14,7 +15,7 @@ class CreateOrderService
     public function create(?string $transaction_id, User $user, Product $product, ?string $status, string $type, ?float $price = null, ?array $metadata = null): Order
     {
         $order = new Order();
-        $uuid = uuid_create();
+        $uuid = Str::uuid()->toString();
         $deploymentFee = (float) ($metadata['deployment_fee'] ?? 0);
 
         $order->name = $uuid;

@@ -10,34 +10,34 @@
         "aws/aws-sdk-php": "^3.260",
         "barryvdh/laravel-dompdf": "^3.1",
         "doctrine/dbal": "^3.6 || ^4.0",
-        "gemini-api-php/client": "v1.4.4",
-        "guzzlehttp/guzzle": "^7.8",
+        "gemini-api-php/client": "^1.7",
+        "guzzlehttp/guzzle": "^8.0",
         "hashids/hashids": "^5.0",
         "laravel/framework": "^13.0",
         "laravel/helpers": "^1.6",
         "laravel/sanctum": "^4.2",
-        "laravel/socialite": "^5.12",
+        "laravel/socialite": "^5.33",
         "laravel/tinker": "^3.0",
         "laravel/ui": "^4.2",
-        "lcobucci/jwt": "^4.3",
+        "lcobucci/jwt": "^5.5",
         "league/flysystem-aws-s3-v3": "^3.12",
         "league/flysystem-memory": "^3.10",
-        "matriphe/iso-639": "^1.2",
-        "phpseclib/phpseclib": "^3.0",
-        "pragmarx/google2fa": "^8.0",
-        "predis/predis": "^2.1",
+        "matriphe/iso-639": "^2.0",
+        "phpseclib/phpseclib": "^4.0",
+        "pragmarx/google2fa": "^9.0",
+        "predis/predis": "^3.0",
         "psr/cache": "^3.0",
         "s1lentium/iptools": "^1.2",
         "spatie/laravel-fractal": "^6.4",
         "spatie/laravel-query-builder": "^7.0",
         "staudenmeir/belongs-to-through": "^2.18",
-        "stripe/stripe-php": "^17.3",
-        "symfony/http-client": "^7.4",
-        "symfony/mailgun-mailer": "^7.4",
-        "symfony/postmark-mailer": "^7.4",
-        "symfony/yaml": "^7.4",
+        "stripe/stripe-php": "^23.0",
+        "symfony/http-client": "^8.0",
+        "symfony/mailgun-mailer": "^8.0",
+        "symfony/postmark-mailer": "^8.0",
+        "symfony/yaml": "^8.0",
         "web-auth/webauthn-lib": "^5.3",
-        "webmozart/assert": "^1.11"
+        "webmozart/assert": "^2.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.21",
@@ -48,7 +48,7 @@
         "nunomaduro/collision": "^8.0",
         "phpstan/phpstan": "^2.2",
         "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^13.0",
         "spatie/laravel-ignition": "^2.9"
     },
     "autoload": {
@@ -85,7 +85,7 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "platform": {
-            "php": "8.4.0"
+            "php": "8.4.1"
         },
         "allow-plugins": {
             "php-http/discovery": true

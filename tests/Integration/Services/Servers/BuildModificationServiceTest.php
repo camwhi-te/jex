@@ -5,7 +5,6 @@ namespace Everest\Tests\Integration\Services\Servers;
 use Everest\Models\Server;
 use Mockery\MockInterface;
 use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
 use Everest\Models\Allocation;
 use Everest\Exceptions\DisplayException;
 use GuzzleHttp\Exception\RequestException;
@@ -149,7 +148,7 @@ class BuildModificationServiceTest extends IntegrationTestCase
 
         $this->daemonServerRepository->expects('setServer->sync')->andThrows(
             new DaemonConnectionException(
-                new RequestException('Bad request', new Request('GET', '/test'), new Response())
+                new RequestException('Bad request', new Request('GET', '/test'))
             )
         );
 
