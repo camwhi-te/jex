@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { EyeOffIcon, PlusIcon } from '@heroicons/react/outline';
+import { EyeSlashIcon, PlusIcon } from '@heroicons/react/24/outline';
 import Spinner from '@/elements/Spinner';
 import { Button } from '@/elements/button';
 import AdminContentBlock from '@/elements/AdminContentBlock';
@@ -26,7 +26,7 @@ export default () => {
                                     'inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-px text-xs text-neutral-300'
                                 }
                             >
-                                <EyeOffIcon className={'h-3.5 w-3.5'} /> Hidden from customers
+                                <EyeSlashIcon className={'h-3.5 w-3.5'} /> Hidden from customers
                             </span>
                         )}
                     </span>

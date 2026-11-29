@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import classNames from 'classnames';
-import { CashIcon, ReceiptTaxIcon, RefreshIcon, ShoppingBagIcon, TrendingUpIcon } from '@heroicons/react/outline';
+import {
+    BanknotesIcon,
+    ReceiptPercentIcon,
+    ArrowPathIcon,
+    ShoppingBagIcon,
+    ArrowTrendingUpIcon,
+} from '@heroicons/react/24/outline';
 import { useStoreState } from '@/state/hooks';
 import { httpErrorToHuman } from '@/api/http';
 import { getBillingAnalytics } from '@/api/routes/admin/billing';
@@ -184,7 +190,7 @@ export default () => {
                         'inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-neutral-400 transition-colors duration-150 hover:bg-white/5 hover:text-neutral-100 disabled:opacity-50'
                     }
                 >
-                    <RefreshIcon className={classNames('h-4 w-4', loading && 'animate-spin')} aria-hidden />
+                    <ArrowPathIcon className={classNames('h-4 w-4', loading && 'animate-spin')} aria-hidden />
                     Refresh
                 </button>
             </div>
@@ -194,13 +200,13 @@ export default () => {
             <div className={'grid gap-4 sm:grid-cols-2 xl:grid-cols-4'}>
                 <StatCard
                     label={'Revenue'}
-                    icon={CashIcon}
+                    icon={BanknotesIcon}
                     value={money(now.revenue)}
                     footer={<Delta value={change(now.revenue, before.revenue)} period={period.label} />}
                 />
                 <StatCard
                     label={'Monthly recurring revenue'}
-                    icon={TrendingUpIcon}
+                    icon={ArrowTrendingUpIcon}
                     value={money(subscriptions.mrr)}
                     footer={
                         <span className={'text-neutral-400'}>
@@ -218,7 +224,7 @@ export default () => {
                 />
                 <StatCard
                     label={'Average order'}
-                    icon={ReceiptTaxIcon}
+                    icon={ReceiptPercentIcon}
                     value={now.averageOrder === null ? '—' : money(now.averageOrder)}
                     footer={<Delta value={change(now.averageOrder, before.averageOrder)} period={period.label} />}
                 />

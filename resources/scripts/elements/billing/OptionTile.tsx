@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import classNames from 'classnames';
-import { CheckIcon } from '@heroicons/react/solid';
+import { CheckIcon } from '@heroicons/react/20/solid';
 
 interface Props {
     selected: boolean;

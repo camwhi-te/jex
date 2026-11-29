@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DocumentDuplicateIcon, PencilIcon, PlusIcon, SwitchHorizontalIcon } from '@heroicons/react/outline';
+import { DocumentDuplicateIcon, PencilIcon, PlusIcon, ArrowsRightLeftIcon } from '@heroicons/react/24/outline';
 import { duplicateCategory, duplicateProduct, getCategories, transferProduct } from '@/api/routes/admin/billing';
 import type { Category, Product } from '@definitions/admin';
 import { Dialog } from '@/elements/dialog';
@@ -137,7 +137,7 @@ export const ProductActions = ({
     const open = (which: ProductDialog) => {
         clearFlashes(FLASH_KEY);
         // Moving needs a different category; duplicating defaults to this one.
-        setTarget(which === 'transfer' ? categories?.find(c => c.id !== categoryId)?.id ?? 0 : categoryId);
+        setTarget(which === 'transfer' ? (categories?.find(c => c.id !== categoryId)?.id ?? 0) : categoryId);
         setDialog(which);
     };
 
@@ -235,7 +235,7 @@ export const ProductActions = ({
                         onClick: () => navigate(productPath(categoryId, product.id)),
                     },
                     { label: 'Duplicate…', icon: DocumentDuplicateIcon, onClick: () => open('duplicate') },
-                    { label: 'Move to category…', icon: SwitchHorizontalIcon, onClick: () => open('transfer') },
+                    { label: 'Move to category…', icon: ArrowsRightLeftIcon, onClick: () => open('transfer') },
                 ]}
             />
         </>

@@ -5,10 +5,10 @@ import { format, formatDistanceToNowStrict } from 'date-fns';
 import {
     CheckCircleIcon,
     ExclamationCircleIcon,
-    ExclamationIcon,
+    ExclamationTriangleIcon,
     InformationCircleIcon,
     ChevronRightIcon,
-} from '@heroicons/react/solid';
+} from '@heroicons/react/20/solid';
 import type { BillingAnalytics } from '@definitions/admin';
 import type { OrderStatus } from '@/api/routes/account/billing/orders/types';
 import type { PeriodSummary, ProductPerformance } from './metrics';
@@ -269,7 +269,7 @@ export interface AttentionItem {
 
 const LEVELS: Record<AttentionItem['level'], { icon: ComponentType<{ className?: string }>; classes: string }> = {
     critical: { icon: ExclamationCircleIcon, classes: 'text-red-300 bg-red-500/10 ring-red-500/30' },
-    warning: { icon: ExclamationIcon, classes: 'text-yellow-200 bg-yellow-500/10 ring-yellow-500/30' },
+    warning: { icon: ExclamationTriangleIcon, classes: 'text-yellow-200 bg-yellow-500/10 ring-yellow-500/30' },
     info: { icon: InformationCircleIcon, classes: 'text-sky-200 bg-sky-500/10 ring-sky-500/30' },
 };
 

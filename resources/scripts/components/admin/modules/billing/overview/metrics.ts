@@ -126,15 +126,15 @@ export function revenueSeries(orders: BillingAnalyticsOrder[], days: number, now
         unit === 'day'
             ? eachDayOfInterval(interval)
             : unit === 'week'
-            ? eachWeekOfInterval(interval, { weekStartsOn: 1 })
-            : eachMonthOfInterval(interval);
+              ? eachWeekOfInterval(interval, { weekStartsOn: 1 })
+              : eachMonthOfInterval(interval);
 
     const bucketOf = (date: Date) =>
         (unit === 'day'
             ? startOfDay(date)
             : unit === 'week'
-            ? startOfWeek(date, { weekStartsOn: 1 })
-            : startOfMonth(date)
+              ? startOfWeek(date, { weekStartsOn: 1 })
+              : startOfMonth(date)
         ).getTime();
 
     const index = new Map(starts.map((start, i) => [start.getTime(), i]));
@@ -204,8 +204,8 @@ export function topProducts(
             return {
                 id,
                 name: product?.name ?? `Deleted product #${id}`,
-                category: product ? categoryByUuid.get(product.category_uuid)?.name ?? null : null,
-                categoryId: product ? categoryByUuid.get(product.category_uuid)?.id ?? null : null,
+                category: product ? (categoryByUuid.get(product.category_uuid)?.name ?? null) : null,
+                categoryId: product ? (categoryByUuid.get(product.category_uuid)?.id ?? null) : null,
                 orders: entry.orders,
                 revenue: entry.revenue,
                 share: overall ? entry.revenue / overall : 0,

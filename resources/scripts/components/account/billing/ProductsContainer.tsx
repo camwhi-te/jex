@@ -2,15 +2,15 @@ import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import {
-    ArchiveIcon,
-    ChipIcon,
-    DatabaseIcon,
+    ArchiveBoxIcon,
+    CpuChipIcon,
+    CircleStackIcon,
     GlobeAltIcon,
     ServerIcon,
     ShoppingBagIcon,
     SparklesIcon,
-} from '@heroicons/react/outline';
-import { CheckIcon } from '@heroicons/react/solid';
+} from '@heroicons/react/24/outline';
+import { CheckIcon } from '@heroicons/react/20/solid';
 import PageContentBlock from '@/elements/PageContentBlock';
 import { Button } from '@/elements/button';
 import { useStoreState } from '@/state/hooks';
@@ -107,12 +107,12 @@ const PlanCard = ({ product, cycle, highlight }: { product: Product; cycle: Bill
                         memory
                     </span>
                 </Spec>
-                <Spec icon={ArchiveIcon}>
+                <Spec icon={ArchiveBoxIcon}>
                     <span>
                         <strong className={'font-semibold text-neutral-100'}>{gib(product.limits.disk)}</strong> storage
                     </span>
                 </Spec>
-                <Spec icon={ChipIcon}>
+                <Spec icon={CpuChipIcon}>
                     {product.limits.cpu <= 0
                         ? 'Unlimited CPU'
                         : `${product.limits.cpu}% CPU (${+(product.limits.cpu / 100).toFixed(1)} cores)`}
@@ -120,7 +120,7 @@ const PlanCard = ({ product, cycle, highlight }: { product: Product; cycle: Bill
                 <Spec icon={GlobeAltIcon}>{plural(product.limits.allocation, 'network port')}</Spec>
                 {product.limits.backup > 0 && <Spec icon={CheckIcon}>{plural(product.limits.backup, 'backup')}</Spec>}
                 {product.limits.database > 0 && (
-                    <Spec icon={DatabaseIcon}>{plural(product.limits.database, 'database')}</Spec>
+                    <Spec icon={CircleStackIcon}>{plural(product.limits.database, 'database')}</Spec>
                 )}
             </ul>
 

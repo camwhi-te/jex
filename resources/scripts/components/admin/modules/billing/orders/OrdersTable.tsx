@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { format, formatDistanceToNowStrict } from 'date-fns';
-import { ChevronRightIcon, DocumentTextIcon } from '@heroicons/react/outline';
+import { ChevronRightIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 import { useGetOrders, OrderContext, OrderFilters } from '@/api/routes/admin/billing';
 import AdminTable, {
     ContentWrapper,

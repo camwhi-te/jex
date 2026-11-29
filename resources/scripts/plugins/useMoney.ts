@@ -9,7 +9,6 @@ import { moneyFormatter } from '@/lib/billing';
 export default function useMoney(options?: Intl.NumberFormatOptions) {
     const { code, symbol } = useStoreState(s => s.everest.data!.billing.currency);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     return useMemo(() => moneyFormatter(code, symbol, options), [code, symbol]);
 }
 

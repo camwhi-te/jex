@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { format, formatDistanceToNowStrict, parse } from 'date-fns';
 import classNames from 'classnames';
 import {
-    CashIcon,
+    BanknotesIcon,
     DocumentTextIcon,
     ExclamationCircleIcon,
-    ReceiptTaxIcon,
+    ReceiptPercentIcon,
     ShoppingBagIcon,
-    TrendingUpIcon,
-} from '@heroicons/react/outline';
+    ArrowTrendingUpIcon,
+} from '@heroicons/react/24/outline';
 import { useCustomerBilling } from '@/api/routes/admin/billing';
 import { httpErrorToHuman } from '@/api/http';
 import type { BillingTimelineEvent } from '@definitions/admin';
@@ -177,7 +177,7 @@ export default () => {
             <div className={'grid gap-4 sm:grid-cols-2 xl:grid-cols-4'}>
                 <StatCard
                     label={'Lifetime spend'}
-                    icon={CashIcon}
+                    icon={BanknotesIcon}
                     value={money(stats.lifetime_spend)}
                     footer={
                         <span className={'text-neutral-400'}>
@@ -187,7 +187,7 @@ export default () => {
                 />
                 <StatCard
                     label={'Recurring revenue'}
-                    icon={TrendingUpIcon}
+                    icon={ArrowTrendingUpIcon}
                     value={`${money(subscriptions.mrr)}/mo`}
                     footer={
                         <span className={'text-neutral-400'}>
@@ -209,7 +209,7 @@ export default () => {
                 />
                 <StatCard
                     label={'Average order'}
-                    icon={ReceiptTaxIcon}
+                    icon={ReceiptPercentIcon}
                     value={stats.average_order === null ? '—' : money(stats.average_order)}
                     footer={
                         <span className={'inline-flex items-center gap-2 text-neutral-400'}>

@@ -4,12 +4,12 @@ import { format, formatDistanceToNowStrict } from 'date-fns';
 import classNames from 'classnames';
 import {
     ArrowLeftIcon,
-    DocumentDownloadIcon,
+    DocumentArrowDownIcon,
     ExclamationCircleIcon,
     ServerIcon,
     ShoppingBagIcon,
     UserIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 import { downloadInvoice, useOrder } from '@/api/routes/admin/billing';
 import { httpErrorToHuman } from '@/api/http';
 import AdminContentBlock from '@/elements/AdminContentBlock';
@@ -311,7 +311,7 @@ export default () => {
                                     )}
                                 </div>
                                 <Button.Text size={Button.Sizes.Small} onClick={download} loading={downloading}>
-                                    <DocumentDownloadIcon className={'h-4 w-4'} /> PDF
+                                    <DocumentArrowDownIcon className={'h-4 w-4'} /> PDF
                                 </Button.Text>
                             </div>
                         ) : (
