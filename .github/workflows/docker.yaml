@@ -1,8 +1,5 @@
 name: Docker
 on:
-  push:
-    branches:
-      - develop
   release:
     types:
       - published
@@ -10,7 +7,6 @@ jobs:
   push:
     name: Push
     runs-on: ubuntu-24.04
-    if: "!contains(github.event.head_commit.message, 'skip docker') && !contains(github.event.head_commit.message, 'docker skip')"
     permissions:
       contents: read
       packages: write
@@ -28,7 +24,6 @@ jobs:
           tags: |
             type=raw,value=latest,enable=${{ github.event_name == 'release' && github.event.action == 'published' && github.event.release.prerelease == false }}
             type=ref,event=tag
-            type=ref,event=branch
 
       - name: Setup QEMU
         uses: docker/setup-qemu-action@v3
