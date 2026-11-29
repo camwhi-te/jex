@@ -1,4 +1,4 @@
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import type { MouseEvent, ReactNode } from 'react';
 import { useCallback, useState } from 'react';
 import tw, { styled } from 'twin.macro';

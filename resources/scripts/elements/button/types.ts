@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import { ElementType } from 'react';
 
 export enum Shape {
@@ -18,7 +19,7 @@ export enum Variant {
 
 export const Options = { Shape, Size, Variant };
 
-export type ButtonProps = JSX.IntrinsicElements['button'] & {
+export type ButtonProps = React.JSX.IntrinsicElements['button'] & {
     shape?: Shape;
     size?: Size;
     loading?: boolean;

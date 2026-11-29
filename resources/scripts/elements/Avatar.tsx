@@ -1,9 +1,10 @@
-import BoringAvatar, { AvatarProps } from 'boring-avatars';
+import type { ComponentProps } from 'react';
+import BoringAvatar from 'boring-avatars';
 import { useStoreState } from '@/state/hooks';
 
 const palette = ['#FFAD08', '#EDD75A', '#73B06F', '#0C8F8F', '#587291'];
 
-type Props = Omit<AvatarProps, 'colors'> & { src?: string | null };
+type Props = Omit<ComponentProps<typeof BoringAvatar>, 'colors'> & { src?: string | null };
 
 const _Avatar = ({ variant = 'beam', src, size, ...props }: Props) => {
     if (src) {

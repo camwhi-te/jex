@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import { Link } from 'react-router-dom';
 import tw from 'twin.macro';
 import Pill, { PillStatus } from '@/elements/Pill';
@@ -19,7 +19,7 @@ import AdminTable, {
 import useFlash from '@/plugins/useFlash';
 import { formatDistanceToNowStrict } from 'date-fns';
 import { InvoiceContext, InvoiceFilters, useGetInvoices, downloadInvoice } from '@/api/routes/admin/billing';
-import { DownloadIcon } from '@heroicons/react/outline';
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 
 function type(state: string | null): PillStatus {
     switch (state) {
@@ -51,7 +51,6 @@ const FilterField = ({
         setText(value);
     }, [value]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     const debounced = useCallback(
         debounce((query: string) => onChange(query), 250),
         [onChange],
@@ -160,7 +159,7 @@ function InvoicesTable() {
                                                         {invoice.user.username ?? invoice.user.email ?? 'Unknown'}
                                                     </Link>
                                                 ) : (
-                                                    invoice.user.username ?? invoice.user.email ?? 'Unknown'
+                                                    (invoice.user.username ?? invoice.user.email ?? 'Unknown')
                                                 )}
                                             </td>
                                             <td css={tw`px-6 py-4 text-white font-bold`}>
@@ -190,7 +189,7 @@ function InvoicesTable() {
                                                     onClick={() => download(invoice.id, invoice.number)}
                                                     css={tw`text-neutral-400 hover:text-neutral-100 transition-colors duration-150 disabled:opacity-50`}
                                                 >
-                                                    <DownloadIcon css={tw`w-5 h-5`} />
+                                                    <ArrowDownTrayIcon css={tw`w-5 h-5`} />
                                                 </button>
                                             </td>
                                         </TableRow>

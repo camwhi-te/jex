@@ -3,7 +3,7 @@ import ToggleFeatureButton from '@admin/modules/ai/ToggleFeatureButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import Input from '@/elements/Input';
-import { SparklesIcon, XCircleIcon } from '@heroicons/react/outline';
+import { SparklesIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import { useStoreState } from '@/state/hooks';
 import { KeyboardEvent as ReactKeyboardEvent, useState } from 'react';
 import { handleQuery } from '@/api/routes/admin/ai';

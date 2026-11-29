@@ -19,7 +19,7 @@ import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import DeleteApiKeyButton from './DeleteApiKeyButton';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import { useStoreState } from '@/state/hooks';
-import { PlusIcon } from '@heroicons/react/outline';
+import { PlusIcon } from '@heroicons/react/24/outline';
 
 function ApiContainer() {
     const { data: apiKeys } = useGetApiKeys();

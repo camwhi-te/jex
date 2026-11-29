@@ -45,9 +45,8 @@ export interface NodeEntryFilters {
     uuid?: string;
     name?: string;
     image?: string;
-    /* eslint-disable camelcase */
+
     external_id?: string;
-    /* eslint-enable camelcase */
 }
 
 export const NodeEntriesContext = createContext<NodeEntryFilters>();
@@ -204,9 +203,8 @@ export const getNodeUtilization = (id: number): Promise<NodeUtilization> => {
 
 export interface NodeAllocationFilters {
     search?: string;
-    /* eslint-disable camelcase */
+
     server_id?: string;
-    /* eslint-enable camelcase */
 }
 
 export const getNodeAllocationEntries = (

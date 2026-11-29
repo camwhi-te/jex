@@ -1,5 +1,5 @@
 import PageContentBlock from '@/elements/PageContentBlock';
-import { ArrowLeftIcon, RefreshIcon } from '@heroicons/react/outline';
+import { ArrowLeftIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import styled, { keyframes } from 'styled-components';
 import tw from 'twin.macro';
 import { Button } from '@/elements/button';
@@ -67,7 +67,7 @@ const ScreenBlock = ({ title, image, message, onBack, onRetry }: ScreenBlockProp
                                 className={onRetry ? 'hover:spin' : undefined}
                             >
                                 {onRetry ? (
-                                    <RefreshIcon className={'w-4 h-4'} />
+                                    <ArrowPathIcon className={'w-4 h-4'} />
                                 ) : (
                                     <ArrowLeftIcon className={'w-4 h-4'} />
                                 )}

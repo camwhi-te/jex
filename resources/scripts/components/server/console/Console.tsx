@@ -1,14 +1,14 @@
-import { ChevronDoubleRightIcon } from '@heroicons/react/solid';
+import { ChevronDoubleRightIcon } from '@heroicons/react/20/solid';
 import classNames from 'classnames';
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import type { Dispatch, KeyboardEvent as ReactKeyboardEvent, SetStateAction } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ITerminalInitOnlyOptions, ITerminalOptions, ITheme } from 'xterm';
-import { Terminal } from 'xterm';
-import { FitAddon } from 'xterm-addon-fit';
-import { SearchAddon } from 'xterm-addon-search';
+import type { ITerminalInitOnlyOptions, ITerminalOptions, ITheme } from '@xterm/xterm';
+import { Terminal } from '@xterm/xterm';
+import { FitAddon } from '@xterm/addon-fit';
+import { SearchAddon } from '@xterm/addon-search';
 import { SearchBarAddon } from 'xterm-addon-search-bar';
-import { WebLinksAddon } from 'xterm-addon-web-links';
+import { WebLinksAddon } from '@xterm/addon-web-links';
 import { theme as th } from 'twin.macro';
 
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
@@ -19,10 +19,10 @@ import { usePermissions } from '@/plugins/usePermissions';
 import { usePersistedState } from '@/plugins/usePersistedState';
 import { ServerContext } from '@/state/server';
 
-import 'xterm/css/xterm.css';
+import '@xterm/xterm/css/xterm.css';
 import styles from './style.module.css';
 import { useStoreState } from '@/state/hooks';
-import { ArrowsExpandIcon } from '@heroicons/react/outline';
+import { ArrowsPointingOutIcon } from '@heroicons/react/24/outline';
 import IntelligenceButton from './IntelligenceButton';
 
 const theme: ITheme = {
@@ -268,7 +268,7 @@ export default ({ expand, setExpand }: Props) => {
                         <ChevronDoubleRightIcon className={'h-4 w-4'} />
                     </div>
                     <div className={styles.expand_icon}>
-                        <ArrowsExpandIcon
+                        <ArrowsPointingOutIcon
                             className={'hover:text-green-400 w-4 h-4 duration-300'}
                             onClick={() => setExpand(s => !s)}
                         />

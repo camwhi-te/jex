@@ -2,7 +2,7 @@ import AdminContentBlock from '@/elements/AdminContentBlock';
 import { resolveAllBillingExceptions } from '@/api/routes/admin/billing';
 import BillingExceptionsTable from './BillingExceptionsTable';
 import { Button } from '@/elements/button';
-import { CheckCircleIcon } from '@heroicons/react/outline';
+import { CheckCircleIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const onResolveAll = () => {

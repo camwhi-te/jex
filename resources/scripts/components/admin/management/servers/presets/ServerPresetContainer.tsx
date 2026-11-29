@@ -1,6 +1,6 @@
 import { SubNavigation, SubNavigationLink } from '@/components/admin/SubNavigation';
 import AdminContentBlock from '@/elements/AdminContentBlock';
-import { AdjustmentsIcon, ArchiveIcon, TerminalIcon } from '@heroicons/react/outline';
+import { AdjustmentsVerticalIcon, ArchiveBoxIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 import ServerPresetsTable from './ServerPresetsTable';
 import ServerPresetDialog from './ServerPresetDialog';
 
@@ -22,13 +22,13 @@ export default () => (
 
         <SubNavigation>
             <SubNavigationLink to="/admin/servers" name="All Servers" base>
-                <TerminalIcon />
+                <CommandLineIcon />
             </SubNavigationLink>
             <SubNavigationLink to="/admin/servers/presets" name="Presets">
-                <AdjustmentsIcon />
+                <AdjustmentsVerticalIcon />
             </SubNavigationLink>
             <SubNavigationLink to="/admin/nests" name="Nests">
-                <ArchiveIcon />
+                <ArchiveBoxIcon />
             </SubNavigationLink>
         </SubNavigation>
 

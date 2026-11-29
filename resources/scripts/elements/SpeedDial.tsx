@@ -4,7 +4,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/elements/button';
 import { useStoreState } from '@/state/hooks';
 import Tooltip from '@/elements/tooltip/Tooltip';
-import { PlusIcon, ServerIcon, SparklesIcon, TicketIcon, UserAddIcon, ViewGridAddIcon } from '@heroicons/react/outline';
+import {
+    PlusIcon,
+    ServerIcon,
+    SparklesIcon,
+    TicketIcon,
+    UserPlusIcon,
+    SquaresPlusIcon,
+} from '@heroicons/react/24/outline';
 
 interface QuickActionProps {
     link: string;
@@ -46,9 +53,9 @@ export default () => {
                     >
                         {[
                             ai && { icon: SparklesIcon, link: '/admin/ai', tooltip: 'Ask AI' },
-                            { icon: ViewGridAddIcon, link: '/admin/nodes/new', tooltip: 'Create Node' },
+                            { icon: SquaresPlusIcon, link: '/admin/nodes/new', tooltip: 'Create Node' },
                             { icon: ServerIcon, link: '/admin/servers/new', tooltip: 'Create Server' },
-                            { icon: UserAddIcon, link: '/admin/users/new', tooltip: 'New User' },
+                            { icon: UserPlusIcon, link: '/admin/users/new', tooltip: 'New User' },
                             tickets && { icon: TicketIcon, link: '/admin/tickets', tooltip: 'View Tickets' },
                         ]
                             .filter(Boolean)

@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import type { ReactNode } from 'react';
 import { useStoreState } from 'easy-peasy';
 
@@ -10,7 +11,7 @@ interface Props {
     permission?: string | string[];
 }
 
-function AdminPermissionRoute({ children, permission }: Props): JSX.Element {
+function AdminPermissionRoute({ children, permission }: Props): React.JSX.Element {
     const adminPermissions = useStoreState(state => state.user.data!.adminPermissions);
 
     if (hasAdminPermission(adminPermissions, permission)) {

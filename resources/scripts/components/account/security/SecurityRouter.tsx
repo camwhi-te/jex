@@ -1,6 +1,6 @@
 import type { ComponentType, ElementType } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import * as Icon from '@heroicons/react/outline';
+import * as Icon from '@heroicons/react/24/outline';
 
 import PageContentBlock from '@/elements/PageContentBlock';
 import FlashMessageRender from '@/elements/FlashMessageRender';
@@ -45,7 +45,7 @@ const tabs: SecurityTab[] = [
         name: 'SSH Keys',
         title: 'SSH Keys',
         description: 'Create, use and delete SSH keys to access servers.',
-        icon: Icon.TerminalIcon,
+        icon: Icon.CommandLineIcon,
         component: AccountSSHContainer,
     },
     {
@@ -53,7 +53,7 @@ const tabs: SecurityTab[] = [
         name: 'API Credentials',
         title: 'API Credentials',
         description: 'Create, edit and delete API keys to access the Panel.',
-        icon: Icon.CodeIcon,
+        icon: Icon.CodeBracketIcon,
         component: AccountApiContainer,
     },
 ];

@@ -4,7 +4,7 @@ import { Dialog, DialogWrapperContext } from '@/elements/dialog';
 import { getTwoFactorTokenData } from '@/api/routes/account/two-factor';
 import { useFlashKey } from '@/plugins/useFlash';
 import tw from 'twin.macro';
-import QRCode from 'qrcode.react';
+import { QRCodeSVG } from 'qrcode.react';
 import { Button } from '@/elements/button/index';
 import Spinner from '@/elements/Spinner';
 import { Input } from '@/elements/inputs';
@@ -63,11 +63,7 @@ const ConfigureTwoFactorForm = ({ onTokens }: Props) => {
         <form id={'enable-totp-form'} onSubmit={submit}>
             <FlashMessageRender byKey={'account:two-step'} className={'mt-4'} />
             <div className={'mx-auto mt-6 flex h-56 w-56 items-center justify-center bg-slate-50 p-2 shadow'}>
-                {!token ? (
-                    <Spinner />
-                ) : (
-                    <QRCode renderAs={'svg'} value={token.image_url_data} css={tw`w-full h-full shadow-none`} />
-                )}
+                {!token ? <Spinner /> : <QRCodeSVG value={token.image_url_data} css={tw`w-full h-full shadow-none`} />}
             </div>
             <CopyOnClick text={token?.secret}>
                 <p className={'mt-2 text-center font-mono text-sm text-slate-100'}>

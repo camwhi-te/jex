@@ -6,8 +6,8 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 type Timer = ReturnType<typeof setTimeout>;
 
 function ProgressBar() {
-    const interval = useRef<Timer>();
-    const timeout = useRef<Timer>();
+    const interval = useRef<Timer>(undefined);
+    const timeout = useRef<Timer>(undefined);
     const [visible, setVisible] = useState(false);
 
     const {

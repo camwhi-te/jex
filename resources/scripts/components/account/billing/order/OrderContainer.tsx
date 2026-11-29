@@ -112,7 +112,7 @@ export default () => {
                 const nodesData = await getViableNodes(productData.id);
                 setNodes(nodesData);
                 const firstEligible = nodesData.find(node => (productData.price === 0 ? node.deployableFree : true));
-                setSelectedNode(Number(firstEligible?.id) ?? 0);
+                setSelectedNode(Number(firstEligible?.id ?? 0));
 
                 if (productData.eggId === null) {
                     const eggsData = await getProductEggs(productData.id);
@@ -163,7 +163,7 @@ export default () => {
     const eggStep = needsEggSelection ? stepCounter++ : undefined;
     const variablesStep = showVariablesStep ? stepCounter++ : undefined;
     const legalStep = stepCounter++;
-    const paymentStep = stepCounter++;
+    const paymentStep = stepCounter;
 
     return (
         <PageContentBlock title={'Your Order'}>

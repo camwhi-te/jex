@@ -1,7 +1,7 @@
 import { useStoreState } from '@/state/hooks';
 import { Dispatch, SetStateAction } from 'react';
 import GreyRowBox from '@/elements/GreyRowBox';
-import { CheckCircleIcon, CubeIcon } from '@heroicons/react/solid';
+import { CheckCircleIcon, CubeIcon } from '@heroicons/react/20/solid';
 import classNames from 'classnames';
 import { type Egg } from '@definitions/account/billing';
 

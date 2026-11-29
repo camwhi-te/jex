@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { format, formatDistanceToNowStrict } from 'date-fns';
-import { ArchiveIcon, DocumentDownloadIcon } from '@heroicons/react/outline';
+import { ArchiveBoxIcon, DocumentArrowDownIcon } from '@heroicons/react/24/outline';
 import AdminTable, { Loading, NoItems, TableBody, TableHead, TableHeader, TableRow } from '@/elements/AdminTable';
 import { Button } from '@/elements/button';
 import Tooltip from '@/elements/tooltip/Tooltip';
@@ -55,15 +55,15 @@ export default () => {
                         {logs === undefined
                             ? 'Checking for issues with the Panel...'
                             : totalErrors > 0
-                            ? `Found ${totalErrors} error${totalErrors === 1 ? '' : 's'} and ${totalWarnings} warning${
-                                  totalWarnings === 1 ? '' : 's'
-                              } across ${logs.length} log file${logs.length === 1 ? '' : 's'}.`
-                            : 'No errors have been found in the Panel logs.'}
+                              ? `Found ${totalErrors} error${totalErrors === 1 ? '' : 's'} and ${totalWarnings} warning${
+                                    totalWarnings === 1 ? '' : 's'
+                                } across ${logs.length} log file${logs.length === 1 ? '' : 's'}.`
+                              : 'No errors have been found in the Panel logs.'}
                     </p>
                 </div>
                 <div className={'flex ml-auto pl-4'}>
                     <Button onClick={downloadAll} disabled={!logs?.length || downloading !== null}>
-                        <ArchiveIcon className={'h-4 w-4 mr-2'} />
+                        <ArchiveBoxIcon className={'h-4 w-4 mr-2'} />
                         {downloading === '__archive__' ? 'Preparing...' : 'Download All (.zip)'}
                     </Button>
                 </div>
@@ -119,7 +119,7 @@ export default () => {
                                                 disabled={downloading !== null}
                                                 onClick={() => download(log.name)}
                                             >
-                                                <DocumentDownloadIcon className={'h-5 w-5'} />
+                                                <DocumentArrowDownIcon className={'h-5 w-5'} />
                                             </button>
                                         </td>
                                     </TableRow>

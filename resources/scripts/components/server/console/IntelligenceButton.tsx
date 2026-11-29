@@ -2,7 +2,7 @@ import stripAnsi from 'strip-ansi';
 import { useEffect, useState } from 'react';
 import { ServerContext } from '@/state/server';
 import { Button } from '@/elements/button';
-import { SparklesIcon } from '@heroicons/react/outline';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 import { SocketEvent } from '@server/events';
 import Dialog from '@/elements/dialog/Dialog';
 import Spinner from '@/elements/Spinner';

@@ -72,7 +72,7 @@ function ServerDetailsBlock({ className }: { className?: string }) {
     }, [instance, connected]);
 
     useWebsocketEvent(SocketEvent.STATS, data => {
-        let stats: any = {};
+        let stats: any;
         try {
             stats = JSON.parse(data);
         } catch (e) {

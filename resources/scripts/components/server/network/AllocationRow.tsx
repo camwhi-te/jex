@@ -10,7 +10,7 @@ import { Button } from '@/elements/button/index';
 import GreyRowBox from '@/elements/GreyRowBox';
 import { type Allocation } from '@definitions/server';
 import styled from 'styled-components';
-import { debounce } from 'debounce';
+import debounce from 'debounce';
 import { setAllocationNotes, setPrimaryAllocation, getAllocations } from '@/api/routes/server/allocations';
 import { useFlashKey } from '@/plugins/useFlash';
 import { ServerContext } from '@/state/server';

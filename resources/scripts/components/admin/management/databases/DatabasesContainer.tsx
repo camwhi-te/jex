@@ -4,7 +4,7 @@ import { useTableHooks } from '@/elements/AdminTable';
 import DatabasesTable from './DatabasesTable';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/elements/button';
-import { PlusIcon } from '@heroicons/react/outline';
+import { PlusIcon } from '@heroicons/react/24/outline';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';

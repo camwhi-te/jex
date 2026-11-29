@@ -89,7 +89,7 @@ export default () => {
                 </div>
             </div>
             <FlashMessageRender byKey={'tickets:view'} className={'mb-4'} />
-            <Formik
+            <Formik<Values>
                 onSubmit={submit}
                 initialValues={{
                     title: ticket.title,

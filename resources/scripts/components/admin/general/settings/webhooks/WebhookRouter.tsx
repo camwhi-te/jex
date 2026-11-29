@@ -4,7 +4,7 @@ import FlashMessageRender from '@/elements/FlashMessageRender';
 import EnableWebhooks from './EnableWebhooks';
 import WebhookEventsContainer from './events/WebhookEventsContainer';
 import { SubNavigation, SubNavigationLink } from '@/components/admin/SubNavigation';
-import { ChipIcon, AdjustmentsIcon, LinkIcon } from '@heroicons/react/outline';
+import { CpuChipIcon, AdjustmentsVerticalIcon, LinkIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const enabled = useStoreState(state => state.everest.data!.webhooks.enabled);
@@ -28,10 +28,10 @@ export default () => {
             </div>
             <SubNavigation>
                 <SubNavigationLink to="/admin/settings" name="Core" base>
-                    <ChipIcon />
+                    <CpuChipIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/settings/mode" name="Modes">
-                    <AdjustmentsIcon />
+                    <AdjustmentsVerticalIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to="/admin/settings/webhooks" name="Webhooks">
                     <LinkIcon />

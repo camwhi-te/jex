@@ -18,7 +18,7 @@ import { Button } from '@/elements/button';
 import Switch from '@/elements/Switch';
 import type { ApplicationStore } from '@/state';
 import NodeBillingContainer from './NodeBillingContainer';
-import { PlusIcon } from '@heroicons/react/outline';
+import { PlusIcon } from '@heroicons/react/24/outline';
 
 type Values2 = Omit<Omit<Values, 'behindProxy'>, 'public' | 'deployable' | 'deployableFree'> & {
     behindProxy: string;

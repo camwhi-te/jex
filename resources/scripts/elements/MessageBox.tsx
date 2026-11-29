@@ -2,7 +2,7 @@ import tw, { TwStyle } from 'twin.macro';
 import styled from 'styled-components';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { XIcon } from '@heroicons/react/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 
 export type FlashMessageType = 'success' | 'info' | 'warning' | 'error';
 
@@ -81,7 +81,7 @@ const MessageBox = ({ title, children, type }: Props) => {
                                 'inline-flex items-center justify-center flex-shrink-0 text-gray-400 hover:text-gray-200 duration-150 hover:rotate-90 transition-transform'
                             }
                         >
-                            <XIcon className={'w-4 h-4'} />
+                            <XMarkIcon className={'w-4 h-4'} />
                         </button>
                     </Container>
                 </motion.div>

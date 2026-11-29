@@ -16,12 +16,12 @@ import {
     CalendarIcon,
     CogIcon,
     CurrencyDollarIcon,
-    DesktopComputerIcon,
+    ComputerDesktopIcon,
     DocumentTextIcon,
     ShoppingCartIcon,
-    ViewGridIcon,
+    Squares2X2Icon,
     XCircleIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 import SettingsContainer from '@admin/modules/billing/SettingsContainer';
 import BillingExceptionsContainer from './exceptions/BillingExceptionsContainer';
 import RenewalDatesContainer from '@admin/modules/billing/RenewalDatesContainer';
@@ -47,10 +47,10 @@ export default () => {
 
             <SubNavigation>
                 <SubNavigationLink to={'/admin/billing'} name={'Overview'} base>
-                    <DesktopComputerIcon />
+                    <ComputerDesktopIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to={'/admin/billing/categories'} name={'Products'}>
-                    <ViewGridIcon />
+                    <Squares2X2Icon />
                 </SubNavigationLink>
                 <SubNavigationLink to={'/admin/billing/orders'} name={'Orders'}>
                     <ShoppingCartIcon />

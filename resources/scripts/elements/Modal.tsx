@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import type { ReactNode } from 'react';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -76,7 +77,8 @@ function Modal({
     const { colors } = useStoreState(state => state.theme.data!);
 
     const isDismissable = useMemo(() => {
-        return (dismissable || true) && !(showSpinnerOverlay || false);
+        // Note: `dismissable` has never been honoured here; this preserves the existing behaviour.
+        return !showSpinnerOverlay;
     }, [dismissable, showSpinnerOverlay]);
 
     useEffect(() => {
@@ -153,7 +155,7 @@ function Modal({
     );
 }
 
-function PortaledModal({ children, ...props }: ModalProps): JSX.Element {
+function PortaledModal({ children, ...props }: ModalProps): React.JSX.Element {
     const element = useRef(document.getElementById('modal-portal'));
 
     return createPortal(<Modal {...props}>{children}</Modal>, element.current!);

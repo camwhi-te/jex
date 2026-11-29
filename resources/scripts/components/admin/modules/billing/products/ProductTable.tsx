@@ -16,7 +16,7 @@ import tw from 'twin.macro';
 import { useStoreState } from '@/state/hooks';
 import { useContext, useEffect } from 'react';
 import useFlash from '@/plugins/useFlash';
-import { ShoppingBagIcon } from '@heroicons/react/outline';
+import { ShoppingBagIcon } from '@heroicons/react/24/outline';
 import { ProductContext, useGetProducts } from '@/api/routes/admin/billing';
 import { ProductFilters } from '@/api/routes/admin/billing';
 

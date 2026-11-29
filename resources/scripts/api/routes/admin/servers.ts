@@ -70,11 +70,10 @@ export interface ServerEntryFilters {
     id?: string;
     uuid?: string;
     name?: string;
-    /* eslint-disable camelcase */
+
     owner_id?: string;
     node_id?: string;
     external_id?: string;
-    /* eslint-enable camelcase */
 }
 
 export const ServerEntriesContext = createContext<ServerEntryFilters>();

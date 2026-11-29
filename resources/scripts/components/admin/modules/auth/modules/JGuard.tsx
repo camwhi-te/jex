@@ -5,7 +5,7 @@ import Input from '@/elements/Input';
 import Select from '@/elements/Select';
 import AdminBox from '@/elements/AdminBox';
 import Spinner from '@/elements/Spinner';
-import { CheckCircleIcon, TrashIcon } from '@heroicons/react/outline';
+import { CheckCircleIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { toggleModule, updateModule } from '@/api/routes/admin/auth';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import { Dialog } from '@/elements/dialog';
