@@ -12,17 +12,34 @@ class ImportBillingConfigRequest extends ApplicationApiRequest
         return [
             'override' => 'nullable|boolean',
             'ignore_duplicates' => 'nullable|boolean',
+        ] + self::dataRules();
+    }
 
+    /**
+     * Rules for a billing configuration file under the "data" key. Product templates
+     * downloaded from a remote repository are validated against these too.
+     *
+     * Egg and nest IDs aren't checked for existence here: the import service resolves
+     * them (or the named egg_reference, which takes priority) and explains what is missing.
+     */
+    public static function dataRules(): array
+    {
+        return [
             'data' => 'required|array',
 
             'data.categories' => 'present|array',
             'data.categories.*' => 'array',
-            'data.categories.*.uuid' => 'required|string',
+            'data.categories.*.uuid' => 'required|string|distinct',
             'data.categories.*.name' => 'required|string|min:3|max:191',
             'data.categories.*.icon' => 'nullable|string|max:300',
             'data.categories.*.description' => 'nullable|string|max:300',
-            'data.categories.*.egg_id' => 'nullable|integer|exists:eggs,id',
-            'data.categories.*.nest_id' => 'nullable|required_without:data.categories.*.egg_id|integer|exists:nests,id',
+            'data.categories.*.visible' => 'nullable|boolean',
+            'data.categories.*.egg_id' => 'nullable|integer',
+            'data.categories.*.nest_id' => 'nullable|required_without_all:data.categories.*.egg_id,data.categories.*.egg_reference|integer',
+            'data.categories.*.egg_reference' => 'nullable|array',
+            'data.categories.*.egg_reference.nest' => 'required_with:data.categories.*.egg_reference|string|max:191',
+            'data.categories.*.egg_reference.egg' => 'nullable|string|max:191',
+            'data.categories.*.egg_reference.author' => 'nullable|string|max:191',
 
             'data.products' => 'present|array',
             'data.products.*' => 'array',

@@ -19,6 +19,7 @@ import {
     CurrencyDollarIcon,
     ComputerDesktopIcon,
     DocumentTextIcon,
+    RectangleStackIcon,
     ShoppingCartIcon,
     Squares2X2Icon,
     XCircleIcon,
@@ -27,6 +28,7 @@ import SettingsContainer from '@admin/modules/billing/SettingsContainer';
 import BillingExceptionsContainer from './exceptions/BillingExceptionsContainer';
 import RenewalDatesContainer from '@admin/modules/billing/RenewalDatesContainer';
 import DiscountCodesContainer from '@/components/admin/modules/billing/discounts/DiscountCodesContainer';
+import TemplatesContainer from '@admin/modules/billing/templates/TemplatesContainer';
 
 export default () => {
     const enabled = useStoreState(state => state.everest.data!.billing.enabled);
@@ -52,6 +54,9 @@ export default () => {
                 </SubNavigationLink>
                 <SubNavigationLink to={'/admin/billing/categories'} name={'Products'}>
                     <Squares2X2Icon />
+                </SubNavigationLink>
+                <SubNavigationLink to={'/admin/billing/templates'} name={'Templates'}>
+                    <RectangleStackIcon />
                 </SubNavigationLink>
                 <SubNavigationLink to={'/admin/billing/orders'} name={'Orders'}>
                     <ShoppingCartIcon />
@@ -81,6 +86,8 @@ export default () => {
 
                 <Route path={'/categories/:id/products/new'} element={<ProductForm />} />
                 <Route path={'/categories/:id/products/:productId'} element={<ProductContainer />} />
+
+                <Route path={'/templates'} element={<TemplatesContainer />} />
 
                 <Route path={'/orders'} element={<OrdersContainer />} />
                 <Route path={'/orders/:orderId'} element={<OrderDetailContainer />} />

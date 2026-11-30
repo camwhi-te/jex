@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Everest\Models\Billing\Product;
 use Everest\Models\Billing\Category;
+use Everest\Services\Billing\EggReferenceResolver;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Everest\Services\Billing\BillingConfigImportService;
 use Everest\Http\Controllers\Api\Application\ApplicationApiController;
@@ -21,6 +22,7 @@ class ConfigController extends ApplicationApiController
      */
     public function __construct(
         private BillingConfigImportService $importService,
+        private EggReferenceResolver $resolver,
     ) {
         parent::__construct();
     }
@@ -38,7 +40,11 @@ class ConfigController extends ApplicationApiController
                 'requested_by' => (string) $request->user()->uuid,
                 'requested_at' => (string) Carbon::now(),
             ],
-            'categories' => Category::all(),
+            // Name each category's egg as well as its IDs, so the file can be imported on
+            // another Panel where the same egg has a different ID.
+            'categories' => Category::all()->map(fn (Category $category) => $category->toArray() + [
+                'egg_reference' => $this->resolver->referenceFor($category->nest_id, $category->egg_id),
+            ]),
             'products' => Product::all(),
         ];
 

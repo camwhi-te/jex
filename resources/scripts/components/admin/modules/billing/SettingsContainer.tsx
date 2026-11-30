@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
 import ToggleFeatureButton from './ToggleFeatureButton';
@@ -93,7 +94,12 @@ export default () => {
             <AdminBox title={'Import/Export Configuration'} icon={ArrowsRightLeftIcon}>
                 <FlashMessageRender byKey={'billing:config'} className={'mb-2'} />
                 Use the below options to either export your current billing configurations, or use the Import button to
-                import a pre-created set of categories and products to Jexactyl.
+                import a pre-created set of categories and products to Jexactyl. Looking for a starting point? Browse
+                the{' '}
+                <Link to={'/admin/billing/templates'} className={'text-theme-primary hover:underline'}>
+                    product templates
+                </Link>
+                .
                 <div className={'text-right mt-3'}>
                     <ExportConfigButton />
                     <ImportConfigButton />

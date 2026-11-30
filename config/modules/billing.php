@@ -42,4 +42,15 @@ return [
      * Control whether users should be allowed to upgrade their plan.
      */
     'allow_upgrades' => env('BILLING_ALLOW_UPGRADES', true),
+
+    /*
+     * Where the Panel looks for ready-made product templates (Admin → Billing → Templates).
+     * The URL is the raw base of a repository containing an index.json, such as a fork of
+     * https://github.com/camwhi-te/jex-product-templates. Responses are cached for
+     * `cache_minutes`.
+     */
+    'templates' => [
+        'url' => env('BILLING_TEMPLATES_URL', 'https://raw.githubusercontent.com/camwhi-te/jex-product-templates/dev'),
+        'cache_minutes' => (int) env('BILLING_TEMPLATES_CACHE_MINUTES', 60),
+    ],
 ];

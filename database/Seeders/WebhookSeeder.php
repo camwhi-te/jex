@@ -39,6 +39,7 @@ class WebhookSeeder extends Seeder
             'admin:billing:categories:delete',
             'admin:billing:config:export',
             'admin:billing:config:import',
+            'admin:billing:templates:install',
             'admin:billing:products:create',
             'admin:billing:products:update',
             'admin:billing:products:delete',

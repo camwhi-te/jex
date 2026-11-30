@@ -3,19 +3,30 @@
 namespace Everest\Services\Billing;
 
 use Everest\Models\Egg;
+use Everest\Models\Nest;
 use Illuminate\Support\Str;
 use Everest\Models\Billing\Product;
 use Everest\Models\Billing\Category;
+use Everest\Exceptions\DisplayException;
 
 class BillingConfigImportService
 {
+    public function __construct(private EggReferenceResolver $resolver)
+    {
+    }
+
     /**
      * Process a formatted JSON configuration file. The data is expected to have been
-     * validated by ImportBillingConfigRequest before being passed in here.
+     * validated against ImportBillingConfigRequest::dataRules() before being passed in here.
+     *
+     * @return array{categories: int, products: int} the number of categories and products created
+     *
+     * @throws DisplayException
      */
-    public function handle(array $import_data, bool $ignore_duplicates): void
+    public function handle(array $import_data, bool $ignore_duplicates): array
     {
         $old_data = [];
+        $created = ['categories' => 0, 'products' => 0];
 
         // Create new categories and map old category UUIDs to new ones
         foreach ($import_data['categories'] as $category) {
@@ -27,17 +38,11 @@ class BillingConfigImportService
                 continue;
             }
 
-            $new_uuid = Str::uuid()->toString();
-
-            // An imported egg_id is only trustworthy once we've confirmed it belongs to the
-            // imported nest_id; derive nest_id from the egg itself rather than trusting the
-            // file's pairing, mirroring how CategoryController resolves this for admin input.
-            $egg_id = isset($category['egg_id']) ? (int) $category['egg_id'] : null;
-            $nest_id = $egg_id ? Egg::findOrFail($egg_id)->nest_id : (int) $category['nest_id'];
+            ['nest_id' => $nest_id, 'egg_id' => $egg_id] = $this->resolveNestAndEgg($category);
 
             // Create the new category
             $new_category = Category::create([
-                'uuid' => $new_uuid, // don't overlap UUIDs
+                'uuid' => Str::uuid()->toString(), // don't overlap UUIDs
                 'name' => $category['name'],
                 'icon' => $category['icon'] ?? null,
                 'description' => $category['description'] ?? null,
@@ -48,6 +53,7 @@ class BillingConfigImportService
 
             // Map the old category UUID to the new category UUID
             $old_data[$category['uuid']] = $new_category->uuid;
+            ++$created['categories'];
         }
 
         // Create products and assign them to the correct new category
@@ -80,6 +86,53 @@ class BillingConfigImportService
                 'allocation_limit' => (int) $product['allocation_limit'],
                 'category_uuid' => $category_uuid,
             ]);
+
+            ++$created['products'];
         }
+
+        return $created;
+    }
+
+    /**
+     * Work out which nest and egg an imported category deploys to on this Panel.
+     *
+     * A named egg reference wins over numeric IDs, because IDs from another Panel can
+     * point at a completely different egg here. An egg_id is only trusted once we've
+     * found that egg, and nest_id is derived from the egg rather than the file's pairing,
+     * mirroring how CategoryController resolves this for admin input.
+     *
+     * @return array{nest_id: int, egg_id: int|null}
+     *
+     * @throws DisplayException
+     */
+    private function resolveNestAndEgg(array $category): array
+    {
+        if (!empty($category['egg_reference'])) {
+            $match = $this->resolver->resolve($category['egg_reference']);
+
+            if (!$match) {
+                throw new DisplayException(sprintf('The "%s" category needs %s, which could not be found on this Panel. Install or rename the egg and try again.', $category['name'], EggReferenceResolver::describe($category['egg_reference'])));
+            }
+
+            return ['nest_id' => $match['nest']->id, 'egg_id' => $match['egg']?->id];
+        }
+
+        if (!empty($category['egg_id'])) {
+            $egg = Egg::find((int) $category['egg_id']);
+
+            if (!$egg) {
+                throw new DisplayException(sprintf('The "%s" category uses egg #%d, which does not exist on this Panel.', $category['name'], $category['egg_id']));
+            }
+
+            return ['nest_id' => $egg->nest_id, 'egg_id' => $egg->id];
+        }
+
+        $nest = Nest::find((int) ($category['nest_id'] ?? 0));
+
+        if (!$nest) {
+            throw new DisplayException(sprintf('The "%s" category uses nest #%d, which does not exist on this Panel.', $category['name'], $category['nest_id'] ?? 0));
+        }
+
+        return ['nest_id' => $nest->id, 'egg_id' => null];
     }
 }

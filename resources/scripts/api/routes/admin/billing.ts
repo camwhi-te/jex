@@ -441,3 +441,100 @@ export const useCustomerBilling = (userId: number) =>
 
         return data;
     });
+
+/* ------------------------------------------------------------- Product templates */
+
+/** Names an egg by nest/egg name, because egg IDs differ between Panels. `egg: null` means any egg in the nest. */
+export interface EggReference {
+    nest: string;
+    egg: string | null;
+    author: string | null;
+}
+
+/** Where a template category deploys to on this Panel, or null when nothing matches. */
+export interface TemplateEggMatch {
+    nest_id: number;
+    nest_name: string;
+    egg_id: number | null;
+    egg_name: string | null;
+}
+
+export interface TemplateCategorySummary {
+    name: string;
+    icon: string | null;
+    egg_reference: EggReference | null;
+    products: number | null;
+    /** A category with this name already exists, so installing adds missing products to it. */
+    exists: boolean;
+    match: TemplateEggMatch | null;
+}
+
+export interface ProductTemplate {
+    id: string;
+    name: string;
+    description: string | null;
+    group: string;
+    tags: string[];
+    icon: string | null;
+    categories: TemplateCategorySummary[];
+    product_count: number;
+    price: { min: number; max: number };
+    memory: { min: number; max: number };
+}
+
+export interface ProductTemplateList {
+    source: { url: string; name: string | null; repository: string | null };
+    templates: ProductTemplate[];
+}
+
+export interface TemplateProduct {
+    category_uuid: string;
+    name: string;
+    icon: string | null;
+    description: string | null;
+    price: number;
+    yearly_price: number | null;
+    limits: Product['limits'];
+}
+
+export interface ProductTemplateDetail {
+    template: { id: string; name?: string; description?: string };
+    categories: (TemplateCategorySummary & { uuid: string; description: string | null })[];
+    products: TemplateProduct[];
+}
+
+export interface InstallTemplateOptions {
+    visible: boolean;
+    ignoreDuplicates: boolean;
+    /** Keyed by template category UUID. */
+    categories: Record<string, { nestId: number; eggId: number | null }>;
+}
+
+export const getProductTemplates = async (refresh = false): Promise<ProductTemplateList> => {
+    const { data } = await http.get('/api/application/billing/templates', {
+        params: refresh ? { refresh: 1 } : undefined,
+    });
+
+    return data;
+};
+
+export const getProductTemplate = async (id: string): Promise<ProductTemplateDetail> => {
+    const { data } = await http.get(`/api/application/billing/templates/${id}`);
+
+    return data;
+};
+
+export const installProductTemplate = async (
+    id: string,
+    { visible, ignoreDuplicates, categories }: InstallTemplateOptions,
+): Promise<{ categories: number; products: number }> => {
+    const { data } = await http.post(`/api/application/billing/templates/${id}/install`, {
+        visible,
+        ignore_duplicates: ignoreDuplicates,
+        categories: Object.fromEntries(
+            Object.entries(categories).map(([uuid, { nestId, eggId }]) => [uuid, { nest_id: nestId, egg_id: eggId }]),
+        ),
+    });
+
+    return data.created;
+};

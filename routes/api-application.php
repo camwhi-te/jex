@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Everest\Http\Controllers\Api\Application;
 use Everest\Http\Middleware\Activity\AdminSubject;
+use Everest\Services\Billing\ProductTemplateRepository;
 
 Route::middleware([AdminSubject::class])->group(function () {
     Route::get('/permissions', Application\PermissionController::class);
@@ -121,6 +122,15 @@ Route::middleware([AdminSubject::class])->group(function () {
         Route::prefix('/config')->group(function () {
             Route::post('/import', [Application\Billing\ConfigController::class, 'import']);
             Route::post('/export', [Application\Billing\ConfigController::class, 'export']);
+        });
+
+        Route::prefix('/templates')->group(function () {
+            Route::get('/', [Application\Billing\TemplateController::class, 'index']);
+            // Template IDs look like "minecraft/simple-paper", so the parameter spans a slash.
+            Route::get('/{id}', [Application\Billing\TemplateController::class, 'view'])
+                ->where('id', ProductTemplateRepository::ID_PATTERN);
+            Route::post('/{id}/install', [Application\Billing\TemplateController::class, 'install'])
+                ->where('id', ProductTemplateRepository::ID_PATTERN);
         });
     });
 
