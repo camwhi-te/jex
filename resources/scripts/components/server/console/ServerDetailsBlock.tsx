@@ -1,4 +1,3 @@
-import { faClock, faHdd, faMemory, faMicrochip, faWifi } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
@@ -9,6 +8,7 @@ import { bytesToString, ip, mbToBytes } from '@/lib/formatters';
 import { capitalize } from '@/lib/strings';
 import { ServerContext } from '@/state/server';
 import useWebsocketEvent from '@/plugins/useWebsocketEvent';
+import { ClockIcon, ServerStackIcon, RectangleStackIcon, CpuChipIcon, WifiIcon } from '@heroicons/react/24/outline';
 
 type Stats = Record<'memory' | 'cpu' | 'disk' | 'uptime' | 'rx' | 'tx', number>;
 
@@ -91,11 +91,16 @@ function ServerDetailsBlock({ className }: { className?: string }) {
 
     return (
         <div className={classNames('grid grid-cols-10 gap-2 md:gap-4 mb-6', className)}>
-            <StatBlock icon={faWifi} title={'Address'} className={'col-span-5 lg:col-span-2'} copyOnClick={allocation}>
+            <StatBlock
+                icon={WifiIcon}
+                title={'Address'}
+                className={'col-span-5 lg:col-span-2'}
+                copyOnClick={allocation}
+            >
                 {allocationDisplay}
             </StatBlock>
             <StatBlock
-                icon={faClock}
+                icon={ClockIcon}
                 title={'Uptime'}
                 className={'col-span-5 lg:col-span-2'}
                 color={getBackgroundColor(status === 'running' ? 0 : status !== 'offline' ? 9 : 10, 10)}
@@ -109,7 +114,7 @@ function ServerDetailsBlock({ className }: { className?: string }) {
                 )}
             </StatBlock>
             <StatBlock
-                icon={faMicrochip}
+                icon={CpuChipIcon}
                 title={'CPU Load'}
                 className={'col-span-5 lg:col-span-2'}
                 color={getBackgroundColor(stats.cpu, limits.cpu)}
@@ -121,7 +126,7 @@ function ServerDetailsBlock({ className }: { className?: string }) {
                 )}
             </StatBlock>
             <StatBlock
-                icon={faMemory}
+                icon={RectangleStackIcon}
                 title={'Memory'}
                 className={'col-span-5 lg:col-span-2'}
                 color={getBackgroundColor(stats.memory / 1024, limits.memory * 1024)}
@@ -133,7 +138,7 @@ function ServerDetailsBlock({ className }: { className?: string }) {
                 )}
             </StatBlock>
             <StatBlock
-                icon={faHdd}
+                icon={ServerStackIcon}
                 title={'Disk'}
                 className={'col-span-5 lg:col-span-2'}
                 color={getBackgroundColor(stats.disk / 1024, limits.disk * 1024)}

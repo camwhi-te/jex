@@ -5,11 +5,10 @@ import Input from '@/elements/Input';
 import Select from '@/elements/Select';
 import AdminBox from '@/elements/AdminBox';
 import Spinner from '@/elements/Spinner';
-import { CheckCircleIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { CheckCircleIcon, TrashIcon, ArrowRightEndOnRectangleIcon } from '@heroicons/react/24/outline';
 import { toggleModule, updateModule } from '@/api/routes/admin/auth';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import { Dialog } from '@/elements/dialog';
-import { faDoorOpen } from '@fortawesome/free-solid-svg-icons';
 import { useStoreState } from '@/state/hooks';
 
 export default () => {
@@ -48,7 +47,7 @@ export default () => {
     };
 
     return (
-        <AdminBox title={'jGuard'} icon={faDoorOpen}>
+        <AdminBox title={'jGuard'} icon={ArrowRightEndOnRectangleIcon}>
             <FlashMessageRender byKey={'auth:modules:jguard'} className={'my-2'} />
             {loading && <Spinner className={'absolute top-0 right-8 m-3.5'} size={'small'} />}
             {success && <CheckCircleIcon className={'w-5 h-5 absolute top-0 right-8 m-3.5 text-green-500'} />}

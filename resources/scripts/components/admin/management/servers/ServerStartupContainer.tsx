@@ -22,7 +22,7 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import Label from '@/elements/Label';
 import type { ApplicationStore } from '@/state';
 import { WithRelationships } from '@/api/routes/admin';
-import { faLayerGroup } from '@fortawesome/free-solid-svg-icons';
+import { Square3Stack3DIcon } from '@heroicons/react/24/outline';
 
 function ServerStartupLineContainer({ egg, server }: { egg?: Egg; server: Server }) {
     const { isSubmitting, setFieldValue } = useFormikContext();
@@ -84,7 +84,7 @@ export function ServerServiceContainer({
     const [nestId, setNestId] = useState<number>(_nestId);
 
     return (
-        <AdminBox title={'Service Configuration'} isLoading={isSubmitting} className="w-full" icon={faLayerGroup}>
+        <AdminBox title={'Service Configuration'} isLoading={isSubmitting} className="w-full" icon={Square3Stack3DIcon}>
             <div className="mb-6">
                 <NestSelector selectedNestId={nestId} onNestSelect={setNestId} />
             </div>

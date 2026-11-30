@@ -1,12 +1,12 @@
 import { memo } from 'react';
 import tw from 'twin.macro';
 import { ServerContext } from '@/state/server';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSortAmountDown, faSortAmountUp, faSearch } from '@fortawesome/free-solid-svg-icons';
 import type { SortField } from '@/state/server/files';
 import { Button } from '@/elements/button/index';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import Input from '@/elements/Input';
+import { BarsArrowDownIcon, BarsArrowUpIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 const sortOptions: Array<{ value: SortField; label: string; tooltip: string }> = [
     { value: 'name', label: 'Name', tooltip: 'Sort by file/folder name' },
@@ -51,8 +51,8 @@ const FileSortControls = () => {
                             >
                                 {option.label}
                                 {sortField === option.value && (
-                                    <FontAwesomeIcon
-                                        icon={sortDirection === 'asc' ? faSortAmountUp : faSortAmountDown}
+                                    <Icon
+                                        icon={sortDirection === 'asc' ? BarsArrowUpIcon : BarsArrowDownIcon}
                                         css={tw`ml-1.5`}
                                         size="xs"
                                     />
@@ -64,8 +64,8 @@ const FileSortControls = () => {
             </div>
             <div css={tw`flex items-center gap-2 flex-1 sm:max-w-xs`}>
                 <div css={tw`relative flex-1`}>
-                    <FontAwesomeIcon
-                        icon={faSearch}
+                    <Icon
+                        icon={MagnifyingGlassIcon}
                         css={tw`absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400 pointer-events-none`}
                         size="sm"
                     />

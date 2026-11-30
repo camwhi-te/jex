@@ -1,12 +1,12 @@
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
-import { faEye } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import { useServerFromRoute } from '@/api/routes/admin/servers';
 import useFlash from '@/plugins/useFlash';
 import { unsuspendServerEntry as unsuspendServer } from '@/api/routes/admin/servers';
+import { EyeIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { data: server } = useServerFromRoute();
@@ -46,7 +46,7 @@ export default () => {
                 Are you sure you wish to unsuspend this server? Users will now be able to reconnect as usual.
             </Dialog.Confirm>
             <div css={tw`h-auto flex flex-col`}>
-                <AdminBox icon={faEye} title={'Unuspend Server'} css={tw`relative w-full`}>
+                <AdminBox icon={EyeIcon} title={'Unuspend Server'} css={tw`relative w-full`}>
                     <Button.Warn size={Button.Sizes.Large} css={tw`w-full`} onClick={() => setVisible(true)}>
                         Unsuspend Server
                     </Button.Warn>

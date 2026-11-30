@@ -1,16 +1,16 @@
-import { faNetworkWired } from '@fortawesome/free-solid-svg-icons';
 import { useFormikContext } from 'formik';
 import tw from 'twin.macro';
 
 import AdminBox from '@/elements/AdminBox';
 import Field from '@/elements/Field';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faNetworkWired} title={'Listen'} css={tw`w-full relative`}>
+        <AdminBox icon={GlobeAltIcon} title={'Listen'} css={tw`w-full relative`}>
             <SpinnerOverlay visible={isSubmitting} />
 
             <div css={tw`mb-6 md:w-full md:flex md:flex-row`}>

@@ -1,9 +1,8 @@
-import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import type { ReactNode } from 'react';
 import { useFitText } from '@flyyer/use-fit-text';
 import CopyOnClick from '@/elements/CopyOnClick';
-import Icon from '@/elements/Icon';
+import Icon, { type IconType } from '@/elements/Icon';
 import styles from './style.module.css';
 import { colors } from '@/lib/theme';
 
@@ -12,7 +11,7 @@ interface StatBlockProps {
     copyOnClick?: string;
     color?: string | undefined;
     dark?: boolean | undefined;
-    icon?: IconDefinition | undefined;
+    icon?: IconType | undefined;
     children: ReactNode;
     className?: string;
 }

@@ -1,12 +1,11 @@
 import { ReactElement, ReactNode } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import { colors } from '@/lib/theme';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface Props {
     image: ReactElement;
-    icon: IconDefinition;
+    icon: IconType;
     title: string;
     children: ReactNode;
     noHeight?: boolean;
@@ -20,7 +19,7 @@ export default ({ image, icon, title, children, noHeight }: Props) => {
             <span className={'hidden lg:flex'}>{image}</span>
             <div className={'my-auto'}>
                 <p className={'text-2xl lg:text-5xl font-bold text-white mb-2'}>
-                    <FontAwesomeIcon icon={icon} style={{ color: primary }} className={'mr-4'} size={'sm'} />
+                    <Icon icon={icon} style={{ color: primary }} className={'mr-4'} size={'sm'} />
                     {title}
                 </p>
                 <p className={'text-gray-400 my-2'}>{children}</p>

@@ -1,4 +1,3 @@
-import { faServer } from '@fortawesome/free-solid-svg-icons';
 import { Field as FormikField, useFormikContext } from 'formik';
 import tw from 'twin.macro';
 
@@ -6,12 +5,13 @@ import AdminBox from '@/elements/AdminBox';
 import Label from '@/elements/Label';
 import Field from '@/elements/Field';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
+import { ServerIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faServer} title={'Node Details'} css={tw`w-full relative`}>
+        <AdminBox icon={ServerIcon} title={'Node Details'} css={tw`w-full relative`}>
             <SpinnerOverlay visible={isSubmitting} />
 
             <div css={tw`mb-6`}>

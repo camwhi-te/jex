@@ -9,30 +9,29 @@ import PageContentBlock from '@/elements/PageContentBlock';
 import useFlash from '@/plugins/useFlash';
 import { useStoreState } from '@/state/hooks';
 import { ServerContext } from '@/state/server';
-import {
-    faShoppingBag,
-    faMicrochip,
-    faMemory,
-    faHdd,
-    faArchive,
-    faDatabase,
-    faEthernet,
-    IconDefinition,
-    faSpinner,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ReactElement, useEffect, useState } from 'react';
 import { cycleSuffix, priceFor } from '@/lib/billing';
 import { colors } from '@/lib/theme';
+import {
+    ShoppingBagIcon,
+    CpuChipIcon,
+    RectangleStackIcon,
+    ServerStackIcon,
+    ArchiveBoxIcon,
+    CircleStackIcon,
+    SignalIcon,
+    ArrowPathIcon,
+} from '@heroicons/react/24/outline';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface LimitProps {
-    icon: IconDefinition;
+    icon: IconType;
     limit: ReactElement;
 }
 
 const LimitBox = ({ icon, limit }: LimitProps) => (
     <div className={'text-gray-400 mt-1'}>
-        <FontAwesomeIcon icon={icon} className={'w-4 h-4 mr-2'} />
+        <Icon icon={icon} className={'w-4 h-4 mr-2'} />
         {limit}
     </div>
 );
@@ -97,7 +96,7 @@ export default () => {
                                     {charge?.toFixed(2)} {settings.currency.code.toUpperCase()}
                                 </>
                             ) : (
-                                <FontAwesomeIcon icon={faSpinner} className={'animate-spin'} />
+                                <Icon icon={ArrowPathIcon} className={'animate-spin'} />
                             )}
                         </code>
                         <span className={'ml-2 italic text-gray-400'}>one-time charge to upgrade early, taken now</span>
@@ -128,8 +127,8 @@ export default () => {
                                 {product.icon ? (
                                     <img src={product.icon} className={'w-16 h-16'} />
                                 ) : (
-                                    <FontAwesomeIcon
-                                        icon={faShoppingBag}
+                                    <Icon
+                                        icon={ShoppingBagIcon}
                                         className={'w-12 h-12 m-2'}
                                         style={{ color: colors.primary }}
                                     />
@@ -146,22 +145,31 @@ export default () => {
                                 <span className={'text-base'}>/ {server.billingCycle}</span>
                             </p>
                             <div className={'grid justify-center items-center'}>
-                                <LimitBox icon={faMicrochip} limit={<>{product.limits.cpu}% CPU</>} />
-                                <LimitBox icon={faMemory} limit={<>{product.limits.memory / 1024} GiB of RAM</>} />
-                                <LimitBox icon={faHdd} limit={<>{product.limits.disk / 1024} GiB of Storage</>} />
+                                <LimitBox icon={CpuChipIcon} limit={<>{product.limits.cpu}% CPU</>} />
+                                <LimitBox
+                                    icon={RectangleStackIcon}
+                                    limit={<>{product.limits.memory / 1024} GiB of RAM</>}
+                                />
+                                <LimitBox
+                                    icon={ServerStackIcon}
+                                    limit={<>{product.limits.disk / 1024} GiB of Storage</>}
+                                />
                                 <div className={'border border-dashed border-white/20 my-4'} />
                                 {product.limits.backup ? (
-                                    <LimitBox icon={faArchive} limit={<>{product.limits.backup} backup slots</>} />
+                                    <LimitBox icon={ArchiveBoxIcon} limit={<>{product.limits.backup} backup slots</>} />
                                 ) : (
                                     <></>
                                 )}
                                 {product.limits.database ? (
-                                    <LimitBox icon={faDatabase} limit={<>{product.limits.database} database slots</>} />
+                                    <LimitBox
+                                        icon={CircleStackIcon}
+                                        limit={<>{product.limits.database} database slots</>}
+                                    />
                                 ) : (
                                     <></>
                                 )}
                                 <LimitBox
-                                    icon={faEthernet}
+                                    icon={SignalIcon}
                                     limit={
                                         <>
                                             {product.limits.allocation} network port

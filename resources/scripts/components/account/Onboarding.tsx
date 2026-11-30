@@ -7,8 +7,8 @@ import useFlash from '@/plugins/useFlash';
 import FlashMessageRender from '../../elements/FlashMessageRender';
 import { setupAccount } from '@/api/routes/account';
 import { Alert } from '@/elements/alert';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
+import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { clearFlashes, clearAndAddHttpError } = useFlash();
@@ -75,7 +75,7 @@ export default () => {
                     )}
                     <div className={'flex w-full justify-between'}>
                         <p className={'my-auto text-xs text-gray-400'}>
-                            <FontAwesomeIcon icon={faExclamationTriangle} className={'mr-1 text-yellow-600'} />
+                            <Icon icon={ExclamationTriangleIcon} className={'mr-1 text-yellow-600'} />
                             This action will cause your account to logout.
                         </p>
                         <Button type={'submit'}>Save Changes</Button>

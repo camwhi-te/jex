@@ -7,11 +7,11 @@ import { createCheckoutSession } from '@/api/routes/account/billing/orders/proce
 import { Product } from '@/api/definitions/account/billing';
 import { ServerContext } from '@/state/server';
 import { useStoreState } from '@/state/hooks';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCreditCard } from '@fortawesome/free-solid-svg-icons';
 import Money from '@/elements/billing/Money';
 import BillingCycleSelector from '@/elements/billing/BillingCycleSelector';
 import { BillingCycle, cycleDays, offersYearly, priceFor } from '@/lib/billing';
+import { CreditCardIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ product }: { product: Product }) => {
     const { clearFlashes, clearAndAddHttpError } = useFlash();
@@ -54,7 +54,7 @@ export default ({ product }: { product: Product }) => {
             </p>
             <div className={'text-right'}>
                 <Button className={'mt-4'} size={Button.Sizes.Large}>
-                    Pay Now <FontAwesomeIcon icon={faCreditCard} className={'ml-2'} />
+                    Pay Now <Icon icon={CreditCardIcon} className={'ml-2'} />
                 </Button>
             </div>
         </form>

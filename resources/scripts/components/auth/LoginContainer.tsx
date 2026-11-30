@@ -13,10 +13,10 @@ import LoginFormContainer from '@/components/auth/LoginFormContainer';
 import Field from '@/elements/Field';
 import { Button } from '@/elements/button';
 import useFlash from '@/plugins/useFlash';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDiscord, faGoogle } from '@fortawesome/free-brands-svg-icons';
 import Label from '@/elements/Label';
-import { faAt, faEnvelope, faFingerprint, faKey } from '@fortawesome/free-solid-svg-icons';
+import { DiscordIcon, GoogleIcon } from '@/elements/CustomIcons';
+import { AtSymbolIcon, EnvelopeIcon, FingerPrintIcon, KeyIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Values {
     username: string;
@@ -134,7 +134,7 @@ function LoginContainer() {
             {({ isSubmitting, setSubmitting, submitForm }) => (
                 <LoginFormContainer title={`Welcome to ${appName}`}>
                     <Field
-                        icon={faAt}
+                        icon={AtSymbolIcon}
                         type={'text'}
                         label={'Username or Email'}
                         name={'username'}
@@ -153,7 +153,7 @@ function LoginContainer() {
                             </Link>
                         </Label>
                         <Field
-                            icon={faKey}
+                            icon={KeyIcon}
                             type={'password'}
                             name={'password'}
                             disabled={isSubmitting}
@@ -181,8 +181,7 @@ function LoginContainer() {
                                 loading={passkeyPending}
                                 className={'w-full'}
                             >
-                                <FontAwesomeIcon icon={faFingerprint} className={'mr-2 my-auto'} /> Or, Sign in with a
-                                Passkey
+                                <Icon icon={FingerPrintIcon} className={'mr-2 my-auto'} /> Or, Sign in with a Passkey
                             </Button.Text>
                         </div>
                     )}
@@ -207,12 +206,12 @@ function LoginContainer() {
                     <div className={'mt-4 w-full grid gap-4 grid-cols-2'}>
                         {modules.discord.enabled && (
                             <Button.Info type={'button'} onClick={() => useOauth('discord')} size={Button.Sizes.Small}>
-                                <FontAwesomeIcon icon={faDiscord} className={'mr-2 my-auto'} /> Use Discord SSO
+                                <Icon icon={DiscordIcon} className={'mr-2 my-auto'} /> Use Discord SSO
                             </Button.Info>
                         )}
                         {modules.google.enabled && (
                             <Button.Text type={'button'} onClick={() => useOauth('google')} size={Button.Sizes.Small}>
-                                <FontAwesomeIcon icon={faGoogle} className={'mr-2 my-auto'} /> Use Google SSO
+                                <Icon icon={GoogleIcon} className={'mr-2 my-auto'} /> Use Google SSO
                             </Button.Text>
                         )}
                         {registration && (
@@ -221,7 +220,7 @@ function LoginContainer() {
                                 onClick={() => navigate('/auth/register')}
                                 size={Button.Sizes.Small}
                             >
-                                <FontAwesomeIcon icon={faEnvelope} className={'mr-2 my-auto'} /> Register with Email
+                                <Icon icon={EnvelopeIcon} className={'mr-2 my-auto'} /> Register with Email
                             </Button.Text>
                         )}
                     </div>

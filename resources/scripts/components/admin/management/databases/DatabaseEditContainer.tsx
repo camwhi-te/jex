@@ -18,7 +18,7 @@ import Field from '@/elements/Field';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import DatabaseDeleteButton from '@admin/management/databases/DatabaseDeleteButton';
 import type { ApplicationStore } from '@/state';
-import { faDatabase } from '@fortawesome/free-solid-svg-icons';
+import { CircleStackIcon } from '@heroicons/react/24/outline';
 
 interface ctx {
     database: Database | undefined;
@@ -78,7 +78,7 @@ export const InformationContainer = ({ title, initialValues, children, onSubmit 
         >
             {({ isSubmitting, isValid }) => (
                 <>
-                    <AdminBox title={title} css={tw`relative`} icon={faDatabase}>
+                    <AdminBox title={title} css={tw`relative`} icon={CircleStackIcon}>
                         <SpinnerOverlay visible={isSubmitting} />
 
                         <Form css={tw`mb-0`}>

@@ -1,12 +1,12 @@
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
-import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import useFlash from '@/plugins/useFlash';
 import { Context } from '@admin/management/users/UserRouter';
 import { suspendUser } from '@/api/routes/admin/users';
+import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { addFlash, clearAndAddHttpError } = useFlash();
@@ -47,7 +47,7 @@ export default () => {
             </Dialog.Confirm>
             <div css={tw`h-auto flex flex-col`}>
                 <AdminBox
-                    icon={action === 'suspend' ? faEyeSlash : faEye}
+                    icon={action === 'suspend' ? EyeSlashIcon : EyeIcon}
                     title={`${action} user`}
                     css={tw`relative w-full`}
                 >

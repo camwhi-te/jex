@@ -6,9 +6,8 @@ import tw, { styled } from 'twin.macro';
 
 import Label from '@/elements/Label';
 import Input, { Textarea } from '@/elements/Input';
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import InputError from './InputError';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface OwnProps {
     name: string;
@@ -16,7 +15,7 @@ interface OwnProps {
     label?: string;
     description?: string;
     validate?: (value: any) => undefined | string | Promise<any>;
-    icon?: IconDefinition;
+    icon?: IconType;
 }
 
 type Props = OwnProps & Omit<InputHTMLAttributes<HTMLInputElement>, 'name'>;
@@ -96,7 +95,7 @@ const Field = forwardRef<HTMLInputElement, Props>(
                             {icon ? (
                                 <InputWrapper>
                                     <IconWrapper>
-                                        <FontAwesomeIcon icon={icon} />
+                                        <Icon icon={icon} />
                                     </IconWrapper>
                                     <StyledInput id={id} {...field} {...props} type={type} isLight={light} />
                                 </InputWrapper>

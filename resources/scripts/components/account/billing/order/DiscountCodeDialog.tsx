@@ -1,12 +1,12 @@
 import { Dispatch, SetStateAction, useState } from 'react';
-import { faDollar, faPercentage, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Dialog } from '@/elements/dialog';
 import Input from '@/elements/Input';
 import { Button } from '@/elements/button';
 import { validateDiscountCode } from '@/api/routes/account/billing/discount-codes';
 import { DiscountCode } from '@/api/definitions/account/billing';
 import { useStoreState } from '@/state/hooks';
+import { CurrencyDollarIcon, PercentBadgeIcon, PlusIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     discountCode?: DiscountCode;
@@ -44,10 +44,10 @@ export default ({ discountCode, setDiscountCode }: Props) => {
                 ) : (
                     <div className={'mt-4'}>
                         <div className={'flex bg-black/50 p-4 rounded-lg'}>
-                            <FontAwesomeIcon
+                            <Icon
                                 fixedWidth
                                 className={'mx-3 my-auto bg-black rounded-full p-2'}
-                                icon={discountCode.type === 'percentage' ? faPercentage : faDollar}
+                                icon={discountCode.type === 'percentage' ? PercentBadgeIcon : CurrencyDollarIcon}
                             />
                             <div>
                                 <p className={'text-lg font-bold'}>
@@ -71,7 +71,7 @@ export default ({ discountCode, setDiscountCode }: Props) => {
                 )}
             </Dialog>
             <div className={'font-semibold text-blue-400 my-auto mr-4'} onClick={() => setOpen(true)}>
-                Add a discount code <FontAwesomeIcon icon={faPlus} className={'ml-2'} />
+                Add a discount code <Icon icon={PlusIcon} className={'ml-2'} />
             </div>
         </>
     );

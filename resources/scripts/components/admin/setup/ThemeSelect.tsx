@@ -3,9 +3,9 @@ import useStatus from '@/plugins/useStatus';
 import { useState } from 'react';
 import { applyColor, resolveColor } from '@/lib/theme';
 import AdminBox from '@/elements/AdminBox';
-import { faCircle } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
+import { CircleIcon } from '@/elements/CustomIcons';
+import Icon from '@/elements/Icon';
 
 const colorOptions = [
     { hex: '#16a34a', name: 'JexpanelGreen' },
@@ -54,8 +54,8 @@ export default () => {
                             key={option.hex}
                             onClick={() => changeColor(option.hex)}
                         >
-                            <FontAwesomeIcon
-                                icon={faCircle}
+                            <Icon
+                                icon={CircleIcon}
                                 style={{ color: option.hex }}
                                 size={'3x'}
                                 className={'hover:brightness-125 transition duration-300'}

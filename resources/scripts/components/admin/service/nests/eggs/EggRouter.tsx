@@ -12,8 +12,8 @@ import FlashMessageRender from '@/elements/FlashMessageRender';
 import { SubNavigation, SubNavigationLink } from '@admin/SubNavigation';
 import EggSettingsContainer from '@admin/service/nests/eggs/EggSettingsContainer';
 import { Button } from '@/elements/button';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 const EggRouter = () => {
     const { id, nestId } = useParams<'nestId' | 'id'>();
@@ -52,7 +52,7 @@ const EggRouter = () => {
                 <div css={tw`flex flex-row ml-auto pl-4`}>
                     <Link to={`/admin/nests/${egg.nestId}`} className={'mr-4'}>
                         <Button.Text>
-                            <FontAwesomeIcon icon={faArrowLeft} className={'mr-2'} /> Go Back
+                            <Icon icon={ArrowLeftIcon} className={'mr-2'} /> Go Back
                         </Button.Text>
                     </Link>
                 </div>

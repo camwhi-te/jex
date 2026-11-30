@@ -18,12 +18,12 @@ import { getAllOrders, useGetOrders } from '@/api/routes/account/billing/orders'
 import { Context as OrderContext } from '@/api/routes/account/billing/orders/index';
 import { OrderFilters } from '@/api/routes/account/billing/orders/types';
 import { Order } from '@definitions/account/billing';
-import { faClockRotateLeft, faReceipt, faServer, faWallet } from '@fortawesome/free-solid-svg-icons';
 import StatTile from '@/elements/billing/StatTile';
 import Money from '@/elements/billing/Money';
 import InvoiceIcon from './InvoiceIcon';
 import { Link } from 'react-router-dom';
 import { StatusBadge, TypeLabel } from '@/elements/billing/badges';
+import { ClockIcon, DocumentCurrencyDollarIcon, ServerIcon, WalletIcon } from '@heroicons/react/24/outline';
 
 function OrderTable({ server_id }: { server_id?: number }) {
     const { data: orders, error } = useGetOrders();
@@ -168,25 +168,21 @@ function BillingStats() {
     return (
         <div className={'grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8'}>
             <StatTile
-                icon={faServer}
+                icon={ServerIcon}
                 label={'Active Services'}
                 value={orders === undefined ? '...' : activeServerIds.size}
             />
             <StatTile
-                icon={faWallet}
+                icon={WalletIcon}
                 label={'Monthly Recurring'}
                 value={orders === undefined ? '...' : <Money value={monthlyRecurring} />}
             />
             <StatTile
-                icon={faReceipt}
+                icon={DocumentCurrencyDollarIcon}
                 label={'Lifetime Spend'}
                 value={orders === undefined ? '...' : <Money value={lifetimeSpend} />}
             />
-            <StatTile
-                icon={faClockRotateLeft}
-                label={'Pending Orders'}
-                value={orders === undefined ? '...' : pending}
-            />
+            <StatTile icon={ClockIcon} label={'Pending Orders'} value={orders === undefined ? '...' : pending} />
         </div>
     );
 }

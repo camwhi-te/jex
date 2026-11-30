@@ -3,8 +3,7 @@ import type { FormikHelpers } from 'formik';
 import { Form, Formik } from 'formik';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { object, string, number } from 'yup';
-import { faBell, faMicrochip, faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
-import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon, BellIcon, CpuChipIcon, PuzzlePieceIcon } from '@heroicons/react/24/outline';
 import Field, { FieldRow } from '@/elements/Field';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import AdminBox from '@/elements/AdminBox';
@@ -161,7 +160,7 @@ export default ({ product }: { product?: Product }) => {
                         <Form>
                             <div className={'grid grid-cols-1 gap-4 lg:grid-cols-2'}>
                                 <div className={'flex flex-col gap-4'}>
-                                    <AdminBox title={'Details'} icon={faPuzzlePiece}>
+                                    <AdminBox title={'Details'} icon={PuzzlePieceIcon}>
                                         <FieldRow>
                                             <Field
                                                 id={'name'}
@@ -186,7 +185,7 @@ export default ({ product }: { product?: Product }) => {
                                             />
                                         </FieldRow>
                                     </AdminBox>
-                                    <AdminBox title={'Pricing'} icon={faBell}>
+                                    <AdminBox title={'Pricing'} icon={BellIcon}>
                                         <FieldRow>
                                             <Field
                                                 id={'price'}
@@ -239,7 +238,7 @@ export default ({ product }: { product?: Product }) => {
                                     </AdminBox>
                                 </div>
                                 <div className={'flex flex-col gap-4'}>
-                                    <AdminBox title={'Resources'} icon={faMicrochip}>
+                                    <AdminBox title={'Resources'} icon={CpuChipIcon}>
                                         <div
                                             className={'mb-5 flex flex-wrap gap-2'}
                                             role={'group'}

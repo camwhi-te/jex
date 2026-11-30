@@ -24,8 +24,8 @@ import Label from '@/elements/Label';
 import NestDeleteButton from '@admin/service/nests/NestDeleteButton';
 import NestEggTable from '@admin/service/nests/NestEggTable';
 import type { ApplicationStore } from '@/state';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface ctx {
     nest: Nest | undefined;
@@ -225,7 +225,7 @@ const NestEditContainer = () => {
                 <div css={tw`flex flex-row ml-auto pl-4`}>
                     <Link to={'/admin/nests'} className={'mr-4'}>
                         <Button.Text>
-                            <FontAwesomeIcon icon={faArrowLeft} className={'mr-2'} /> Go Back
+                            <Icon icon={ArrowLeftIcon} className={'mr-2'} /> Go Back
                         </Button.Text>
                     </Link>
                     <ImportEggButton css={tw`mr-4`} />

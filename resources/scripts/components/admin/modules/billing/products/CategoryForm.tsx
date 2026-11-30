@@ -11,11 +11,10 @@ import type { ApplicationStore } from '@/state';
 import AdminBox from '@/elements/AdminBox';
 import { createCategory, updateCategory } from '@/api/routes/admin/billing';
 import { object, string, boolean, number } from 'yup';
-import { faLayerGroup, faShoppingBasket } from '@fortawesome/free-solid-svg-icons';
 import Label from '@/elements/Label';
 import { Dispatch, SetStateAction, useState } from 'react';
 import CategoryNestEggSelect from './CategoryNestEggSelect';
-import { ShoppingCartIcon } from '@heroicons/react/24/outline';
+import { ShoppingCartIcon, Square3Stack3DIcon } from '@heroicons/react/24/outline';
 import CategoryDeleteButton from './CategoryDeleteButton';
 import { Category } from '@definitions/admin';
 import { CategoryValues } from '@/api/routes/admin/billing';
@@ -34,7 +33,7 @@ function InternalForm({ category, visible, setVisible }: Props) {
         <Form>
             <div css={tw`grid grid-cols-1 lg:grid-cols-2 gap-4`}>
                 <div css={tw`w-full flex flex-col mr-0 lg:mr-2`}>
-                    <AdminBox title={'Category Details'} icon={faShoppingBasket} isLoading={isSubmitting}>
+                    <AdminBox title={'Category Details'} icon={ShoppingCartIcon} isLoading={isSubmitting}>
                         <FieldRow>
                             <Field
                                 id={'name'}
@@ -90,7 +89,7 @@ function InternalForm({ category, visible, setVisible }: Props) {
                     </AdminBox>
                 </div>
                 <div css={tw`w-full flex flex-col mr-0 lg:mr-2`}>
-                    <AdminBox title={'Service Configuration'} icon={faLayerGroup} isLoading={isSubmitting}>
+                    <AdminBox title={'Service Configuration'} icon={Square3Stack3DIcon} isLoading={isSubmitting}>
                         <CategoryNestEggSelect />
                     </AdminBox>
                     <div className={'glass'} css={tw`rounded-xl mt-4 py-2 pr-6`}>

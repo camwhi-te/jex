@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { deleteRole } from '@/api/routes/admin/roles';
 import { Button } from '@/elements/button';
 import { ApplicationStore } from '@/state';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
+import { TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     roleId: number;
@@ -55,7 +55,7 @@ export default ({ roleId, onDeleted }: Props) => {
             </Dialog.Confirm>
 
             <Button.Danger type={'button'} size={Button.Sizes.Small} onClick={() => setVisible(true)}>
-                <FontAwesomeIcon icon={faTrash} />
+                <Icon icon={TrashIcon} />
             </Button.Danger>
         </>
     );

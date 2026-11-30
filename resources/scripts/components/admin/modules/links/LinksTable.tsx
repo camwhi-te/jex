@@ -16,9 +16,9 @@ import tw from 'twin.macro';
 import { VisibleDialog } from './LinksContainer';
 import Pill from '@/elements/Pill';
 import { Button } from '@/elements/button';
-import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { colors } from '@/lib/theme';
+import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     setOpen: Dispatch<SetStateAction<VisibleDialog>>;
@@ -112,7 +112,7 @@ const LinksTable = ({ setOpen, setLink }: Props) => {
                                                         setOpen('update');
                                                     }}
                                                 >
-                                                    <FontAwesomeIcon icon={faPencil} className={'text-white'} />
+                                                    <Icon icon={PencilIcon} className={'text-white'} />
                                                 </Button>
                                                 <Button.Danger
                                                     onClick={() => {
@@ -120,7 +120,7 @@ const LinksTable = ({ setOpen, setLink }: Props) => {
                                                         setOpen('delete');
                                                     }}
                                                 >
-                                                    <FontAwesomeIcon icon={faTrash} />
+                                                    <Icon icon={TrashIcon} />
                                                 </Button.Danger>
                                             </td>
                                         </TableRow>

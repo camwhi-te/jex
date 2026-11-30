@@ -4,7 +4,6 @@ import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import { statusToColor } from '@admin/modules/tickets/TicketsContainer';
 import classNames from 'classnames';
 import AdminBox from '@/elements/AdminBox';
-import { faCheckCircle, faGears, faXmarkCircle } from '@fortawesome/free-solid-svg-icons';
 import UserSelect from '@admin/modules/tickets/UserSelect';
 import { Form, Formik } from 'formik';
 import type { FormikHelpers } from 'formik';
@@ -20,8 +19,9 @@ import DeleteTicketDialog from './DeleteTicketDialog';
 import { Alert } from '@/elements/alert';
 import Spinner from '@/elements/Spinner';
 import useStatus from '@/plugins/useStatus';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { TicketStatus, Values, updateTicket, useTicketFromRoute } from '@/api/routes/admin/tickets';
+import { CheckCircleIcon, Cog6ToothIcon, XCircleIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { data: ticket, isLoading } = useTicketFromRoute();
@@ -99,7 +99,7 @@ export default () => {
             >
                 {({ isSubmitting }) => (
                     <Form>
-                        <AdminBox title={'Ticket Options'} icon={faGears} status={boxStatus.status}>
+                        <AdminBox title={'Ticket Options'} icon={Cog6ToothIcon} status={boxStatus.status}>
                             <div className={'grid lg:grid-cols-3 gap-4'}>
                                 <div>
                                     <Label>Update ticket status</Label>
@@ -123,8 +123,8 @@ export default () => {
                                         </div>
                                         {ticket.assigned_to && (
                                             <div>
-                                                <FontAwesomeIcon
-                                                    icon={unassign ? faCheckCircle : faXmarkCircle}
+                                                <Icon
+                                                    icon={unassign ? CheckCircleIcon : XCircleIcon}
                                                     onClick={() => setUnassign(!unassign)}
                                                     className={'mt-10 w-5 text-gray-400'}
                                                 />

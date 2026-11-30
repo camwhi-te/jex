@@ -1,4 +1,3 @@
-import { faCogs } from '@fortawesome/free-solid-svg-icons';
 import { useFormikContext } from 'formik';
 import type { ReactNode } from 'react';
 import tw from 'twin.macro';
@@ -7,13 +6,14 @@ import { useServerFromRoute } from '@/api/routes/admin/servers';
 import AdminBox from '@/elements/AdminBox';
 import OwnerSelect from '@admin/management/servers/OwnerSelect';
 import Field from '@/elements/Field';
+import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 
 export default ({ children }: { children?: ReactNode }) => {
     const { data: server } = useServerFromRoute();
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faCogs} title={'Settings'} isLoading={isSubmitting}>
+        <AdminBox icon={Cog6ToothIcon} title={'Settings'} isLoading={isSubmitting}>
             <div css={tw`grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6`}>
                 <Field
                     id={'name'}

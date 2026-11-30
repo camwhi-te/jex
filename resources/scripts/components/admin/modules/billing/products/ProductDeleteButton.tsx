@@ -4,11 +4,11 @@ import Input from '@/elements/Input';
 import { Button } from '@/elements/button';
 import { Dialog } from '@/elements/dialog';
 import useFlash from '@/plugins/useFlash';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Product } from '@definitions/admin';
+import { TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ product }: { product: Product }) => {
     const navigate = useNavigate();
@@ -50,7 +50,7 @@ export default ({ product }: { product: Product }) => {
                 <Input onChange={e => setName(e.currentTarget.value)} className={'mt-2'} />
             </Dialog.Confirm>
             <Button.Danger className={'mr-4'} type={'button'} onClick={() => setOpen(true)}>
-                <FontAwesomeIcon icon={faTrash} className={'mr-1'} /> Delete
+                <Icon icon={TrashIcon} className={'mr-1'} /> Delete
             </Button.Danger>
         </>
     );

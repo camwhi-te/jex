@@ -1,4 +1,3 @@
-import { faDatabase } from '@fortawesome/free-solid-svg-icons';
 import { Field as FormikField, useFormikContext } from 'formik';
 import tw from 'twin.macro';
 
@@ -8,12 +7,13 @@ import DatabaseSelect from '@admin/management/nodes/DatabaseSelect';
 import Label from '@/elements/Label';
 import Field from '@/elements/Field';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
+import { CircleStackIcon } from '@heroicons/react/24/outline';
 
 export default function NodeSettingsContainer({ node }: { node?: Node }) {
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faDatabase} title={'Settings'} css={tw`w-full relative`}>
+        <AdminBox icon={CircleStackIcon} title={'Settings'} css={tw`w-full relative`}>
             <SpinnerOverlay visible={isSubmitting} />
 
             <div css={tw`mb-6`}>

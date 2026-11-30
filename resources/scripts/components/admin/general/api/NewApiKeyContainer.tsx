@@ -10,7 +10,6 @@ import type { ApplicationStore } from '@/state';
 import type { Values } from '@/api/routes/admin/apiKeys';
 import { createApiKey } from '@/api/routes/admin/apiKeys';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
-import { faCog, faElevator } from '@fortawesome/free-solid-svg-icons';
 import AdminBox from '@/elements/AdminBox';
 import PermissionRow from '@admin/general/api/PermissionRow';
 import { useState } from 'react';
@@ -18,6 +17,7 @@ import { Dialog } from '@/elements/dialog';
 import CopyOnClick from '@/elements/CopyOnClick';
 import { Link } from 'react-router-dom';
 import { XMarkIcon } from '@heroicons/react/20/solid';
+import { Cog6ToothIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 
 const initialValues: Values = {
     memo: 'Your API Key',
@@ -98,7 +98,7 @@ export default () => {
                     <Form>
                         <div css={tw`flex flex-col lg:flex-row`}>
                             <div css={tw`w-full lg:w-1/2 flex flex-col mr-0 lg:mr-2`}>
-                                <AdminBox icon={faCog} title={'Settings'} css={tw`w-full relative`}>
+                                <AdminBox icon={Cog6ToothIcon} title={'Settings'} css={tw`w-full relative`}>
                                     <SpinnerOverlay visible={isSubmitting} />
 
                                     <div css={tw`mb-6`}>
@@ -119,7 +119,11 @@ export default () => {
 
                             <div css={tw`w-full lg:w-1/2 flex flex-col ml-0 lg:ml-2 mt-4 lg:mt-0`}>
                                 <div css={tw`flex w-full`}>
-                                    <AdminBox icon={faElevator} title={'Access Permissions'} css={tw`w-full relative`}>
+                                    <AdminBox
+                                        icon={ShieldCheckIcon}
+                                        title={'Access Permissions'}
+                                        css={tw`w-full relative`}
+                                    >
                                         <SpinnerOverlay visible={isSubmitting} />
                                         <PermissionRow name={'Allocations'} id={'r_allocations'} />
                                         <PermissionRow name={'Database Hosts'} id={'r_database_hosts'} />

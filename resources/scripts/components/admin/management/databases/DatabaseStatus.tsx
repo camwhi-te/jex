@@ -1,9 +1,9 @@
 import useFlash from '@/plugins/useFlash';
 import { useState, useEffect } from 'react';
 import Spinner from '@/elements/Spinner';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExclamationTriangle, faHeart } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
+import { ExclamationTriangleIcon, HeartIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ database, className }: { database: string; className?: string }) => {
     const { clearFlashes } = useFlash();
@@ -24,8 +24,8 @@ export default ({ database, className }: { database: string; className?: string 
     if (loading) return <Spinner size={'small'} />;
 
     return (
-        <FontAwesomeIcon
-            icon={error ? faExclamationTriangle : faHeart}
+        <Icon
+            icon={error ? ExclamationTriangleIcon : HeartIcon}
             className={classNames(className, status ? 'text-green-400' : 'text-red-400', 'animate-pulse text-lg')}
         />
     );

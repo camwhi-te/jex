@@ -15,8 +15,8 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { ApplicationStore } from '@/state';
 import { UserRole } from '@definitions/admin';
 import { useNavigate, useParams } from 'react-router-dom';
-import { faPencil } from '@fortawesome/free-solid-svg-icons';
 import PermissionsTable from './PermissionsTable';
+import { PencilIcon } from '@heroicons/react/24/outline';
 
 interface ctx {
     role: UserRole | undefined;
@@ -79,7 +79,7 @@ const EditInformationContainer = () => {
         >
             {({ isSubmitting, isValid }) => (
                 <React.Fragment>
-                    <AdminBox title={'Edit Role'} css={tw`relative mb-6`} icon={faPencil}>
+                    <AdminBox title={'Edit Role'} css={tw`relative mb-6`} icon={PencilIcon}>
                         <SpinnerOverlay visible={isSubmitting} />
 
                         <Form css={tw`mb-0`}>

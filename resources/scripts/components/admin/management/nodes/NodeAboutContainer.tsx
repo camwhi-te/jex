@@ -7,25 +7,23 @@ import AdminBox from '@/elements/AdminBox';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { Context } from '@admin/management/nodes/NodeRouter';
 import { Alert } from '@/elements/alert';
-import {
-    faBarChart,
-    faChartBar,
-    faExclamationTriangle,
-    faHdd,
-    faMemory,
-    faMicrochip,
-    faQuestionCircle,
-    faServer,
-    faShuffle,
-    IconDefinition,
-} from '@fortawesome/free-solid-svg-icons';
 import useFlash from '@/plugins/useFlash';
 import Label from '@/elements/Label';
 import Input from '@/elements/Input';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import { getNodeUtilization, NodeUtilization } from '@/api/routes/admin/nodes';
 import { colors } from '@/lib/theme';
+import {
+    ChartBarIcon,
+    ExclamationTriangleIcon,
+    ServerStackIcon,
+    RectangleStackIcon,
+    CpuChipIcon,
+    QuestionMarkCircleIcon,
+    ServerIcon,
+    ArrowsRightLeftIcon,
+} from '@heroicons/react/24/outline';
+import Icon, { type IconType } from '@/elements/Icon';
 
 const Code = ({ className, children }: { className?: string; children: ReactNode }) => {
     return (
@@ -35,23 +33,13 @@ const Code = ({ className, children }: { className?: string; children: ReactNode
     );
 };
 
-const ResourceBox = ({
-    icon,
-    title,
-    usage,
-    large,
-}: {
-    icon: IconDefinition;
-    title: string;
-    usage: any;
-    large?: boolean;
-}) => (
+const ResourceBox = ({ icon, title, usage, large }: { icon: IconType; title: string; usage: any; large?: boolean }) => (
     <div className={large ? 'col-span-2' : 'col-span-1'}>
         <div className={'bg-black/50 rounded-lg shadow-xl text-left'}>
             <div className={'grid grid-cols-3 gap-4 w-full p-4'}>
                 <div className={'w-12 h-12 rounded-xl bg-black grid m-auto'}>
                     <div className={'m-auto'}>
-                        <FontAwesomeIcon icon={icon} className={'text-xl'} />
+                        <Icon icon={icon} className={'text-xl'} />
                     </div>
                 </div>
                 <div className={'col-span-2 my-auto'}>
@@ -68,9 +56,7 @@ const AllocatedBox = ({ title, percent }: { title: string; percent?: number }) =
         <div className={'w-full grid grid-cols-[1fr_auto]'}>
             <Label>{title}</Label>
             <Label>
-                {(percent ?? 0) > 80 && (
-                    <FontAwesomeIcon icon={faExclamationTriangle} className={'text-yellow-500/50 mr-1'} />
-                )}
+                {(percent ?? 0) > 80 && <Icon icon={ExclamationTriangleIcon} className={'text-yellow-500/50 mr-1'} />}
                 {percent}%
             </Label>
 
@@ -118,7 +104,7 @@ export default () => {
 
     if (loading) {
         return (
-            <AdminBox title={'Node Information'} icon={faServer} css={tw`relative`}>
+            <AdminBox title={'Node Information'} icon={ServerIcon} css={tw`relative`}>
                 <SpinnerOverlay visible={loading} />
             </AdminBox>
         );
@@ -132,7 +118,7 @@ export default () => {
                 </Alert>
             ) : (
                 <>
-                    <AdminBox title={'System Information'} icon={faServer}>
+                    <AdminBox title={'System Information'} icon={ServerIcon}>
                         <table>
                             <tbody>
                                 <tr>
@@ -172,8 +158,8 @@ export default () => {
                                                     : 'This node is running Pterodactyl Wings. Consider moving to JexpanelSuperDaemon for more features.'
                                             }
                                         >
-                                            <FontAwesomeIcon
-                                                icon={faQuestionCircle}
+                                            <Icon
+                                                icon={QuestionMarkCircleIcon}
                                                 size={'sm'}
                                                 className={'my-auto text-gray-300 ml-2'}
                                             />
@@ -183,7 +169,7 @@ export default () => {
                             </tbody>
                         </table>
                     </AdminBox>
-                    <AdminBox icon={faMicrochip} title={'Resources'} css={tw`w-full relative`}>
+                    <AdminBox icon={CpuChipIcon} title={'Resources'} css={tw`w-full relative`}>
                         <div css={tw`md:w-full md:flex md:flex-row mb-6`}>
                             <div css={tw`md:w-full md:flex md:flex-col md:mr-4 mb-6 md:mb-0`}>
                                 <Label>Memory Limit</Label>
@@ -205,7 +191,7 @@ export default () => {
                             </div>
                         </div>
                     </AdminBox>
-                    <AdminBox icon={faChartBar} title={'Allocation Information'} css={tw`w-full relative`}>
+                    <AdminBox icon={ChartBarIcon} title={'Allocation Information'} css={tw`w-full relative`}>
                         <div className={'grid space-y-6'}>
                             <AllocatedBox title={'Memory allocated to servers'} percent={node.memoryUsedPercent} />
                             <AllocatedBox title={'Disk allocated to servers'} percent={node.diskUsedPercent} />
@@ -213,16 +199,16 @@ export default () => {
                         </div>
                     </AdminBox>
                     {utilization && (
-                        <AdminBox icon={faBarChart} title={'Resource Utilization'} css={tw`w-full relative`}>
+                        <AdminBox icon={ChartBarIcon} title={'Resource Utilization'} css={tw`w-full relative`}>
                             <div className={'grid lg:grid-cols-3 gap-6'}>
                                 <ResourceBox
-                                    icon={faMicrochip}
+                                    icon={CpuChipIcon}
                                     title={'CPU usage'}
                                     usage={`${utilization.cpu.toFixed(2)}%`}
                                 />
                                 <ResourceBox
                                     large
-                                    icon={faMemory}
+                                    icon={RectangleStackIcon}
                                     title={'RAM utilization'}
                                     usage={`${(utilization.memory.used / 1024 / 1024 / 1024).toFixed(1)} GB of ${(
                                         utilization.memory.total /
@@ -233,7 +219,7 @@ export default () => {
                                 />
                                 <ResourceBox
                                     large
-                                    icon={faHdd}
+                                    icon={ServerStackIcon}
                                     title={'Disk utilization'}
                                     usage={`${(utilization.disk.used / 1024 / 1024 / 1024).toFixed(1)} GB of ${(
                                         utilization.disk.total /
@@ -243,7 +229,7 @@ export default () => {
                                     ).toFixed(1)} GB`}
                                 />
                                 <ResourceBox
-                                    icon={faShuffle}
+                                    icon={ArrowsRightLeftIcon}
                                     title={'Swap usage'}
                                     usage={`${(utilization.swap.used / 1024 / 1024 / 1024).toFixed(1)} GB`}
                                 />

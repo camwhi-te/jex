@@ -1,8 +1,8 @@
 import { useStoreState } from '@/state/hooks';
 import Box from '@/components/admin/modules/auth/Box';
-import { faDoorOpen, faShieldHalved } from '@fortawesome/free-solid-svg-icons';
 import FlashMessageRender from '@/elements/FlashMessageRender';
-import { faDiscord, faGoogle } from '@fortawesome/free-brands-svg-icons';
+import { ArrowRightEndOnRectangleIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
+import { DiscordIcon, GoogleIcon } from '@/elements/CustomIcons';
 
 export default () => {
     const modules = useStoreState(state => state.everest.data!.auth.modules);
@@ -19,7 +19,7 @@ export default () => {
         <>
             <FlashMessageRender byKey={'auth:modules'} />
             <Box
-                icon={faDoorOpen}
+                icon={ArrowRightEndOnRectangleIcon}
                 name={'onboarding'}
                 title={'Onboarding'}
                 disabled={modules.onboarding.enabled}
@@ -32,21 +32,21 @@ export default () => {
             />
             <Box
                 name={'jguard'}
-                icon={faShieldHalved}
+                icon={ShieldCheckIcon}
                 title={'jGuard'}
                 disabled={modules.jguard.enabled}
                 description={'Detects alt account signups and adds an optional access delay for new users.'}
             />
             <Box
                 name={'discord'}
-                icon={faDiscord}
+                icon={DiscordIcon}
                 title={'Discord SSO'}
                 disabled={modules.discord.enabled}
                 description={'This module allows users to sign up and login via the Discord Authentication API.'}
             />
             <Box
                 name={'google'}
-                icon={faGoogle}
+                icon={GoogleIcon}
                 title={'Google SSO'}
                 disabled={modules.google.enabled}
                 description={'This module allows users to sign up and login via the Google Auth API.'}

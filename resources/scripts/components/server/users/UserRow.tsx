@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { type Subuser } from '@definitions/server';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPencilAlt, faUnlockAlt, faUserLock } from '@fortawesome/free-solid-svg-icons';
 import RemoveSubuserButton from '@server/users/RemoveSubuserButton';
 import EditSubuserModal from '@server/users/EditSubuserModal';
 import Can from '@/elements/Can';
@@ -9,6 +7,8 @@ import { useStoreState } from 'easy-peasy';
 import tw from 'twin.macro';
 import GreyRowBox from '@/elements/GreyRowBox';
 import Avatar from '@/elements/Avatar';
+import { PencilIcon, LockOpenIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     subuser: Subuser;
@@ -31,8 +31,8 @@ export default ({ subuser }: Props) => {
             <div css={tw`ml-4`}>
                 <p css={tw`font-medium text-center`}>
                     &nbsp;
-                    <FontAwesomeIcon
-                        icon={subuser.twoFactorEnabled ? faUserLock : faUnlockAlt}
+                    <Icon
+                        icon={subuser.twoFactorEnabled ? LockClosedIcon : LockOpenIcon}
                         fixedWidth
                         css={!subuser.twoFactorEnabled ? tw`text-red-400` : undefined}
                     />
@@ -55,7 +55,7 @@ export default ({ subuser }: Props) => {
                             css={tw`block text-sm p-1 md:p-2 text-neutral-500 hover:text-neutral-100 transition-colors duration-150 mx-4`}
                             onClick={() => setVisible(true)}
                         >
-                            <FontAwesomeIcon icon={faPencilAlt} />
+                            <Icon icon={PencilIcon} />
                         </button>
                     </Can>
                     <Can action={'user.delete'}>

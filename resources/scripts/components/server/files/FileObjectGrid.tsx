@@ -1,5 +1,3 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFileAlt, faFileArchive, faFileImport, faFolder } from '@fortawesome/free-solid-svg-icons';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 import isEqual from 'react-fast-compare';
@@ -16,6 +14,8 @@ import styles from './style.module.css';
 import classNames from 'classnames';
 import { encodePathSegments } from '@/lib/helpers';
 import { colors } from '@/lib/theme';
+import { DocumentTextIcon, ArchiveBoxIcon, LinkIcon, FolderIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 function Clickable({ file, children }: { file: FileObject; children: ReactNode }) {
     const [canRead] = usePermissions(['file.read']);
@@ -52,12 +52,12 @@ function FileObjectRow({ file }: { file: FileObject }) {
             <MemoizedClickable file={file}>
                 <div css={tw`w-full flex justify-center mx-4 mt-8`} style={{ color: colors.primary }}>
                     {file.isFile ? (
-                        <FontAwesomeIcon
+                        <Icon
                             size={'3x'}
-                            icon={file.isSymlink ? faFileImport : file.isArchiveType() ? faFileArchive : faFileAlt}
+                            icon={file.isSymlink ? LinkIcon : file.isArchiveType() ? ArchiveBoxIcon : DocumentTextIcon}
                         />
                     ) : (
-                        <FontAwesomeIcon size={'3x'} icon={faFolder} />
+                        <Icon size={'3x'} icon={FolderIcon} />
                     )}
                 </div>
             </MemoizedClickable>

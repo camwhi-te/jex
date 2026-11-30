@@ -18,14 +18,14 @@ import NotFoundSvg from '@/assets/images/not_found.svg';
 import DashboardAlert from '@account/DashboardAlert';
 import ServerSvg from '@/assets/images/themed/ServerSvg';
 import { Button } from '@/elements/button';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleArrowRight, faList } from '@fortawesome/free-solid-svg-icons';
 import { getServerGroups } from '@/api/routes/server/groups';
 import { type ServerGroup } from '@definitions/server';
 import ServerGroupDialog, { VisibleDialog } from '@account/groups/ServerGroupDialog';
 import ActivityLogContainer from './activity/ActivityLogContainer';
 import classNames from 'classnames';
 import { colors } from '@/lib/theme';
+import { ArrowRightCircleIcon, ListBulletIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { search } = useLocation();
@@ -97,7 +97,7 @@ export default () => {
                             className={'mt-1'}
                             onClick={() => setOpen({ open: 'index' })}
                         >
-                            <FontAwesomeIcon icon={faList} />
+                            <Icon icon={ListBulletIcon} />
                         </Button.Text>
                     </h2>
                     {!servers || servers.items.length < 1 ? (
@@ -118,10 +118,7 @@ export default () => {
                                                         <Link to={'/account/billing/order'}>
                                                             <Button className={'w-1/2 text-white font-normal'}>
                                                                 View Options{' '}
-                                                                <FontAwesomeIcon
-                                                                    icon={faCircleArrowRight}
-                                                                    className={'ml-2'}
-                                                                />
+                                                                <Icon icon={ArrowRightCircleIcon} className={'ml-2'} />
                                                             </Button>
                                                         </Link>
                                                     </div>

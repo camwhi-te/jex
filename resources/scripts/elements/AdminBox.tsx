@@ -1,5 +1,3 @@
-import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { ReactNode } from 'react';
 import tw from 'twin.macro';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
@@ -8,9 +6,10 @@ import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/outl
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import { Status } from '@/plugins/useStatus';
 import classNames from 'classnames';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface Props {
-    icon?: IconProp;
+    icon?: IconType;
     isLoading?: boolean;
     title: string | ReactNode;
     className?: string;
@@ -61,7 +60,7 @@ const AdminBox = ({
             >
                 {typeof title === 'string' ? (
                     <p css={tw`font-semibold tracking-wide`}>
-                        {icon && <FontAwesomeIcon icon={icon} css={tw`mr-2 text-neutral-300`} />}
+                        {icon && <Icon icon={icon} css={tw`mr-2 text-neutral-300`} />}
                         {title}
                     </p>
                 ) : (

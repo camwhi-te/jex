@@ -1,12 +1,12 @@
 import Label from '@/elements/Label';
 import Select from '@/elements/Select';
 import AdminBox from '@/elements/AdminBox';
-import { faLock } from '@fortawesome/free-solid-svg-icons';
 import Input from '@/elements/Input';
 import useFlash from '@/plugins/useFlash';
 import { useStoreState } from '@/state/hooks';
 import useStatus from '@/plugins/useStatus';
 import { updateModule } from '@/api/routes/admin/auth';
+import { LockClosedIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { status, setStatus } = useStatus();
@@ -26,7 +26,7 @@ export default () => {
     };
 
     return (
-        <AdminBox title={'Security Module'} icon={faLock} byKey={'auth:security'} status={status}>
+        <AdminBox title={'Security Module'} icon={LockClosedIcon} byKey={'auth:security'} status={status}>
             <div>
                 <Label>Force Two-Factor Authentication</Label>
                 <Select

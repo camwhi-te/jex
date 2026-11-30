@@ -6,11 +6,10 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ServerPresetDialog from '@admin/management/servers/presets/ServerPresetDialog';
 import AdminBox from '@/elements/AdminBox';
-import { faChartBar, faCube, faPencilSquare } from '@fortawesome/free-solid-svg-icons';
 import Input from '@/elements/Input';
 import Label from '@/elements/Label';
 import { Button } from '@/elements/button';
-import { ChevronLeftIcon } from '@heroicons/react/24/outline';
+import { ChevronLeftIcon, ChartBarIcon, CubeIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
 import DeleteServerPresetDialog from './DeleteServerPresetDialog';
 
 export default () => {
@@ -47,7 +46,7 @@ export default () => {
                 </div>
             </div>
             <div className={'grid lg:grid-cols-2 gap-8'}>
-                <AdminBox title={'Basic Information'} icon={faPencilSquare} className={'col-span-2'}>
+                <AdminBox title={'Basic Information'} icon={PencilSquareIcon} className={'col-span-2'}>
                     <div className="grid lg:grid-cols-3 gap-4">
                         <div>
                             <Label>Preset Name</Label>
@@ -63,7 +62,7 @@ export default () => {
                         </div>
                     </div>
                 </AdminBox>
-                <AdminBox title={'Assignment Details'} icon={faCube}>
+                <AdminBox title={'Assignment Details'} icon={CubeIcon}>
                     <div className="grid lg:grid-cols-2 gap-4">
                         <div>
                             <Label>Nest ID</Label>
@@ -75,7 +74,7 @@ export default () => {
                         </div>
                     </div>
                 </AdminBox>
-                <AdminBox title={'Resource Limits'} icon={faChartBar}>
+                <AdminBox title={'Resource Limits'} icon={ChartBarIcon}>
                     <div className="grid lg:grid-cols-3 gap-4">
                         <div>
                             <Label>CPU Limit (%)</Label>

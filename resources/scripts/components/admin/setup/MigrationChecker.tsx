@@ -1,9 +1,9 @@
 import Spinner from '@/elements/Spinner';
 import AdminBox from '@/elements/AdminBox';
 import { useEffect, useState } from 'react';
-import { faLayerGroup, faPuzzlePiece, faServer, faUser } from '@fortawesome/free-solid-svg-icons';
 import { ExistingData, getExistingData } from '@/api/setup';
 import { Alert } from '@/elements/alert';
+import { Square3Stack3DIcon, PuzzlePieceIcon, ServerIcon, UserIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const [loading, setLoading] = useState<boolean>(false);
@@ -33,19 +33,19 @@ export default () => {
                 </div>
             </div>
             <div className={'grid lg:grid-cols-2 gap-4'}>
-                <AdminBox title={'Users'} icon={faUser}>
+                <AdminBox title={'Users'} icon={UserIcon}>
                     {loading ? <Spinner centered /> : data.users}
                     &nbsp;ready for migration
                 </AdminBox>
-                <AdminBox title={'Nodes'} icon={faLayerGroup}>
+                <AdminBox title={'Nodes'} icon={Square3Stack3DIcon}>
                     {loading ? <Spinner centered /> : data.nodes}
                     &nbsp;ready for migration
                 </AdminBox>
-                <AdminBox title={'Servers'} icon={faServer}>
+                <AdminBox title={'Servers'} icon={ServerIcon}>
                     {loading ? <Spinner centered /> : data.servers}
                     &nbsp;ready for migration
                 </AdminBox>
-                <AdminBox title={'Eggs'} icon={faPuzzlePiece}>
+                <AdminBox title={'Eggs'} icon={PuzzlePieceIcon}>
                     {loading ? <Spinner centered /> : data.eggs}
                     &nbsp;ready for migration
                 </AdminBox>

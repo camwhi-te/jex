@@ -1,12 +1,12 @@
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
-import { faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import { useServerFromRoute } from '@/api/routes/admin/servers';
 import useFlash from '@/plugins/useFlash';
 import { suspendServerEntry as suspendServer } from '@/api/routes/admin/servers';
+import { EyeSlashIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { data: server } = useServerFromRoute();
@@ -46,7 +46,7 @@ export default () => {
                 Are you sure you wish to suspend this server? It will become instantly inaccessible to the owner.
             </Dialog.Confirm>
             <div css={tw`h-auto flex flex-col`}>
-                <AdminBox icon={faEyeSlash} title={'Suspend Server'} css={tw`relative w-full`}>
+                <AdminBox icon={EyeSlashIcon} title={'Suspend Server'} css={tw`relative w-full`}>
                     <Button.Warn size={Button.Sizes.Large} css={tw`w-full`} onClick={() => setVisible(true)}>
                         Suspend Server
                     </Button.Warn>

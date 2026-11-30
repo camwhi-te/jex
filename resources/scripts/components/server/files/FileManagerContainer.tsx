@@ -23,8 +23,6 @@ import { FileActionCheckbox } from '@server/files/SelectFileCheckbox';
 import style from './style.module.css';
 import FadeTransition from '@/elements/transitions/FadeTransition';
 import { usePersistedState } from '@/plugins/usePersistedState';
-import { faBorderAll, faFolderPlus, faList } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import FileObjectList from './FileObjectList';
 import CopyOnClick from '@/elements/CopyOnClick';
 import Input from '@/elements/Input';
@@ -36,6 +34,8 @@ import { hashToPath } from '@/lib/helpers';
 import FileSortControls from '@server/files/FileSortControls';
 import type { SortField, SortDirection } from '@/state/server/files';
 import { colors } from '@/lib/theme';
+import { TableCellsIcon, FolderPlusIcon, ListBulletIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 const sortFiles = (files: FileObject[], sortField: SortField, sortDirection: SortDirection): FileObject[] => {
     const sorted = [...files].sort((a, b) => {
@@ -179,7 +179,7 @@ export default () => {
                                 <Button>New File</Button>
                             </NavLink>
                             <Button onClick={() => setGridView(!gridView)}>
-                                <FontAwesomeIcon icon={gridView ? faList : faBorderAll} fixedWidth />
+                                <Icon icon={gridView ? ListBulletIcon : TableCellsIcon} fixedWidth />
                             </Button>
                         </div>
                     </Can>
@@ -245,7 +245,7 @@ export default () => {
                     )}
                 </div>
                 <Can action={'file.sftp'}>
-                    <TitledGreyBox title={'SFTP Details'} icon={faFolderPlus} css={tw`xl:mt-0 mt-6 h-auto`}>
+                    <TitledGreyBox title={'SFTP Details'} icon={FolderPlusIcon} css={tw`xl:mt-0 mt-6 h-auto`}>
                         <div>
                             <Label>Server Address</Label>
                             <CopyOnClick text={`sftp://${ip(sftp.ip)}:${sftp.port}`}>

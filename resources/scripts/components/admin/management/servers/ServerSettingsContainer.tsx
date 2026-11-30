@@ -14,13 +14,13 @@ import NetworkingBox from '@admin/management/servers/settings/NetworkingBox';
 import ServerResourceBox from '@admin/management/servers/settings/ServerResourceBox';
 import { Button } from '@/elements/button';
 import TitledGreyBox from '@/elements/TitledGreyBox';
-import { faLayerGroup } from '@fortawesome/free-solid-svg-icons';
 import { useEffect, useState } from 'react';
 import { getNodeEntry as getNode } from '@/api/routes/admin/nodes';
 import type { NodeEntry as Node } from '@definitions/admin';
 import Spinner from '@/elements/Spinner';
 import NodeStatus from '@admin/management/nodes/NodeStatus';
 import { NavLink } from 'react-router-dom';
+import { Square3Stack3DIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const [node, setNode] = useState<Node | undefined>();
@@ -90,7 +90,7 @@ export default () => {
 
                         <div css={tw`flex flex-col`}>
                             <ServerResourceBox />
-                            <TitledGreyBox title={'Node Information'} icon={faLayerGroup} className={'mt-6'}>
+                            <TitledGreyBox title={'Node Information'} icon={Square3Stack3DIcon} className={'mt-6'}>
                                 {!node ? (
                                     <Spinner size={'large'} centered />
                                 ) : (

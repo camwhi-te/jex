@@ -1,15 +1,14 @@
 import AdminBox from '@/elements/AdminBox';
 import ToggleFeatureButton from '@admin/modules/ai/ToggleFeatureButton';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import Input from '@/elements/Input';
-import { SparklesIcon, XCircleIcon } from '@heroicons/react/24/outline';
+import { SparklesIcon, XCircleIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { KeyboardEvent as ReactKeyboardEvent, useState } from 'react';
 import { handleQuery } from '@/api/routes/admin/ai';
 import { useFlashKey } from '@/plugins/useFlash';
 import Spinner from '@/elements/Spinner';
 import { Alert } from '@/elements/alert';
 import { colors } from '@/lib/theme';
+import Icon from '@/elements/Icon';
 
 interface Props {
     primary: string;
@@ -85,7 +84,7 @@ export default () => {
                     </div>
                 </div>
                 <div className={'w-full bg-black/20 rounded-b px-4 py-2 inline-flex'}>
-                    <FontAwesomeIcon icon={faChevronRight} className={'my-auto mr-4'} />
+                    <Icon icon={ChevronRightIcon} className={'my-auto mr-4'} />
                     <Input className={'font-mono'} placeholder={'Ask JexpanelAI a question'} onKeyDown={submit} />
                 </div>
             </div>

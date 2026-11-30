@@ -1,12 +1,12 @@
 import Input from '@/elements/Input';
 import { useStoreState } from '@/state/hooks';
 import { Dialog } from '@/elements/dialog';
-import { faExclamationTriangle, faCheckCircle, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import { useEffect, useState } from 'react';
 import { Button } from '@/elements/button';
 import { updateSettings } from '@/api/routes/admin/billing';
+import { ExclamationTriangleIcon, CheckCircleIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface StripeKeys {
     secret?: string;
@@ -35,7 +35,7 @@ export default ({ extOpen }: { extOpen?: boolean }) => {
         <Dialog open={open} onClose={() => setOpen(false)} title={'Configure Stripe API'}>
             <div className={'p-3 bg-black/50 rounded-lg mb-4'}>
                 <p className={'text-gray-200 font-semibold'}>
-                    <FontAwesomeIcon icon={faInfoCircle} className={'text-blue-400 mr-2'} />
+                    <Icon icon={InformationCircleIcon} className={'text-blue-400 mr-2'} />
                     Still setting up?
                 </p>
                 <p className={'text-gray-400 text-sm'}>
@@ -61,13 +61,10 @@ export default ({ extOpen }: { extOpen?: boolean }) => {
                 />
                 {!data?.secret || data.secret.length < 100 || data.secret.length > 120 ? (
                     <Tooltip placement={'right'} content={'You must enter a valid Stripe secret key to continue.'}>
-                        <FontAwesomeIcon
-                            icon={faExclamationTriangle}
-                            className={'absolute top-1/3 right-4 text-yellow-500'}
-                        />
+                        <Icon icon={ExclamationTriangleIcon} className={'absolute top-1/3 right-4 text-yellow-500'} />
                     </Tooltip>
                 ) : (
-                    <FontAwesomeIcon icon={faCheckCircle} className={'absolute top-1/3 right-4 text-green-500'} />
+                    <Icon icon={CheckCircleIcon} className={'absolute top-1/3 right-4 text-green-500'} />
                 )}
             </div>
             <div className={'w-full text-right mt-4'}>

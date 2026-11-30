@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import tw from 'twin.macro';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFingerprint } from '@fortawesome/free-solid-svg-icons';
 
 import ContentBox from '@/elements/ContentBox';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
@@ -10,6 +8,8 @@ import { usePasskeys } from '@/api/routes/account/passkeys';
 import { useFlashKey } from '@/plugins/useFlash';
 import CreatePasskeyForm from '@account/passkeys/CreatePasskeyForm';
 import DeletePasskeyButton from '@account/passkeys/DeletePasskeyButton';
+import { FingerPrintIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { clearAndAddHttpError } = useFlashKey('account');
@@ -37,7 +37,7 @@ export default () => {
                             key={passkey.uuid}
                             css={[tw`bg-black/50 flex space-x-4 items-center`, index > 0 && tw`mt-2`]}
                         >
-                            <FontAwesomeIcon icon={faFingerprint} css={tw`text-neutral-300`} />
+                            <Icon icon={FingerPrintIcon} css={tw`text-neutral-300`} />
                             <div css={tw`flex-1`}>
                                 <p css={tw`text-lg font-bold break-words`}>{passkey.name}</p>
                                 <p css={tw`text-xs mt-1 text-gray-400 uppercase`}>

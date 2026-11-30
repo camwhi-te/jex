@@ -1,13 +1,13 @@
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWrench, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import { reinstallServerEntry as reinstallServer } from '@/api/routes/admin/servers';
 import { useServerFromRoute } from '@/api/routes/admin/servers';
 import useFlash from '@/plugins/useFlash';
+import { WrenchIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { data: server } = useServerFromRoute();
@@ -48,14 +48,14 @@ export default () => {
                 corrupted by the install process.
             </Dialog.Confirm>
             <div css={tw`h-auto flex flex-col`}>
-                <AdminBox icon={faWrench} title={'Reinstall Server'} css={tw`relative w-full`}>
+                <AdminBox icon={WrenchIcon} title={'Reinstall Server'} css={tw`relative w-full`}>
                     <Button.Danger size={Button.Sizes.Large} css={tw`w-full`} onClick={() => setVisible(true)}>
                         Reinstall Server
                     </Button.Danger>
                     <p css={tw`text-xs text-neutral-400 mt-2`}>
                         This will reinstall the server with the assigned service scripts.
                         <br />
-                        <FontAwesomeIcon icon={faExclamationTriangle} className={'mr-1 text-red-500'} />
+                        <Icon icon={ExclamationTriangleIcon} className={'mr-1 text-red-500'} />
                         This could overwrite server data.
                     </p>
                 </AdminBox>

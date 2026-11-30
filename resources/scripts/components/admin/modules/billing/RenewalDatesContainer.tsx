@@ -2,12 +2,12 @@ import { useState } from 'react';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
 import { useStoreActions, useStoreState } from '@/state/hooks';
-import { faCalendar, faClock } from '@fortawesome/free-solid-svg-icons';
 import Label from '@/elements/Label';
 import Input from '@/elements/Input';
 import { updateSettings } from '@/api/routes/admin/billing';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import useFlash from '@/plugins/useFlash';
+import { CalendarIcon, ClockIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const [loading, setLoading] = useState(false);
@@ -60,7 +60,7 @@ export default () => {
             <FlashMessageRender byKey={'admin:billing'} className={'mb-4'} />
 
             <div className={'grid lg:grid-cols-2 gap-4'}>
-                <AdminBox title={'Renewal Days Addition'} icon={faCalendar}>
+                <AdminBox title={'Renewal Days Addition'} icon={CalendarIcon}>
                     <p className={'text-gray-400 mb-4'}>
                         Number of days that should be added to a billable server when a renewal is processed, by default
                         30 days.
@@ -81,7 +81,7 @@ export default () => {
                     </div>
                 </AdminBox>
 
-                <AdminBox title={'Deletion Threshold'} icon={faClock}>
+                <AdminBox title={'Deletion Threshold'} icon={ClockIcon}>
                     <p className={'text-gray-400 mb-4'}>
                         Number of days after expiration before a billable server is automatically deleted.
                     </p>

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Button } from '@/elements/button';
-import { faUpload } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Dialog } from '@/elements/dialog';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import useFlash from '@/plugins/useFlash';
 import Switch from '@/elements/Switch';
 import { Alert } from '@/elements/alert';
 import { importBillingConfiguration } from '@/api/routes/admin/billing';
+import { ArrowUpTrayIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const [open, setOpen] = useState<boolean>(false);
@@ -101,7 +101,7 @@ export default () => {
                 )}
             </Dialog.Confirm>
             <Button onClick={() => setOpen(true)} className={'ml-2'}>
-                <FontAwesomeIcon icon={faUpload} className={'mr-1'} /> Import
+                <Icon icon={ArrowUpTrayIcon} className={'mr-1'} /> Import
             </Button>
         </>
     );

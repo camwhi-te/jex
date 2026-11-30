@@ -13,11 +13,11 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { Button } from '@/elements/button';
 import Field, { FieldRow } from '@/elements/Field';
 import { UserRole } from '@definitions/admin';
-import { faIdBadge, faToggleOn } from '@fortawesome/free-solid-svg-icons';
 import RoleSelect from './RoleSelect';
 import { useEffect, useState } from 'react';
 import { getRole } from '@/api/routes/admin/roles';
 import { Alert } from '@/elements/alert';
+import { IdentificationIcon, AdjustmentsHorizontalIcon } from '@heroicons/react/24/outline';
 
 export interface Params {
     title: string;
@@ -67,7 +67,7 @@ export default function UserForm({ title, initialValues, children, onSubmit, uui
         >
             {({ isSubmitting, isValid }) => (
                 <Form>
-                    <AdminBox title={title} css={tw`relative`} icon={faIdBadge}>
+                    <AdminBox title={title} css={tw`relative`} icon={IdentificationIcon}>
                         <SpinnerOverlay visible={isSubmitting} />
                         <FieldRow>
                             {uuid && (
@@ -117,7 +117,7 @@ export default function UserForm({ title, initialValues, children, onSubmit, uui
                             />
                         </FieldRow>
                     </AdminBox>
-                    <AdminBox title={'Permission Control'} css={tw`relative mt-6`} icon={faToggleOn}>
+                    <AdminBox title={'Permission Control'} css={tw`relative mt-6`} icon={AdjustmentsHorizontalIcon}>
                         <SpinnerOverlay visible={isSubmitting} />
                         <div className={'grid lg:grid-cols-2 gap-4'}>
                             <div css={tw`w-full flex flex-row mb-6`}>

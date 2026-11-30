@@ -1,11 +1,10 @@
 import { ReactNode } from 'react';
 import classNames from 'classnames';
-import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { colors, withAlpha } from '@/lib/theme';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface Props {
-    icon: IconDefinition;
+    icon: IconType;
     label: string;
     value: ReactNode;
     caption?: ReactNode;
@@ -21,7 +20,7 @@ export default ({ icon, label, value, caption, className }: Props) => {
                     className={'w-8 h-8 rounded-lg flex items-center justify-center shrink-0'}
                     style={{ backgroundColor: withAlpha('primary', 0.1) }}
                 >
-                    <FontAwesomeIcon icon={icon} className={'w-3.5 h-3.5'} style={{ color: colors.primary }} />
+                    <Icon icon={icon} className={'w-3.5 h-3.5'} style={{ color: colors.primary }} />
                 </div>
             </div>
             <p className={'text-2xl lg:text-3xl font-bold font-header mt-3 text-neutral-100 truncate'}>{value}</p>

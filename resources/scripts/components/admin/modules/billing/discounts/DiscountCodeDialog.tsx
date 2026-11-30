@@ -9,18 +9,18 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import Switch from '@/elements/Switch';
 import { useTypedForm } from '@/plugins/useTypedForm';
 import { useStoreState } from '@/state/hooks';
-import {
-    faClock,
-    faDollar,
-    faFileText,
-    faMoneyBill1Wave,
-    faPercent,
-    faTeletype,
-    faUserPlus,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import { useState } from 'react';
+import {
+    ClockIcon,
+    CurrencyDollarIcon,
+    DocumentTextIcon,
+    BanknotesIcon,
+    PercentBadgeIcon,
+    TagIcon,
+    UserPlusIcon,
+} from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ discountCode }: { discountCode?: DiscountCode }) => {
     const [open, setOpen] = useState<boolean>(false);
@@ -75,7 +75,7 @@ export default ({ discountCode }: { discountCode?: DiscountCode }) => {
                     <div className={'grid lg:grid-cols-2 gap-4'}>
                         <div>
                             <Label>
-                                <FontAwesomeIcon icon={faTeletype} /> Discount Code
+                                <Icon icon={TagIcon} /> Discount Code
                             </Label>
                             <Input
                                 name={'code'}
@@ -90,7 +90,7 @@ export default ({ discountCode }: { discountCode?: DiscountCode }) => {
                         </div>
                         <div>
                             <Label>
-                                <FontAwesomeIcon icon={faClock} /> Expiration Date
+                                <Icon icon={ClockIcon} /> Expiration Date
                             </Label>
                             <Input
                                 type="date"
@@ -108,7 +108,7 @@ export default ({ discountCode }: { discountCode?: DiscountCode }) => {
                     </div>
                     <div>
                         <Label>
-                            <FontAwesomeIcon icon={faFileText} /> Code Description
+                            <Icon icon={DocumentTextIcon} /> Code Description
                         </Label>
                         <Input
                             name={'description'}
@@ -125,7 +125,7 @@ export default ({ discountCode }: { discountCode?: DiscountCode }) => {
                 <div className={'space-y-4'}>
                     <div>
                         <Label>
-                            <FontAwesomeIcon icon={faMoneyBill1Wave} /> Discount Type
+                            <Icon icon={BanknotesIcon} /> Discount Type
                         </Label>
                         <button
                             type="button"
@@ -162,7 +162,8 @@ export default ({ discountCode }: { discountCode?: DiscountCode }) => {
                     <div className={'grid lg:grid-cols-2 gap-4'}>
                         <div>
                             <Label>
-                                <FontAwesomeIcon icon={type === 'percentage' ? faPercent : faDollar} /> Discount Value
+                                <Icon icon={type === 'percentage' ? PercentBadgeIcon : CurrencyDollarIcon} /> Discount
+                                Value
                             </Label>
                             <Input
                                 name={'value'}
@@ -176,7 +177,7 @@ export default ({ discountCode }: { discountCode?: DiscountCode }) => {
                         </div>
                         <div>
                             <Label>
-                                <FontAwesomeIcon icon={faUserPlus} /> Total Uses
+                                <Icon icon={UserPlusIcon} /> Total Uses
                             </Label>
                             <Input
                                 name={'uses'}

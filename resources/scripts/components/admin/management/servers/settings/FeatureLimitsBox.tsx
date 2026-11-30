@@ -1,15 +1,15 @@
-import { faConciergeBell } from '@fortawesome/free-solid-svg-icons';
 import { useFormikContext } from 'formik';
 import tw from 'twin.macro';
 
 import AdminBox from '@/elements/AdminBox';
 import Field from '@/elements/Field';
+import { AdjustmentsVerticalIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faConciergeBell} title={'Feature Limits'} isLoading={isSubmitting}>
+        <AdminBox icon={AdjustmentsVerticalIcon} title={'Feature Limits'} isLoading={isSubmitting}>
             <div css={tw`grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6`}>
                 <Field
                     id={'featureLimits.allocations'}

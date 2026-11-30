@@ -5,13 +5,13 @@ import Field from '@/elements/Field';
 import { Button } from '@/elements/button';
 import { AlertSettings, updateAlertSettings } from '@/api/routes/admin/alerts';
 import { useStoreActions, useStoreState } from '@/state/hooks';
-import { faEye, faList, faPaintBrush } from '@fortawesome/free-solid-svg-icons';
 import useFlash from '@/plugins/useFlash';
 import { useEffect, useState } from 'react';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import Label from '@/elements/Label';
 import Select from '@/elements/Select';
 import { AlertType } from '@/state/everest';
+import { EyeIcon, ListBulletIcon, PaintBrushIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { addFlash, clearFlashes, clearAndAddHttpError } = useFlash();
@@ -60,7 +60,7 @@ export default () => {
             <Form>
                 <FlashMessageRender byKey={'settings:alert'} className={'mb-2'} />
                 <div css={tw`grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-6`}>
-                    <AdminBox title={'Alert Status'} icon={faEye}>
+                    <AdminBox title={'Alert Status'} icon={EyeIcon}>
                         <div>
                             <div className={'inline-flex'}>
                                 <Label className={'mt-1 mr-2'}>Show alert to users?</Label>
@@ -77,7 +77,7 @@ export default () => {
                             </p>
                         </div>
                     </AdminBox>
-                    <AdminBox title={'Alert Type'} icon={faList}>
+                    <AdminBox title={'Alert Type'} icon={ListBulletIcon}>
                         <div>
                             <div>
                                 <Select
@@ -95,7 +95,7 @@ export default () => {
                             </p>
                         </div>
                     </AdminBox>
-                    <AdminBox title={'Alert Content'} icon={faPaintBrush} className={'md:col-span-2'}>
+                    <AdminBox title={'Alert Content'} icon={PaintBrushIcon} className={'md:col-span-2'}>
                         <Field id={'content'} name={'content'} type={'text'} description={''} />
                         <p className={'text-gray-400 text-xs mt-1.5'}>
                             Configure the alert to display content to end users.

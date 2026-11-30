@@ -13,11 +13,12 @@ import classNames from 'classnames';
 import { usePersistedState } from '@/plugins/usePersistedState';
 import { useStoreState } from '@/state/hooks';
 import Pill from '@/elements/Pill';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircle, faDownload, faSpinner } from '@fortawesome/free-solid-svg-icons';
 import EditServerDialog from './EditServerDialog';
 import PageContentBlock from '@/elements/PageContentBlock';
 import { timeUntil } from '../billing/ServerBillingContainer';
+import { CircleIcon } from '@/elements/CustomIcons';
+import { ArrowDownTrayIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export type PowerAction = 'start' | 'stop' | 'restart' | 'kill';
 
@@ -84,20 +85,20 @@ function ServerConsoleContainer() {
                         <Pill>
                             {isInstalling && (
                                 <>
-                                    <FontAwesomeIcon icon={faDownload} className={'my-auto mr-1'} />
+                                    <Icon icon={ArrowDownTrayIcon} className={'my-auto mr-1'} />
                                     Installing
                                 </>
                             )}
                             {isTransferring && (
                                 <>
-                                    <FontAwesomeIcon icon={faSpinner} className={'animate-spin my-auto mr-1'} />
+                                    <Icon icon={ArrowPathIcon} className={'animate-spin my-auto mr-1'} />
                                     Transferring
                                 </>
                             )}
                             {!isInstalling && !isTransferring && (
                                 <>
-                                    <FontAwesomeIcon
-                                        icon={faCircle}
+                                    <Icon
+                                        icon={CircleIcon}
                                         className={classNames('my-auto mr-1 w-2', statusToColor(status))}
                                     />
                                     {status}

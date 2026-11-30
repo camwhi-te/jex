@@ -6,11 +6,18 @@ import Field from '@/elements/Field';
 import { Button } from '@/elements/button';
 import { GeneralSettings, updateGeneralSettings } from '@/api/routes/admin/settings';
 import { useStoreActions, useStoreState } from '@/state/hooks';
-import { faPaintBrush, faPlusCircle, faRecycle, faShapes, faImage, faEye } from '@fortawesome/free-solid-svg-icons';
 import useFlash from '@/plugins/useFlash';
 import { useEffect } from 'react';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import Label from '@/elements/Label';
+import {
+    PaintBrushIcon,
+    PlusCircleIcon,
+    ArrowPathIcon,
+    Squares2X2Icon,
+    PhotoIcon,
+    EyeIcon,
+} from '@heroicons/react/24/outline';
 
 export default () => {
     const { addFlash, clearFlashes, clearAndAddHttpError } = useFlash();
@@ -64,19 +71,19 @@ export default () => {
             <Form>
                 <FlashMessageRender byKey={'settings:general'} className={'mb-2'} />
                 <div css={tw`grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6`}>
-                    <AdminBox title={'Application Name'} icon={faPaintBrush}>
+                    <AdminBox title={'Application Name'} icon={PaintBrushIcon}>
                         <Field id={'name'} name={'name'} type={'text'} description={''} />
                         <p className={'text-gray-400 text-xs mt-1.5'}>
                             Configure the name of this Panel to suit your needs.
                         </p>
                     </AdminBox>
-                    <AdminBox title={'Application Logo'} icon={faImage}>
+                    <AdminBox title={'Application Logo'} icon={PhotoIcon}>
                         <Field id={'logo'} name={'logo'} type={'url'} description={''} />
                         <p className={'text-gray-400 text-xs mt-1.5'}>
                             Configure the logo of this Panel to suit your needs.
                         </p>
                     </AdminBox>
-                    <AdminBox title={'Automatic Updates'} icon={faRecycle}>
+                    <AdminBox title={'Automatic Updates'} icon={ArrowPathIcon}>
                         <div>
                             <div className={'inline-flex'}>
                                 <Label className={'mt-1 mr-2'}>Allow Automatic Updates?</Label>
@@ -93,7 +100,7 @@ export default () => {
                             </p>
                         </div>
                     </AdminBox>
-                    <AdminBox title={'Admin Indicators'} icon={faShapes}>
+                    <AdminBox title={'Admin Indicators'} icon={Squares2X2Icon}>
                         <div>
                             <div className={'inline-flex'}>
                                 <Label className={'mt-1 mr-2'}>Show admin indicators?</Label>
@@ -110,7 +117,7 @@ export default () => {
                             </p>
                         </div>
                     </AdminBox>
-                    <AdminBox title={'Speed Dial'} icon={faPlusCircle}>
+                    <AdminBox title={'Speed Dial'} icon={PlusCircleIcon}>
                         <div>
                             <div className={'inline-flex'}>
                                 <Label className={'mt-1 mr-2'}>Show speed dial component?</Label>
@@ -127,7 +134,7 @@ export default () => {
                             </p>
                         </div>
                     </AdminBox>
-                    <AdminBox title={'Activity Logging'} icon={faEye}>
+                    <AdminBox title={'Activity Logging'} icon={EyeIcon}>
                         <div>
                             <div className={'bg-black/50 rounded-lg p-2 grid lg:grid-cols-3 gap-4 place-items-center'}>
                                 <div className={'inline-flex'}>

@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import ContentBox from '@/elements/ContentBox';
 import CreateApiKeyForm from '@account/forms/CreateApiKeyForm';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faKey, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import { getApiKeys, deleteApiKey } from '@/api/routes/account/api-keys';
 import { type ApiKey } from '@definitions/account';
 import { format } from 'date-fns';
@@ -12,6 +10,8 @@ import GreyRowBox from '@/elements/GreyRowBox';
 import { Dialog } from '@/elements/dialog';
 import { useFlashKey } from '@/plugins/useFlash';
 import Code from '@/elements/Code';
+import { KeyIcon, TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const [deleteIdentifier, setDeleteIdentifier] = useState('');
@@ -65,7 +65,7 @@ export default () => {
                             key={key.identifier}
                             css={[tw`bg-white/10 flex items-center`, index > 0 && tw`mt-2`]}
                         >
-                            <FontAwesomeIcon icon={faKey} css={tw`text-neutral-300`} />
+                            <Icon icon={KeyIcon} css={tw`text-neutral-300`} />
                             <div css={tw`ml-4 flex-1 overflow-hidden`}>
                                 <p css={tw`text-sm break-words`}>{key.description}</p>
                                 <p css={tw`text-2xs text-neutral-300 uppercase`}>
@@ -77,8 +77,8 @@ export default () => {
                                 <code css={tw`font-mono py-1 px-2 bg-black/30 rounded`}>{key.identifier}</code>
                             </p>
                             <button css={tw`ml-4 p-2 text-sm`} onClick={() => setDeleteIdentifier(key.identifier)}>
-                                <FontAwesomeIcon
-                                    icon={faTrashAlt}
+                                <Icon
+                                    icon={TrashIcon}
                                     css={tw`text-neutral-400 hover:text-red-400 transition-colors duration-150`}
                                 />
                             </button>

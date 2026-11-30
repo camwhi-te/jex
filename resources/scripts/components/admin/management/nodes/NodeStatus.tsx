@@ -2,10 +2,10 @@ import useFlash from '@/plugins/useFlash';
 import { useState, useEffect } from 'react';
 import { getNodeInformation, NodeInformation } from '@/api/routes/admin/nodes';
 import Spinner from '@/elements/Spinner';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBoltLightning, faExclamationTriangle, faHeart } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import Tooltip from '@/elements/tooltip/Tooltip';
+import { BoltIcon, ExclamationTriangleIcon, HeartIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ node, className }: { node: number; className?: string }) => {
     const { clearFlashes } = useFlash();
@@ -35,8 +35,8 @@ export default ({ node, className }: { node: number; className?: string }) => {
                 info ? `${info.system.supercharged ? 'Supercharged' : ''} version ${info.version}` : 'Node Unavailable'
             }
         >
-            <FontAwesomeIcon
-                icon={error ? faExclamationTriangle : info?.system.supercharged ? faBoltLightning : faHeart}
+            <Icon
+                icon={error ? ExclamationTriangleIcon : info?.system.supercharged ? BoltIcon : HeartIcon}
                 className={classNames(className, info ? 'text-green-400' : 'text-red-400', 'animate-pulse text-lg')}
             />
         </Tooltip>

@@ -3,15 +3,6 @@ import Label from '@/elements/Label';
 import { Link, useNavigate } from 'react-router-dom';
 import ContentBox from '@/elements/ContentBox';
 import { ServerContext } from '@/state/server';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-    faArrowRight,
-    faBoxOpen,
-    faCalendarCheck,
-    faCircleCheck,
-    faHourglassHalf,
-    faTriangleExclamation,
-} from '@fortawesome/free-solid-svg-icons';
 import useFlash from '@/plugins/useFlash';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import { Alert } from '@/elements/alert';
@@ -28,6 +19,15 @@ import StatTile from '@/elements/billing/StatTile';
 import Money from '@/elements/billing/Money';
 import RadialProgress from '@/elements/billing/RadialProgress';
 import { cycleDays, priceFor } from '@/lib/billing';
+import {
+    ArrowRightIcon,
+    ArchiveBoxIcon,
+    CalendarDaysIcon,
+    CheckCircleIcon,
+    ClockIcon,
+    ExclamationTriangleIcon,
+} from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export function timeUntil(targetDate: Date | string) {
     const date = targetDate instanceof Date ? targetDate : new Date(targetDate);
@@ -102,16 +102,16 @@ export default () => {
             )}
             {renewalDate && (
                 <div className={'grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6'}>
-                    <StatTile icon={faBoxOpen} label={'Plan'} value={product ? product.name : 'Unknown'} />
+                    <StatTile icon={ArchiveBoxIcon} label={'Plan'} value={product ? product.name : 'Unknown'} />
                     <StatTile
-                        icon={faCalendarCheck}
+                        icon={CalendarDaysIcon}
                         label={'Cost'}
                         value={cyclePrice !== undefined ? <Money value={cyclePrice} /> : '...'}
                         caption={`every ${periodDays} days`}
                     />
-                    <StatTile icon={faHourglassHalf} label={'Renews In'} value={`${daysRemaining}d`} />
+                    <StatTile icon={ClockIcon} label={'Renews In'} value={`${daysRemaining}d`} />
                     <StatTile
-                        icon={daysRemaining > settings.renewal.threshold ? faCircleCheck : faTriangleExclamation}
+                        icon={daysRemaining > settings.renewal.threshold ? CheckCircleIcon : ExclamationTriangleIcon}
                         label={'Status'}
                         value={daysRemaining > settings.renewal.threshold ? 'Active' : 'Renewing Soon'}
                     />
@@ -155,7 +155,7 @@ export default () => {
                                     days ({billingCycle})
                                 </p>
                                 <Link to={'/account/billing/orders'} className={'text-green-400 text-xs'}>
-                                    View order <FontAwesomeIcon icon={faArrowRight} />
+                                    View order <Icon icon={ArrowRightIcon} />
                                 </Link>
                             </div>
                         </div>
@@ -210,7 +210,7 @@ export default () => {
                         <div className={'text-right'}>
                             <Link to={`/server/${serverUuid.slice(0, 8)}/billing/upgrade`}>
                                 <Button className={'mt-8'} size={Button.Sizes.Large}>
-                                    View Options <FontAwesomeIcon icon={faArrowRight} className={'ml-2'} />
+                                    View Options <Icon icon={ArrowRightIcon} className={'ml-2'} />
                                 </Button>
                             </Link>
                         </div>

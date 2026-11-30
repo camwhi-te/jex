@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import useEventListener from '@/plugins/useEventListener';
 import SearchModal from '@account/search/SearchModal';
+import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const [visible, setVisible] = useState(false);
@@ -20,7 +20,7 @@ export default () => {
             <SearchModal open={visible} onClose={() => setVisible(false)} />
 
             <div className={'navigation-link'} onClick={() => setVisible(true)}>
-                <FontAwesomeIcon icon={faSearch} />
+                <Icon icon={MagnifyingGlassIcon} />
                 Search
             </div>
         </>

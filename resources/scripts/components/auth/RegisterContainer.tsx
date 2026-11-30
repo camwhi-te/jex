@@ -13,7 +13,7 @@ import { Button } from '@/elements/button';
 import useFlash from '@/plugins/useFlash';
 import register from '@/api/routes/auth/register';
 import { login } from '@/api/routes/auth/login';
-import { faAt, faIdBadge, faKey, faUnlockKeyhole } from '@fortawesome/free-solid-svg-icons';
+import { AtSymbolIcon, IdentificationIcon, KeyIcon, LockOpenIcon } from '@heroicons/react/24/outline';
 
 interface Values {
     username: string;
@@ -83,7 +83,7 @@ function RegisterContainer() {
                     <Field
                         type={'text'}
                         label={'Username'}
-                        icon={faIdBadge}
+                        icon={IdentificationIcon}
                         name={'username'}
                         placeholder={'user_account'}
                         disabled={isSubmitting}
@@ -92,7 +92,7 @@ function RegisterContainer() {
                         <Field
                             type={'text'}
                             label={'Email Address'}
-                            icon={faAt}
+                            icon={AtSymbolIcon}
                             name={'email'}
                             placeholder={'user@jexpanel.com'}
                             disabled={isSubmitting}
@@ -102,7 +102,7 @@ function RegisterContainer() {
                         <Field
                             type={'password'}
                             label={'Password'}
-                            icon={faKey}
+                            icon={KeyIcon}
                             name={'password'}
                             placeholder={'••••••••••••'}
                             disabled={isSubmitting}
@@ -112,7 +112,7 @@ function RegisterContainer() {
                         <Field
                             type={'password'}
                             label={'Confirm Password'}
-                            icon={faUnlockKeyhole}
+                            icon={LockOpenIcon}
                             name={'confirm_password'}
                             placeholder={'••••••••••••'}
                             disabled={isSubmitting}

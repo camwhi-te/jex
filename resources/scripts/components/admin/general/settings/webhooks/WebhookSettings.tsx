@@ -8,9 +8,9 @@ import useFlash from '@/plugins/useFlash';
 import { useEffect } from 'react';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import Label from '@/elements/Label';
-import { faLink } from '@fortawesome/free-solid-svg-icons';
 import ToggleWebhooksButton from './ToggleWebhooksButton';
 import { update } from '@/api/routes/admin/webhooks';
+import { LinkIcon } from '@heroicons/react/24/outline';
 
 export interface WebhookSettings {
     url: string;
@@ -54,7 +54,7 @@ export default () => {
             <Form>
                 <FlashMessageRender byKey={'admin:webhooks'} className={'mb-2'} />
                 <div>
-                    <AdminBox title={'Webhook URL'} icon={faLink}>
+                    <AdminBox title={'Webhook URL'} icon={LinkIcon}>
                         <div>
                             <div>
                                 <Label className={'mt-1 mr-2'}>Webhook URL Configuration</Label>

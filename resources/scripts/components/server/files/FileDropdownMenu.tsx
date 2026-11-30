@@ -1,6 +1,4 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEllipsisH } from '@fortawesome/free-solid-svg-icons';
 import RenameFileModal from '@server/files/RenameFileModal';
 import { ServerContext } from '@/state/server';
 import { join } from 'pathe';
@@ -25,7 +23,9 @@ import {
     InboxIcon,
     PencilIcon,
     TrashIcon,
+    EllipsisHorizontalIcon,
 } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 type ModalType = 'rename' | 'move' | 'chmod';
 
@@ -143,7 +143,7 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                 css={tw`absolute top-0 right-0 p-2 hover:text-white text-gray-400 duration-250`}
                 onClick={() => setVisible(true)}
             >
-                <FontAwesomeIcon icon={faEllipsisH} className={'p-1 bg-black/25 rounded'} />
+                <Icon icon={EllipsisHorizontalIcon} className={'p-1 bg-black/25 rounded'} />
             </div>
             {visible && (
                 <Dialog open={visible} onClose={() => setVisible(false)} title={'File Options'}>

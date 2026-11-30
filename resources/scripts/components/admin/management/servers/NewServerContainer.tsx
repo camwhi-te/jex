@@ -1,4 +1,3 @@
-import { faNetworkWired } from '@fortawesome/free-solid-svg-icons';
 import type { FormikHelpers } from 'formik';
 import { Form, Formik, useFormikContext } from 'formik';
 import { useEffect, useState } from 'react';
@@ -33,6 +32,7 @@ import { AsyncSelectField } from '@/elements/SelectField';
 import type { Option } from '@/elements/SelectField';
 import { getNodeAllocationEntries as getAllocations } from '@/api/routes/admin/nodes';
 import { Alert } from '@/elements/alert';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
 
 function InternalForm() {
     const {
@@ -121,7 +121,7 @@ function InternalForm() {
                     <ServerServiceContainer selectedEggId={egg?.id} setEgg={setEgg} nestId={0} />
                 </div>
                 <div className="grid grid-cols-1 gap-y-6 col-span-2 md:col-span-1">
-                    <AdminBox icon={faNetworkWired} title="Networking" isLoading={isSubmitting}>
+                    <AdminBox icon={GlobeAltIcon} title="Networking" isLoading={isSubmitting}>
                         <div className="grid grid-cols-1 gap-4 lg:gap-6">
                             <div>
                                 <Label htmlFor={'allocation.default'}>Primary Allocation</Label>

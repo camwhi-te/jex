@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import tw from 'twin.macro';
 import Icon from '@/elements/Icon';
 import { ServerContext } from '@/state/server';
@@ -7,6 +6,7 @@ import { deleteAllocation, getAllocations } from '@/api/routes/server/allocation
 import { useFlashKey } from '@/plugins/useFlash';
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button/index';
+import { TrashIcon } from '@heroicons/react/24/outline';
 
 interface Props {
     allocation: number;
@@ -51,7 +51,7 @@ const DeleteAllocationButton = ({ allocation }: Props) => {
                 type={'button'}
                 onClick={() => setConfirm(true)}
             >
-                <Icon icon={faTrashAlt} css={tw`w-3 h-auto`} />
+                <Icon icon={TrashIcon} css={tw`w-3 h-auto`} />
             </Button.Danger>
         </>
     );

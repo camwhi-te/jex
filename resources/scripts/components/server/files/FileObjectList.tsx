@@ -1,5 +1,3 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFileAlt, faFileArchive, faFileImport, faFolder } from '@fortawesome/free-solid-svg-icons';
 import { differenceInHours, format, formatDistanceToNow } from 'date-fns';
 import { memo, ReactNode } from 'react';
 import FileDropdownMenu from '@server/files/FileDropdownMenu';
@@ -15,6 +13,8 @@ import styles from './style.module.css';
 import { FileObject } from '@definitions/server';
 import classNames from 'classnames';
 import { encodePathSegments } from '@/lib/helpers';
+import { DocumentTextIcon, ArchiveBoxIcon, LinkIcon, FolderIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 function Clickable({ file, children }: { file: FileObject; children: ReactNode }) {
     const [canRead] = usePermissions(['file.read']);
@@ -47,11 +47,11 @@ const FileObjectRow = ({ file }: { file: FileObject }) => {
             <Clickable file={file}>
                 <div css={tw`flex-none text-neutral-400 ml-6 mr-4 text-lg pl-3`}>
                     {file.isFile ? (
-                        <FontAwesomeIcon
-                            icon={file.isSymlink ? faFileImport : file.isArchiveType() ? faFileArchive : faFileAlt}
+                        <Icon
+                            icon={file.isSymlink ? LinkIcon : file.isArchiveType() ? ArchiveBoxIcon : DocumentTextIcon}
                         />
                     ) : (
-                        <FontAwesomeIcon icon={faFolder} />
+                        <Icon icon={FolderIcon} />
                     )}
                 </div>
                 <div css={tw`flex-1 truncate`}>{file.name}</div>

@@ -1,12 +1,12 @@
 import AdminBox from '@/elements/AdminBox';
-import { faDesktop } from '@fortawesome/free-solid-svg-icons';
 import { colors } from '@/lib/theme';
+import { ComputerDesktopIcon } from '@heroicons/react/24/outline';
 
 export default ({ reload }: { reload: boolean }) => {
     const { primary } = colors;
 
     return (
-        <AdminBox title={'Preview'} icon={faDesktop} className={'lg:col-span-2'}>
+        <AdminBox title={'Preview'} icon={ComputerDesktopIcon} className={'lg:col-span-2'}>
             <iframe
                 src={reload ? '/null' : '/'}
                 style={{ borderColor: primary }}

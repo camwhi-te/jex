@@ -4,36 +4,35 @@ import tw from 'twin.macro';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import useFlash from '@/plugins/useFlash';
-import {
-    faArrowRight,
-    faChartLine,
-    faCoins,
-    faDatabase,
-    faDesktop,
-    faHeart,
-    faLayerGroup,
-    faQuestionCircle,
-    faRecycle,
-    faSave,
-    faServer,
-    faTicket,
-    faUserPlus,
-    faUsers,
-    IconDefinition,
-} from '@fortawesome/free-solid-svg-icons';
 import AdminBox from '@/elements/AdminBox';
 import Spinner from '@/elements/Spinner';
 import CopyOnClick from '@/elements/CopyOnClick';
 import { useStoreState } from '@/state/hooks';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Link } from 'react-router-dom';
 import { Alert } from '@/elements/alert';
 import getMetrics, { MetricData } from '@/api/routes/admin/getMetrics';
 import getVersion, { VersionData } from '@/api/routes/admin/getVersion';
 import { colors } from '@/lib/theme';
+import {
+    ArrowRightIcon,
+    PresentationChartLineIcon,
+    BanknotesIcon,
+    CircleStackIcon,
+    ComputerDesktopIcon,
+    HeartIcon,
+    Square3Stack3DIcon,
+    QuestionMarkCircleIcon,
+    ArrowPathIcon,
+    ArchiveBoxArrowDownIcon,
+    ServerIcon,
+    TicketIcon,
+    UserPlusIcon,
+    UsersIcon,
+} from '@heroicons/react/24/outline';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface SuggestionProps {
-    icon: IconDefinition;
+    icon: IconType;
     title: string;
     description: string;
     link: string;
@@ -52,12 +51,12 @@ const SuggestionCard = ({ icon, title, description, link, action }: SuggestionPr
     return (
         <div className={'bg-black/25 p-3 lg:p-6 rounded-lg'}>
             <h1 className={'text-xl font-semibold mb-2'}>
-                <FontAwesomeIcon icon={icon} /> {title}
+                <Icon icon={icon} /> {title}
             </h1>
             <p className={'text-gray-300'}>{description}</p>
             <p className={'mt-2 text-right text-sm'} style={{ color: colors.primary }}>
                 <Link to={link}>
-                    {action ?? 'Manage'} <FontAwesomeIcon icon={faArrowRight} />
+                    {action ?? 'Manage'} <Icon icon={ArrowRightIcon} />
                 </Link>
             </p>
         </div>
@@ -65,7 +64,7 @@ const SuggestionCard = ({ icon, title, description, link, action }: SuggestionPr
 };
 
 interface StatProps {
-    icon: IconDefinition;
+    icon: IconType;
     title: string;
     value: ReactNode;
     subtext?: string;
@@ -75,7 +74,7 @@ const StatCard = ({ icon, title, value, subtext }: StatProps) => {
     return (
         <div className={'bg-black/25 p-3 lg:p-4 rounded-lg'}>
             <p className={'text-sm text-gray-400'}>
-                <FontAwesomeIcon icon={icon} style={{ color: colors.primary }} /> {title}
+                <Icon icon={icon} style={{ color: colors.primary }} /> {title}
             </p>
             <p className={'text-2xl font-semibold mt-1'}>{value}</p>
             {subtext && <p className={'text-xs text-gray-400 mt-1'}>{subtext}</p>}
@@ -125,7 +124,7 @@ export default () => {
 
             <FlashMessageRender byKey={'overview'} css={tw`mb-4`} />
 
-            <AdminBox title={'Version Information'} icon={faDesktop}>
+            <AdminBox title={'Version Information'} icon={ComputerDesktopIcon}>
                 {settings.debug && (
                     <Alert type={'warning'} className={'mb-3'}>
                         Jexpanelis running in debug mode. Do not use in production.
@@ -156,14 +155,14 @@ export default () => {
                     </>
                 )}
             </AdminBox>
-            <AdminBox title={'Statistics'} className={'mt-6'} icon={faChartLine}>
+            <AdminBox title={'Statistics'} className={'mt-6'} icon={PresentationChartLineIcon}>
                 {loading || !metricData ? (
                     <Spinner size={'large'} centered />
                 ) : (
                     <div className={'grid grid-cols-2 lg:grid-cols-4 gap-4'}>
-                        <StatCard icon={faLayerGroup} title={'Nodes'} value={metricData.nodes} />
+                        <StatCard icon={Square3Stack3DIcon} title={'Nodes'} value={metricData.nodes} />
                         <StatCard
-                            icon={faServer}
+                            icon={ServerIcon}
                             title={'Servers'}
                             value={metricData.servers.total}
                             subtext={
@@ -182,24 +181,24 @@ export default () => {
                             }
                         />
                         <StatCard
-                            icon={faUsers}
+                            icon={UsersIcon}
                             title={'Users'}
                             value={metricData.users.total}
                             subtext={`${metricData.users.admins} administrators`}
                         />
-                        <StatCard icon={faTicket} title={'Pending Tickets'} value={metricData.tickets} />
-                        <StatCard icon={faDatabase} title={'Databases'} value={metricData.databases} />
-                        <StatCard icon={faSave} title={'Backups'} value={metricData.backups} />
+                        <StatCard icon={TicketIcon} title={'Pending Tickets'} value={metricData.tickets} />
+                        <StatCard icon={CircleStackIcon} title={'Databases'} value={metricData.databases} />
+                        <StatCard icon={ArchiveBoxArrowDownIcon} title={'Backups'} value={metricData.backups} />
                         {metricData.billing && (
                             <>
                                 <StatCard
-                                    icon={faCoins}
+                                    icon={BanknotesIcon}
                                     title={'Revenue'}
                                     value={`${everest.billing.currency.symbol}${metricData.billing.revenue.toFixed(2)}`}
                                     subtext={`${metricData.billing.orders_this_month} orders this month`}
                                 />
                                 <StatCard
-                                    icon={faQuestionCircle}
+                                    icon={QuestionMarkCircleIcon}
                                     title={'Pending Orders'}
                                     value={metricData.billing.orders_pending}
                                     subtext={`${metricData.billing.products} products available`}
@@ -209,11 +208,11 @@ export default () => {
                     </div>
                 )}
             </AdminBox>
-            <AdminBox title={'Suggested Actions'} className={'mt-6'} icon={faQuestionCircle}>
+            <AdminBox title={'Suggested Actions'} className={'mt-6'} icon={QuestionMarkCircleIcon}>
                 <div className={'grid lg:grid-cols-3 gap-4'}>
                     {!settings.auto_update && (
                         <SuggestionCard
-                            icon={faRecycle}
+                            icon={ArrowPathIcon}
                             link={'/admin/settings'}
                             title={'Enable automatic updates'}
                             description={
@@ -223,7 +222,7 @@ export default () => {
                     )}
                     {!everest.auth.registration.enabled && (
                         <SuggestionCard
-                            icon={faUserPlus}
+                            icon={UserPlusIcon}
                             link={'/admin/auth'}
                             title={'Allow user registration'}
                             description={
@@ -235,7 +234,7 @@ export default () => {
                         <>
                             {metricData.nodes < 1 && (
                                 <SuggestionCard
-                                    icon={faLayerGroup}
+                                    icon={Square3Stack3DIcon}
                                     link={'/admin/nodes/new'}
                                     title={'Add your first node'}
                                     description={"Nodes are physical servers which Jexactyl's servers run on."}
@@ -243,7 +242,7 @@ export default () => {
                             )}
                             {metricData.servers.total < 1 && (
                                 <SuggestionCard
-                                    icon={faServer}
+                                    icon={ServerIcon}
                                     link={'/admin/servers/new'}
                                     title={'Create your first server'}
                                     description={'Create a server to host your favourite game or program.'}
@@ -251,7 +250,7 @@ export default () => {
                             )}
                             {everest.tickets.enabled && metricData.tickets > 0 && (
                                 <SuggestionCard
-                                    icon={faTicket}
+                                    icon={TicketIcon}
                                     link={'/admin/tickets'}
                                     title={'Answer customer tickets'}
                                     description={`You currently have ${metricData.tickets} pending tickets.`}
@@ -259,7 +258,7 @@ export default () => {
                             )}
                             {metricData.billing && metricData.billing.orders_pending > 0 && (
                                 <SuggestionCard
-                                    icon={faCoins}
+                                    icon={BanknotesIcon}
                                     link={'/admin/billing/orders'}
                                     title={'Review pending orders'}
                                     description={`You currently have ${metricData.billing.orders_pending} pending billing orders.`}
@@ -268,7 +267,7 @@ export default () => {
                         </>
                     )}
                     <SuggestionCard
-                        icon={faHeart}
+                        icon={HeartIcon}
                         link={'https://donate.stripe.com/6oE02Zftd9cC34IbIS'}
                         title={'Donate to Jexactyl'}
                         action={'Donate'}

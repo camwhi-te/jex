@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useStoreState } from 'easy-peasy';
 import tw from 'twin.macro';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button';
@@ -10,6 +8,8 @@ import Input from '@/elements/Input';
 import Code from '@/elements/Code';
 import { useFlashKey } from '@/plugins/useFlash';
 import { deletePasskey, usePasskeys } from '@/api/routes/account/passkeys';
+import { TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ name, uuid }: { name: string; uuid: string }) => {
     const { clearAndAddHttpError } = useFlashKey('account');
@@ -66,10 +66,7 @@ export default ({ name, uuid }: { name: string; uuid: string }) => {
                 </Dialog.Footer>
             </Dialog>
             <button css={tw`ml-4 p-2 text-sm`} onClick={() => setVisible(true)}>
-                <FontAwesomeIcon
-                    icon={faTrashAlt}
-                    css={tw`text-neutral-400 hover:text-red-400 transition-colors duration-150`}
-                />
+                <Icon icon={TrashIcon} css={tw`text-neutral-400 hover:text-red-400 transition-colors duration-150`} />
             </button>
         </>
     );

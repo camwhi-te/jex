@@ -5,10 +5,10 @@ import tw from 'twin.macro';
 import GreyRowBox from '@/elements/GreyRowBox';
 import { useSSHKeys } from '@/api/routes/account/ssh-keys';
 import { useFlashKey } from '@/plugins/useFlash';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faKey } from '@fortawesome/free-solid-svg-icons';
 import CreateSSHKeyForm from '@account/ssh/CreateSSHKeyForm';
 import DeleteSSHKeyButton from '@account/ssh/DeleteSSHKeyButton';
+import { KeyIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { clearAndAddHttpError } = useFlashKey('account');
@@ -36,7 +36,7 @@ export default () => {
                             key={key.fingerprint}
                             css={[tw`bg-black/50 flex space-x-4 items-center`, index > 0 && tw`mt-2`]}
                         >
-                            <FontAwesomeIcon icon={faKey} css={tw`text-neutral-300`} />
+                            <Icon icon={KeyIcon} css={tw`text-neutral-300`} />
                             <div css={tw`flex-1`}>
                                 <p css={tw`text-lg font-bold break-words`}>{key.name}</p>
                                 <p css={tw`text-xs mt-1 font-mono truncate text-gray-300`}>SHA256:{key.fingerprint}</p>

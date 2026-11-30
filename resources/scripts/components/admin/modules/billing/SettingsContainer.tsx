@@ -2,7 +2,6 @@ import { useState } from 'react';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
 import ToggleFeatureButton from './ToggleFeatureButton';
-import { faArrowsUpDown, faDollar, faExchange, faGavel, faKey, faPowerOff } from '@fortawesome/free-solid-svg-icons';
 import { useStoreActions, useStoreState } from '@/state/hooks';
 import Label from '@/elements/Label';
 import Select from '@/elements/Select';
@@ -13,6 +12,14 @@ import FlashMessageRender from '@/elements/FlashMessageRender';
 import ImportConfigButton from './config/ImportConfigButton';
 import { deleteStripeKeys, updateSettings } from '@/api/routes/admin/billing';
 import BillingLinksForm from '@admin/modules/billing/BillingLinksForm';
+import {
+    ArrowsUpDownIcon,
+    CurrencyDollarIcon,
+    ArrowsRightLeftIcon,
+    ScaleIcon,
+    KeyIcon,
+    PowerIcon,
+} from '@heroicons/react/24/outline';
 
 export type BillingSetupDialog = 'setup' | 'none';
 
@@ -45,7 +52,7 @@ export default () => {
     return (
         <div className={'grid lg:grid-cols-3 gap-4'}>
             {open === 'setup' && <SetupStripe extOpen />}
-            <AdminBox title={'Primary Currency'} icon={faDollar}>
+            <AdminBox title={'Primary Currency'} icon={CurrencyDollarIcon}>
                 Choose a primary currency to charge users.
                 <div className={'mt-4'}>
                     <Label>Currency Code / Name</Label>
@@ -63,7 +70,7 @@ export default () => {
                     </Select>
                 </div>
             </AdminBox>
-            <AdminBox title={'Allow Self Upgrades'} icon={faArrowsUpDown}>
+            <AdminBox title={'Allow Self Upgrades'} icon={ArrowsUpDownIcon}>
                 <p className={'text-sm'}>
                     Having this service enabled means users can upgrade and downgrade to different products within their
                     existing category. A bill will automatically be generated if users with to upgrade before their
@@ -83,7 +90,7 @@ export default () => {
                     </Button.Text>
                 </div>
             </AdminBox>
-            <AdminBox title={'Import/Export Configuration'} icon={faExchange}>
+            <AdminBox title={'Import/Export Configuration'} icon={ArrowsRightLeftIcon}>
                 <FlashMessageRender byKey={'billing:config'} className={'mb-2'} />
                 Use the below options to either export your current billing configurations, or use the Import button to
                 import a pre-created set of categories and products to Jexactyl.
@@ -93,7 +100,7 @@ export default () => {
                 </div>
             </AdminBox>
             {!settings.keys.secret ? (
-                <AdminBox title={'Input Stripe API Keys'} icon={faKey}>
+                <AdminBox title={'Input Stripe API Keys'} icon={KeyIcon}>
                     Without Stripe API authentication, your billing system will not work. Customers may proceed to the
                     checkout area but will be met with errors unless you add valid API keys which can be obtained
                     through the Stripe dashboard.
@@ -102,7 +109,7 @@ export default () => {
                     </div>
                 </AdminBox>
             ) : (
-                <AdminBox title={'Reset Stripe API keys'} icon={faKey}>
+                <AdminBox title={'Reset Stripe API keys'} icon={KeyIcon}>
                     By resetting the Stripe API keys saved to the panel, all billing services (such as purchasing or
                     renewing a product) will stop working until new API keys are entered. Are you sure you wish to
                     continue?
@@ -111,11 +118,11 @@ export default () => {
                     </div>
                 </AdminBox>
             )}
-            <AdminBox title={'Legal Document Links'} icon={faGavel}>
+            <AdminBox title={'Legal Document Links'} icon={ScaleIcon}>
                 Provide a link to your business&apos; ToS or privacy policy that users must accept before purchase.
                 <BillingLinksForm />
             </AdminBox>
-            <AdminBox title={'Disable Billing Module'} icon={faPowerOff}>
+            <AdminBox title={'Disable Billing Module'} icon={PowerIcon}>
                 Clicking the button below will disable all modules of the billing system - such as subscriptions, server
                 purchasing and more. Make sure that this will not impact your users before disabling.
                 <div className={'text-right mt-3'}>

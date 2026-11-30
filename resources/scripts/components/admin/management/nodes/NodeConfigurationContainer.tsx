@@ -1,4 +1,3 @@
-import { faClipboard, faCode } from '@fortawesome/free-solid-svg-icons';
 import type { Actions } from 'easy-peasy';
 import { useStoreActions } from 'easy-peasy';
 import { useEffect, useState } from 'react';
@@ -10,7 +9,8 @@ import { Alert } from '@/elements/alert';
 import { Context } from '@admin/management/nodes/NodeRouter';
 import CopyOnClick from '@/elements/CopyOnClick';
 import type { ApplicationStore } from '@/state';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { ClipboardIcon, CodeBracketIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { clearFlashes, clearAndAddHttpError } = useStoreActions(
@@ -46,12 +46,12 @@ export default () => {
                 </Alert>
             )}
 
-            <AdminBox title={'Configuration'} icon={faCode} css={tw`mb-4`}>
+            <AdminBox title={'Configuration'} icon={CodeBracketIcon} css={tw`mb-4`}>
                 <div css={tw`relative`}>
                     <div css={tw`absolute top-0 right-0`}>
                         <CopyOnClick text={configuration} showInNotification={false}>
-                            <FontAwesomeIcon
-                                icon={faClipboard}
+                            <Icon
+                                icon={ClipboardIcon}
                                 className={'p-4 text-gray-400 hover:text-gray-200 duration-300'}
                             />
                         </CopyOnClick>

@@ -7,11 +7,11 @@ import Input from '@/elements/Input';
 import AdminBox from '@/elements/AdminBox';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { Dialog } from '@/elements/dialog';
-import { faGoogle } from '@fortawesome/free-brands-svg-icons';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import RequiredFieldIcon from '@/elements/RequiredFieldIcon';
 import { toggleModule, updateModule } from '@/api/routes/admin/auth';
 import { Alert } from '@/elements/alert';
+import { GoogleIcon } from '@/elements/CustomIcons';
 
 export default () => {
     const { status, setStatus } = useStatus();
@@ -44,7 +44,7 @@ export default () => {
     };
 
     return (
-        <AdminBox title={'Google SSO Module'} icon={faGoogle} byKey={'auth:modules:google'} status={status} canDelete>
+        <AdminBox title={'Google SSO Module'} icon={GoogleIcon} byKey={'auth:modules:google'} status={status} canDelete>
             <FlashMessageRender byKey={'auth:modules:google'} className={'my-2'} />
             <Dialog.Confirm
                 open={confirm}

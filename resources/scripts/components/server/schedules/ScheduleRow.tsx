@@ -1,17 +1,17 @@
 import { type Schedule } from '@definitions/server';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCalendarAlt } from '@fortawesome/free-solid-svg-icons';
 import { format } from 'date-fns';
 import tw from 'twin.macro';
 import ScheduleCronRow from '@server/schedules/ScheduleCronRow';
 import GreyRowBox from '@/elements/GreyRowBox';
 import { Link } from 'react-router-dom';
+import { CalendarDaysIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ schedule, to }: { schedule: Schedule; to: string }) => (
     <Link to={to}>
         <GreyRowBox>
             <div css={tw`hidden md:block`}>
-                <FontAwesomeIcon icon={faCalendarAlt} fixedWidth />
+                <Icon icon={CalendarDaysIcon} fixedWidth />
             </div>
             <div css={tw`flex-1 md:ml-4`}>
                 <p>{schedule.name}</p>

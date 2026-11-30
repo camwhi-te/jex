@@ -1,20 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import * as React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-    faMemory,
-    faMicrochip,
-    faPlus,
-    faPowerOff,
-    faTrash,
-    faXmarkCircle,
-    faNetworkWired,
-    faServer,
-    faClock,
-    faArrowUpRightFromSquare,
-    IconDefinition,
-    faIdBadge,
-} from '@fortawesome/free-solid-svg-icons';
 import { Link } from 'react-router-dom';
 import { ServerPowerState, ServerStats, type Server } from '@definitions/server';
 import { getServerResourceUsage } from '@/api/routes/server';
@@ -24,6 +9,20 @@ import { type ServerGroup } from '@definitions/server';
 import { VisibleDialog } from './groups/ServerGroupDialog';
 import useFlash from '@/plugins/useFlash';
 import { timeUntil } from '../server/billing/ServerBillingContainer';
+import {
+    RectangleStackIcon,
+    CpuChipIcon,
+    PlusIcon,
+    PowerIcon,
+    TrashIcon,
+    XCircleIcon,
+    GlobeAltIcon,
+    ServerIcon,
+    ClockIcon,
+    ArrowTopRightOnSquareIcon,
+    IdentificationIcon,
+} from '@heroicons/react/24/outline';
+import Icon, { type IconType } from '@/elements/Icon';
 
 export function statusToColor(state?: ServerPowerState): string {
     switch (state) {
@@ -95,7 +94,7 @@ const ResourceBar = ({
     colorClass,
 }: {
     value: number;
-    icon: IconDefinition;
+    icon: IconType;
     label: string;
     colorClass: string;
 }) => {
@@ -106,7 +105,7 @@ const ResourceBar = ({
         <div className={'w-full flex flex-col gap-1 min-w-0'}>
             <div className={'flex items-center justify-between gap-2'}>
                 <span className={'flex items-center gap-1.5 text-xs text-gray-400 font-medium tracking-wide uppercase'}>
-                    <FontAwesomeIcon icon={icon} className={'text-gray-500'} size={'xs'} />
+                    <Icon icon={icon} className={'text-gray-500'} size={'xs'} />
                     {label}
                 </span>
                 <span
@@ -215,8 +214,8 @@ export default ({
                                 isSuspended ? 'bg-red-500/10 border-red-500/20' : statusToBg(powerState),
                             )}
                         >
-                            <FontAwesomeIcon
-                                icon={isSuspended ? faXmarkCircle : faServer}
+                            <Icon
+                                icon={isSuspended ? XCircleIcon : ServerIcon}
                                 className={classNames(
                                     'text-base',
                                     isSuspended ? 'text-red-400' : statusToColor(powerState),
@@ -271,7 +270,7 @@ export default ({
                                         }
                                         title={'Remove from group'}
                                     >
-                                        <FontAwesomeIcon icon={faTrash} size={'xs'} />
+                                        <Icon icon={TrashIcon} size={'xs'} />
                                     </button>
                                 </span>
                             ) : (
@@ -281,7 +280,7 @@ export default ({
                                         'hidden xl:inline-flex items-center gap-1 text-xs text-gray-600 hover:text-gray-300 border border-dashed border-white/10 hover:border-white/20 rounded-full px-2 py-0.5 transition-all duration-200 hover:bg-white/5'
                                     }
                                 >
-                                    <FontAwesomeIcon icon={faPlus} size={'xs'} />
+                                    <Icon icon={PlusIcon} size={'xs'} />
                                     Group
                                 </button>
                             )}
@@ -289,7 +288,7 @@ export default ({
                         <div className={'flex flex-wrap items-center gap-x-3 gap-y-1'}>
                             {allocation && (
                                 <span className={'flex items-center gap-1.5 text-xs text-gray-500'}>
-                                    <FontAwesomeIcon icon={faNetworkWired} size={'xs'} className={'text-gray-600'} />
+                                    <Icon icon={GlobeAltIcon} size={'xs'} className={'text-gray-600'} />
                                     <span className={'font-mono'}>
                                         {allocation.ip}:{allocation.port}
                                     </span>
@@ -297,7 +296,7 @@ export default ({
                             )}
                             {renewal && (
                                 <span className={'flex items-center gap-1.5 text-xs text-gray-500'}>
-                                    <FontAwesomeIcon icon={faClock} size={'xs'} className={'text-gray-600'} />
+                                    <Icon icon={ClockIcon} size={'xs'} className={'text-gray-600'} />
                                     <span>
                                         Renews in{' '}
                                         <span
@@ -312,7 +311,7 @@ export default ({
                                 </span>
                             )}
                             <span className={'flex items-center gap-1.5 text-xs text-gray-600'}>
-                                <FontAwesomeIcon icon={faIdBadge} size={'xs'} className={'text-gray-600'} />
+                                <Icon icon={IdentificationIcon} size={'xs'} className={'text-gray-600'} />
                                 <span className={'font-mono opacity-60'}>{server.uuid.substring(0, 8)}&hellip;</span>
                             </span>
                         </div>
@@ -326,8 +325,8 @@ export default ({
                                 isSuspended ? 'bg-red-500/5 border-red-500/10' : 'bg-white/5 border-white/5',
                             )}
                         >
-                            <FontAwesomeIcon
-                                icon={isSuspended ? faXmarkCircle : faPowerOff}
+                            <Icon
+                                icon={isSuspended ? XCircleIcon : PowerIcon}
                                 className={isSuspended ? 'text-red-400' : 'text-gray-500'}
                                 size={'sm'}
                             />
@@ -347,13 +346,13 @@ export default ({
                         >
                             <ResourceBar
                                 value={Number(cpuUsed?.toFixed(1) ?? 0)}
-                                icon={faMicrochip}
+                                icon={CpuChipIcon}
                                 label={'CPU'}
                                 colorClass={'bg-white/50'}
                             />
                             <ResourceBar
                                 value={Number(memoryUsed.toFixed(1))}
-                                icon={faMemory}
+                                icon={RectangleStackIcon}
                                 label={'Memory'}
                                 colorClass={'bg-white/50'}
                             />
@@ -367,7 +366,7 @@ export default ({
                             'flex items-center gap-1.5 text-xs text-gray-600 hover:text-white border border-white/5 hover:border-white/20 rounded-lg px-3 py-2 bg-white/[0.02] hover:bg-white/10 transition-all duration-200'
                         }
                     >
-                        <FontAwesomeIcon icon={faArrowUpRightFromSquare} size={'xs'} />
+                        <Icon icon={ArrowTopRightOnSquareIcon} size={'xs'} />
                         Manage
                     </Link>
                 </div>

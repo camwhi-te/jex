@@ -3,6 +3,20 @@
 @tailwind utilities;
 
 /*
+ * Icons rendered through @/elements/Icon scale with the surrounding font size and
+ * sit on the text baseline. Lives in the components layer so utilities override it.
+ */
+@layer components {
+    .ui-icon {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        flex-shrink: 0;
+        vertical-align: -0.125em;
+    }
+}
+
+/*
  * Glassmorphism surfaces
  * ----------------------
  * Translucent, blurred panels tinted with the admin-configured theme colours

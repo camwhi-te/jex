@@ -5,12 +5,12 @@ import FeatureContainer from '@/elements/FeatureContainer';
 import { useStoreActions, useStoreState } from '@/state/hooks';
 import PersonalModeSvg from '@/assets/images/themed/PersonalModeSvg';
 import StandardModeSvg from '@/assets/images/themed/StandardMoveSvg';
-import { faDesktop, faMoon, faTerminal } from '@fortawesome/free-solid-svg-icons';
 import ServerSvg from '@/assets/images/themed/ServerSvg';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import { updateModeSettings } from '@/api/routes/admin/settings';
 import { colors } from '@/lib/theme';
+import { ComputerDesktopIcon, MoonIcon, CommandLineIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const [warning, setWarning] = useState<boolean>(false);
@@ -54,7 +54,7 @@ export default () => {
             </Dialog>
             <FeatureContainer
                 noHeight
-                icon={faDesktop}
+                icon={ComputerDesktopIcon}
                 title={'Standard Mode'}
                 image={<StandardModeSvg color={primary} />}
             >
@@ -69,7 +69,7 @@ export default () => {
             <div className={'h-px bg-white/5 rounded-full my-4'} />
             <FeatureContainer
                 noHeight
-                icon={faMoon}
+                icon={MoonIcon}
                 title={'Personal Mode'}
                 image={<PersonalModeSvg color={primary} />}
             >
@@ -82,7 +82,12 @@ export default () => {
                 </p>
             </FeatureContainer>
             <div className={'h-px bg-white/5 rounded-full my-4'} />
-            <FeatureContainer noHeight icon={faTerminal} title={'Debug Mode'} image={<ServerSvg color={primary} />}>
+            <FeatureContainer
+                noHeight
+                icon={CommandLineIcon}
+                title={'Debug Mode'}
+                image={<ServerSvg color={primary} />}
+            >
                 When Jexpanelis in Debug mode, all HTTP request data is exposed and errors are reported including
                 sensitive details. Use this mode with caution, and especially{' '}
                 <strong>do not use this mode in production.</strong>

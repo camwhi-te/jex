@@ -11,11 +11,11 @@ import FlashMessageRender from '@/elements/FlashMessageRender';
 import type { ApplicationStore } from '@/state';
 import AdminBox from '@/elements/AdminBox';
 import { object, string, number } from 'yup';
-import { faTicket } from '@fortawesome/free-solid-svg-icons';
 import UserSelect from './UserSelect';
 import Select from '@/elements/Select';
 import Label from '@/elements/Label';
 import { createTicket, Values } from '@/api/routes/admin/tickets';
+import { TicketIcon } from '@heroicons/react/24/outline';
 
 const initialValues: Values = {
     title: '',
@@ -72,7 +72,7 @@ export default () => {
                     <Form>
                         <div css={tw`flex flex-col lg:flex-row`}>
                             <div css={tw`w-full flex flex-col mr-0 lg:mr-2`}>
-                                <AdminBox title={'Ticket Details'} icon={faTicket}>
+                                <AdminBox title={'Ticket Details'} icon={TicketIcon}>
                                     <FieldRow>
                                         <Field
                                             id={'title'}

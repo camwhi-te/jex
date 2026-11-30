@@ -1,16 +1,16 @@
-import { faCashRegister } from '@fortawesome/free-solid-svg-icons';
 import { Field as FormikField, useFormikContext } from 'formik';
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import Field from '@/elements/Field';
 import Label from '@/elements/Label';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
+import { BuildingStorefrontIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faCashRegister} title={'Billing Configuration'} css={tw`w-full relative`}>
+        <AdminBox icon={BuildingStorefrontIcon} title={'Billing Configuration'} css={tw`w-full relative`}>
             <SpinnerOverlay visible={isSubmitting} />
             <div>
                 <Label htmlFor={'deployable'}>Deployable for paid servers</Label>

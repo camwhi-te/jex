@@ -9,9 +9,9 @@ import useFlash from '@/plugins/useFlash';
 import { useEffect } from 'react';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import Label from '@/elements/Label';
-import { faFirstOrder } from '@fortawesome/free-brands-svg-icons';
 import ToggleTicketsButton from './ToggleTicketsButton';
 import { updateTicketSettings } from '@/api/routes/admin/tickets';
+import { HashtagIcon } from '@heroicons/react/24/outline';
 
 export interface TicketSettings {
     maxCount: number;
@@ -55,7 +55,7 @@ export default () => {
             <Form>
                 <FlashMessageRender byKey={'settings:general'} className={'mb-2'} />
                 <div css={tw`grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6`}>
-                    <AdminBox title={'Maximum Ticket Count'} icon={faFirstOrder}>
+                    <AdminBox title={'Maximum Ticket Count'} icon={HashtagIcon}>
                         <div>
                             <div>
                                 <Label className={'mt-1 mr-2'}>What should the limit be?</Label>

@@ -1,5 +1,3 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArchive, faLock } from '@fortawesome/free-solid-svg-icons';
 import { format, formatDistanceToNow } from 'date-fns';
 import Spinner from '@/elements/Spinner';
 import { bytesToString } from '@/lib/formatters';
@@ -12,6 +10,8 @@ import { getBackups } from '@/api/routes/server/backups';
 import { type Backup } from '@definitions/server';
 import { SocketEvent } from '@server/events';
 import { useState } from 'react';
+import { ArchiveBoxIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     backup: Backup;
@@ -54,9 +54,9 @@ export default ({ backup }: Props) => {
                 <div css={tw`mr-4`}>
                     {backup.completedAt !== null ? (
                         backup.isLocked ? (
-                            <FontAwesomeIcon icon={faLock} css={tw`text-yellow-500 mx-3`} size={'lg'} />
+                            <Icon icon={LockClosedIcon} css={tw`text-yellow-500 mx-3`} size={'lg'} />
                         ) : (
-                            <FontAwesomeIcon icon={faArchive} css={tw`text-neutral-300 mx-3`} size={'lg'} />
+                            <Icon icon={ArchiveBoxIcon} css={tw`text-neutral-300 mx-3`} size={'lg'} />
                         )
                     ) : (
                         <Spinner size={'small'} />

@@ -1,16 +1,16 @@
-import { faBalanceScale } from '@fortawesome/free-solid-svg-icons';
 import { useFormikContext } from 'formik';
 import tw from 'twin.macro';
 
 import AdminBox from '@/elements/AdminBox';
 import Field from '@/elements/Field';
 import FormikSwitch from '@/elements/FormikSwitch';
+import { ScaleIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { isSubmitting } = useFormikContext();
 
     return (
-        <AdminBox icon={faBalanceScale} title={'Resources'} isLoading={isSubmitting}>
+        <AdminBox icon={ScaleIcon} title={'Resources'} isLoading={isSubmitting}>
             <div css={tw`grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6`}>
                 <Field
                     id={'limits.cpu'}

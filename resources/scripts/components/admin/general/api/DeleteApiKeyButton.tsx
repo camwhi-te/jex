@@ -3,8 +3,8 @@ import useFlash from '@/plugins/useFlash';
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button';
 import { deleteApiKey } from '@/api/routes/admin/apiKeys';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ id }: { id: number }) => {
     const [visible, setVisible] = useState<boolean>(false);
@@ -31,7 +31,7 @@ export default ({ id }: { id: number }) => {
                 Deleting this key will instantly remove all access. You will not be able to reverse this action!
             </Dialog.Confirm>
             <Button.Danger className={'mt-2'} size={Button.Sizes.Small} onClick={() => setVisible(true)}>
-                <FontAwesomeIcon icon={faTrash} />
+                <Icon icon={TrashIcon} />
             </Button.Danger>
         </>
     );

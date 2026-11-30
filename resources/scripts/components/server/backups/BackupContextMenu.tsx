@@ -1,13 +1,4 @@
 import { Dispatch, SetStateAction, useState } from 'react';
-import {
-    faBoxOpen,
-    faCloudDownloadAlt,
-    faEllipsisH,
-    faLock,
-    faTrashAlt,
-    faUnlock,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { getBackupUrl } from '@/api/routes/server/backups';
 import useFlash from '@/plugins/useFlash';
 import { deleteBackup, restoreBackup, getBackups } from '@/api/routes/server/backups';
@@ -20,6 +11,15 @@ import http, { httpErrorToHuman } from '@/api/http';
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button';
 import SpinnerOverlay from '@/elements/SpinnerOverlay';
+import {
+    ArchiveBoxIcon,
+    CloudArrowDownIcon,
+    EllipsisHorizontalIcon,
+    LockClosedIcon,
+    TrashIcon,
+    LockOpenIcon,
+} from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     backup: Backup;
@@ -164,43 +164,38 @@ export default ({ backup, visible, setVisible }: Props) => {
                 This is a permanent operation. The backup cannot be recovered once deleted.
             </Dialog.Confirm>
             {!backup.completedAt ? (
-                <FontAwesomeIcon
-                    size={'lg'}
-                    icon={faTrashAlt}
-                    className={'text-red-400'}
-                    onClick={() => setModal('delete')}
-                />
+                <Icon size={'lg'} icon={TrashIcon} className={'text-red-400'} onClick={() => setModal('delete')} />
             ) : (
-                <FontAwesomeIcon icon={faEllipsisH} onClick={() => setVisible(visible => !visible)} size={'lg'} />
+                <Icon icon={EllipsisHorizontalIcon} onClick={() => setVisible(visible => !visible)} size={'lg'} />
             )}
             <Dialog open={visible} onClose={() => setVisible(false)} title={'Edit Backup'}>
                 <SpinnerOverlay visible={loading} />
                 <div css={tw`text-sm grid grid-cols-2 lg:grid-cols-3 gap-4`}>
                     <Can action={'backup.download'}>
                         <Button onClick={doDownload}>
-                            <FontAwesomeIcon fixedWidth icon={faCloudDownloadAlt} css={tw`text-xs`} />
+                            <Icon fixedWidth icon={CloudArrowDownIcon} css={tw`text-xs`} />
                             <span css={tw`ml-2`}>Download</span>
                         </Button>
                     </Can>
                     <Can action={'backup.restore'}>
                         <Button onClick={() => setModal('restore')}>
-                            <FontAwesomeIcon fixedWidth icon={faBoxOpen} css={tw`text-xs`} />
+                            <Icon fixedWidth icon={ArchiveBoxIcon} css={tw`text-xs`} />
                             <span css={tw`ml-2`}>Restore</span>
                         </Button>
                     </Can>
                     <Can action={'backup.delete'}>
                         <>
                             <Button onClick={onLockToggle}>
-                                <FontAwesomeIcon
+                                <Icon
                                     fixedWidth
-                                    icon={backup.isLocked ? faUnlock : faLock}
+                                    icon={backup.isLocked ? LockOpenIcon : LockClosedIcon}
                                     css={tw`text-xs mr-2`}
                                 />
                                 {backup.isLocked ? 'Unlock' : 'Lock'}
                             </Button>
                             {!backup.isLocked && (
                                 <Button.Danger onClick={() => setModal('delete')}>
-                                    <FontAwesomeIcon fixedWidth icon={faTrashAlt} css={tw`text-xs`} />
+                                    <Icon fixedWidth icon={TrashIcon} css={tw`text-xs`} />
                                     <span css={tw`ml-2`}>Delete</span>
                                 </Button.Danger>
                             )}

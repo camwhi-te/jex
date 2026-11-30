@@ -1,8 +1,6 @@
 import { Dialog } from '@/elements/dialog';
 import { Button } from '@/elements/button';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { faPlus, faPlusCircle, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { addServerToGroup, deleteServerGroup, getServerGroups } from '@/api/routes/server/groups';
 import { type ServerGroup } from '@definitions/server';
 import ModifyServerGroup from '@account/groups/ModifyServerGroup';
@@ -10,6 +8,8 @@ import Pill from '@/elements/Pill';
 import Spinner from '@/elements/Spinner';
 import useFlash from '@/plugins/useFlash';
 import FlashMessageRender from '@/elements/FlashMessageRender';
+import { PlusIcon, PlusCircleIcon, TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export interface VisibleDialog {
     open: 'index' | 'modify' | 'delete' | 'add' | 'none';
@@ -76,7 +76,7 @@ export default ({ open, setOpen, groups, setGroups }: Props) => {
                                         onAdd(group.id);
                                     }}
                                 >
-                                    <FontAwesomeIcon icon={faPlusCircle} size={'sm'} />
+                                    <Icon icon={PlusCircleIcon} size={'sm'} />
                                 </div>
                             </Pill>
                         ))}
@@ -94,7 +94,7 @@ export default ({ open, setOpen, groups, setGroups }: Props) => {
             >
                 <div className={'absolute top-4 right-16'}>
                     <Button size={Button.Sizes.Small} onClick={() => setOpen({ open: 'modify' })}>
-                        <FontAwesomeIcon icon={faPlus} className={'mr-1'} /> Create
+                        <Icon icon={PlusIcon} className={'mr-1'} /> Create
                     </Button>
                 </div>
                 {groups ? (
@@ -116,7 +116,7 @@ export default ({ open, setOpen, groups, setGroups }: Props) => {
                                         'absolute right-4 my-auto text-red-500/75 hover:text-red-400 transition duration-250'
                                     }
                                 >
-                                    <FontAwesomeIcon icon={faTrash} size={'sm'} />
+                                    <Icon icon={TrashIcon} size={'sm'} />
                                 </div>
                             </Pill>
                         ))}

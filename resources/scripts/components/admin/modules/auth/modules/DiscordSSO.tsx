@@ -7,12 +7,12 @@ import Input from '@/elements/Input';
 import AdminBox from '@/elements/AdminBox';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { Dialog } from '@/elements/dialog';
-import { faDiscord } from '@fortawesome/free-brands-svg-icons';
 import RequiredFieldIcon from '@/elements/RequiredFieldIcon';
 import useStatus from '@/plugins/useStatus';
 import { toggleModule, updateModule } from '@/api/routes/admin/auth';
 import { Alert } from '@/elements/alert';
 import { colors } from '@/lib/theme';
+import { DiscordIcon } from '@/elements/CustomIcons';
 
 export default () => {
     const { status, setStatus } = useStatus();
@@ -48,7 +48,7 @@ export default () => {
     return (
         <AdminBox
             title={'Discord SSO Module'}
-            icon={faDiscord}
+            icon={DiscordIcon}
             byKey={'auth:modules:discord'}
             status={status}
             canDelete

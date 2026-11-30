@@ -3,10 +3,10 @@ import Label from '@/elements/Label';
 import { Form, Formik } from 'formik';
 import AdminBox from '@/elements/AdminBox';
 import { useStoreState } from '@/state/hooks';
-import { faKey, faUser } from '@fortawesome/free-solid-svg-icons';
 import { AISettings, updateSettings } from '@/api/routes/admin/ai';
 import useFlash from '@/plugins/useFlash';
 import { Button } from '@/elements/button';
+import { KeyIcon, UserIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { clearFlashes, clearAndAddHttpError, addFlash } = useFlash();
@@ -40,7 +40,7 @@ export default () => {
         >
             <Form>
                 <div className={'grid lg:grid-cols-4 gap-4'}>
-                    <AdminBox title={'Client-side AI'} icon={faUser}>
+                    <AdminBox title={'Client-side AI'} icon={UserIcon}>
                         <div>
                             <div className={'inline-flex'}>
                                 <Label className={'mt-1 mr-2'}>Allow standard users to use AI?</Label>
@@ -57,7 +57,7 @@ export default () => {
                             </p>
                         </div>
                     </AdminBox>
-                    <AdminBox title={'Modify API Key'} icon={faKey}>
+                    <AdminBox title={'Modify API Key'} icon={KeyIcon}>
                         <div>
                             <Field id={'key'} name={'key'} type={'input'} />
                             <p className={'text-gray-400 text-xs mt-1.5'}>

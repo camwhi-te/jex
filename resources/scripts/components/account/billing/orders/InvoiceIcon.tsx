@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faReceipt } from '@fortawesome/free-solid-svg-icons';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import useFlash from '@/plugins/useFlash';
 import { downloadInvoice } from '@/api/routes/account/billing/orders';
 import { Order } from '@definitions/account/billing';
+import { DocumentCurrencyDollarIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ order }: { order: Order }) => {
     const [downloading, setDownloading] = useState(false);
@@ -15,7 +15,7 @@ export default ({ order }: { order: Order }) => {
     if (!invoice) {
         return (
             <Tooltip content={'Your invoice is still being generated — check back shortly.'}>
-                <FontAwesomeIcon icon={faReceipt} className={'text-gray-500 cursor-default'} />
+                <Icon icon={DocumentCurrencyDollarIcon} className={'text-gray-500 cursor-default'} />
             </Tooltip>
         );
     }
@@ -37,7 +37,7 @@ export default ({ order }: { order: Order }) => {
                 disabled={downloading}
                 className={'text-gray-400 hover:text-neutral-100 transition-colors duration-150 disabled:opacity-50'}
             >
-                <FontAwesomeIcon icon={faReceipt} />
+                <Icon icon={DocumentCurrencyDollarIcon} />
             </button>
         </Tooltip>
     );

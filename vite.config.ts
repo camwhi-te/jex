@@ -50,7 +50,7 @@ export default defineConfig({
                     if (/[\\/](react|preact|scheduler)[\\/]/.test(id)) return 'vendor-react';
                     if (id.includes('react-router') || id.includes('react-dom')) return 'vendor-react';
                     if (id.includes('styled-components') || id.includes('framer-motion')) return 'vendor-styling';
-                    if (id.includes('@fortawesome') || id.includes('@heroicons')) return 'vendor-icons';
+                    if (id.includes('@heroicons')) return 'vendor-icons';
                     if (id.includes('i18next')) return 'vendor-i18n';
                     if (id.includes('chart.js') || id.includes('react-chartjs-2')) return 'vendor-charts';
                     if (id.includes('xterm')) return 'vendor-xterm';

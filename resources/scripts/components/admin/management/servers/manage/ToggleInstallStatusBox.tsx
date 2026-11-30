@@ -1,12 +1,12 @@
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
-import { faDownload } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import { useServerFromRoute } from '@/api/routes/admin/servers';
 import useFlash from '@/plugins/useFlash';
 import { toggleServerInstallStatus as toggleInstallStatus } from '@/api/routes/admin/servers';
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { data: server } = useServerFromRoute();
@@ -46,7 +46,7 @@ export default () => {
                 Are you sure you wish to change the install status of this server?
             </Dialog.Confirm>
             <div css={tw`h-auto flex flex-col`}>
-                <AdminBox icon={faDownload} title={'Install Status'} css={tw`relative w-full`}>
+                <AdminBox icon={ArrowDownTrayIcon} title={'Install Status'} css={tw`relative w-full`}>
                     <Button.Info size={Button.Sizes.Large} css={tw`w-full`} onClick={() => setVisible(true)}>
                         Set Server as {server.status === 'installing' ? 'Active' : 'Installing'}
                     </Button.Info>

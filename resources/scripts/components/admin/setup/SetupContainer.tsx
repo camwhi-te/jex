@@ -1,11 +1,11 @@
 import { Button } from '@/elements/button';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight, faCheckCircle, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useEffect, useState } from 'react';
 import ThemeSelect from './ThemeSelect';
 import MigrationChecker from './MigrationChecker';
 import ModeSelection from './ModeSelection';
 import { finishSetup } from '@/api/setup';
+import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const [stage, setStage] = useState<number>(1);
@@ -54,20 +54,20 @@ export default () => {
                 <div className={'absolute bottom-12 right-12 space-x-2'}>
                     {stage > 1 ? (
                         <Button.Text onClick={() => setStage(stage - 1)} variant={Button.Variants.Secondary}>
-                            Go Back <FontAwesomeIcon icon={faArrowLeft} className={'ml-2 mt-1'} />
+                            Go Back <Icon icon={ArrowLeftIcon} className={'ml-2 mt-1'} />
                         </Button.Text>
                     ) : (
                         <Button.Text onClick={doFinish} variant={Button.Variants.Secondary}>
-                            Skip Setup <FontAwesomeIcon icon={faXmark} className={'ml-2 mt-1'} />
+                            Skip Setup <Icon icon={XMarkIcon} className={'ml-2 mt-1'} />
                         </Button.Text>
                     )}
                     {stage < 5 ? (
                         <Button onClick={() => setStage(stage + 1)}>
-                            Continue <FontAwesomeIcon icon={faArrowRight} className={'ml-2 mt-1'} />
+                            Continue <Icon icon={ArrowRightIcon} className={'ml-2 mt-1'} />
                         </Button>
                     ) : (
                         <Button onClick={doFinish}>
-                            Finish <FontAwesomeIcon icon={faCheckCircle} className={'ml-2 mt-1'} />
+                            Finish <Icon icon={CheckCircleIcon} className={'ml-2 mt-1'} />
                         </Button>
                     )}
                 </div>

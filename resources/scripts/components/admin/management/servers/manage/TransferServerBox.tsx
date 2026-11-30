@@ -3,13 +3,13 @@ import { useState, useEffect } from 'react';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
 import { Dialog } from '@/elements/dialog';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExchangeAlt, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import { useServerFromRoute } from '@/api/routes/admin/servers';
 import useFlash from '@/plugins/useFlash';
 import { transferServerEntry as transferServer } from '@/api/routes/admin/servers';
 import { searchNodes, getAllocations } from '@/api/routes/admin/nodes';
 import type { Node, Allocation } from '@definitions/admin';
+import { ArrowsRightLeftIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const { data: server } = useServerFromRoute();
@@ -130,7 +130,7 @@ export default () => {
             >
                 <div css={tw`space-y-4`}>
                     <p css={tw`text-sm text-neutral-400`}>
-                        <FontAwesomeIcon icon={faExclamationTriangle} className={'mr-1 text-yellow-500'} />
+                        <Icon icon={ExclamationTriangleIcon} className={'mr-1 text-yellow-500'} />
                         Transferring a server will move all of its files to a new node. The server will be stopped
                         during this process and may experience downtime.
                     </p>
@@ -198,7 +198,7 @@ export default () => {
                 </div>
             </Dialog>
             <div css={tw`h-auto flex flex-col`}>
-                <AdminBox icon={faExchangeAlt} title={'Transfer Server'} css={tw`relative w-full`}>
+                <AdminBox icon={ArrowsRightLeftIcon} title={'Transfer Server'} css={tw`relative w-full`}>
                     <Button size={Button.Sizes.Large} css={tw`w-full`} onClick={() => setVisible(true)}>
                         Transfer Server
                     </Button>

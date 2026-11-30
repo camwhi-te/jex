@@ -14,13 +14,12 @@ import Spinner from '@/elements/Spinner';
 import FlashMessageRender from '@/elements/FlashMessageRender';
 import type { ApplicationStore } from '@/state';
 import type { User } from '@definitions/admin';
-import { BanknotesIcon, ClockIcon, CogIcon, ServerIcon, UserIcon } from '@heroicons/react/24/outline';
+import { BanknotesIcon, ClockIcon, CogIcon, ServerIcon, UserIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
 import UserBillingContainer from '@admin/management/users/view/BillingContainer';
 import { useStoreState } from '@/state/hooks';
 import ManageContainer from './view/ManageContainer';
 import { Button } from '@/elements/button';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import Icon from '@/elements/Icon';
 
 interface ctx {
     user: User | undefined;
@@ -85,7 +84,7 @@ const UserRouter = () => {
                 <div css={tw`flex ml-auto pl-4`}>
                     <Link to={'/admin/users'}>
                         <Button>
-                            <FontAwesomeIcon icon={faArrowLeft} className={'mr-2 my-auto'} /> Back to Users
+                            <Icon icon={ArrowLeftIcon} className={'mr-2 my-auto'} /> Back to Users
                         </Button>
                     </Link>
                 </div>

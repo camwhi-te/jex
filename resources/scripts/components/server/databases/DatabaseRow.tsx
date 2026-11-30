@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDatabase, faEye, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
 import Modal from '@/elements/Modal';
 import { Form, Formik, FormikHelpers } from 'formik';
 import Field from '@/elements/Field';
@@ -19,6 +17,8 @@ import Label from '@/elements/Label';
 import Input from '@/elements/Input';
 import GreyRowBox from '@/elements/GreyRowBox';
 import CopyOnClick from '@/elements/CopyOnClick';
+import { CircleStackIcon, EyeIcon, TrashIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 interface Props {
     database: Database;
@@ -139,7 +139,7 @@ export default ({ database, className }: Props) => {
             </Modal>
             <GreyRowBox $hoverable={false} className={className} css={tw`mb-2`}>
                 <div css={tw`hidden md:block`}>
-                    <FontAwesomeIcon icon={faDatabase} fixedWidth />
+                    <Icon icon={CircleStackIcon} fixedWidth />
                 </div>
                 <div css={tw`flex-1 ml-4`}>
                     <CopyOnClick text={database.name}>
@@ -164,11 +164,11 @@ export default ({ database, className }: Props) => {
                 </div>
                 <div css={tw`ml-8`}>
                     <Button css={tw`mr-2`} onClick={() => setConnectionVisible(true)}>
-                        <FontAwesomeIcon icon={faEye} fixedWidth />
+                        <Icon icon={EyeIcon} fixedWidth />
                     </Button>
                     <Can action={'database.delete'}>
                         <Button color={'red'} onClick={() => setVisible(true)}>
-                            <FontAwesomeIcon icon={faTrashAlt} fixedWidth />
+                            <Icon icon={TrashIcon} fixedWidth />
                         </Button>
                     </Can>
                 </div>

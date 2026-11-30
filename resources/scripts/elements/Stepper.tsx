@@ -1,13 +1,12 @@
 import classNames from 'classnames';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { Link } from 'react-router-dom';
+import Icon, { type IconType } from '@/elements/Icon';
 
 interface Props {
     link?: string;
     content: string;
     className?: string;
-    icon: IconDefinition;
+    icon: IconType;
 }
 
 export default ({ className, icon, content, link }: Props) => {
@@ -24,7 +23,7 @@ export default ({ className, icon, content, link }: Props) => {
             >
                 <div className={'flex items-center justify-between font-semibold'}>
                     <Link to={link ?? ''}>{content}</Link>
-                    <FontAwesomeIcon icon={icon} />
+                    <Icon icon={icon} />
                 </div>
             </div>
         </li>

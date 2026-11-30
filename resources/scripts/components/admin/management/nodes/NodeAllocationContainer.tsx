@@ -1,4 +1,3 @@
-import { faNetworkWired } from '@fortawesome/free-solid-svg-icons';
 import { useParams } from 'react-router-dom';
 import tw from 'twin.macro';
 
@@ -7,6 +6,7 @@ import AllocationTable from '@admin/management/nodes/allocations/AllocationTable
 import CreateAllocationForm from '@admin/management/nodes/allocations/CreateAllocationForm';
 import DeleteAllAllocationsButton from './allocations/DeleteAllAllocationsButton';
 import FlashMessageRender from '@/elements/FlashMessageRender';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const params = useParams<'id'>();
@@ -20,7 +20,7 @@ export default () => {
                 </div>
 
                 <div css={tw`lg:col-span-4`}>
-                    <AdminBox icon={faNetworkWired} title={'Allocations'} css={tw`h-auto w-full`}>
+                    <AdminBox icon={GlobeAltIcon} title={'Allocations'} css={tw`h-auto w-full`}>
                         <CreateAllocationForm nodeId={Number(params.id)} />
                     </AdminBox>
                     <div className={'text-right mt-4'}>

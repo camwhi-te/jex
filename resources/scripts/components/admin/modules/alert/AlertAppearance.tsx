@@ -1,9 +1,7 @@
 import { Alert } from '@/elements/alert';
 import AdminBox from '@/elements/AdminBox';
 import { useStoreActions, useStoreState } from '@/state/hooks';
-import { faCircle, faDesktop, faList } from '@fortawesome/free-solid-svg-icons';
 import FlashMessageRender from '@/elements/FlashMessageRender';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ReactNode, useState } from 'react';
 import classNames from 'classnames';
 import { updateAlertSettings } from '@/api/routes/admin/alerts';
@@ -14,6 +12,9 @@ import useStatus from '@/plugins/useStatus';
 import { Dialog } from '@/elements/dialog';
 import { capitalize } from '@/lib/strings';
 import { colors } from '@/lib/theme';
+import { CircleIcon } from '@/elements/CustomIcons';
+import { ComputerDesktopIcon, ListBulletIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 const DemoBox = ({ children, selected }: { children: ReactNode; selected: boolean }) => {
     const { primary } = colors;
@@ -27,9 +28,9 @@ const DemoBox = ({ children, selected }: { children: ReactNode; selected: boolea
             style={{ borderColor: primary }}
         >
             <div className={'absolute top-0 right-0 p-2 text-gray-400 text-xs font-semibold'}>
-                <FontAwesomeIcon icon={faCircle} className={'text-green-500/75 mx-0.5'} size={'xs'} />
-                <FontAwesomeIcon icon={faCircle} className={'text-yellow-500/75 mx-0.5'} size={'xs'} />
-                <FontAwesomeIcon icon={faCircle} className={'text-red-500/75 mx-0.5'} size={'xs'} />
+                <Icon icon={CircleIcon} className={'text-green-500/75 mx-0.5'} size={'xs'} />
+                <Icon icon={CircleIcon} className={'text-yellow-500/75 mx-0.5'} size={'xs'} />
+                <Icon icon={CircleIcon} className={'text-red-500/75 mx-0.5'} size={'xs'} />
             </div>
             {children}
         </div>
@@ -72,7 +73,7 @@ export default () => {
                 {alert.content}
             </Dialog.Confirm>
             <FlashMessageRender byKey={'alerts:view'} className={'mb-2'} />
-            <AdminBox title={'Preview'} icon={faDesktop}>
+            <AdminBox title={'Preview'} icon={ComputerDesktopIcon}>
                 {alert.enabled && alert.position === 'top-center' ? (
                     <Alert type={alert.type}>{alert.content}</Alert>
                 ) : alert.position === 'bottom-right' ? (
@@ -104,7 +105,7 @@ export default () => {
                 )}
             </AdminBox>
             <div className={'mt-6'}>
-                <AdminBox title={'Alert Format'} icon={faList} status={status}>
+                <AdminBox title={'Alert Format'} icon={ListBulletIcon} status={status}>
                     <div className={'grid md:grid-cols-4 gap-8'}>
                         <div onClick={() => submit('top-center' as AlertPosition)}>
                             <DemoBox selected={alert.position === 'top-center'}>

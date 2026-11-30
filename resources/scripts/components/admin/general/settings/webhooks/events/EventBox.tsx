@@ -3,9 +3,9 @@ import { WebhookEvent } from '@definitions/admin';
 import AdminBox from '@/elements/AdminBox';
 import Pill from '@/elements/Pill';
 import useStatus from '@/plugins/useStatus';
-import { faXmarkCircle, faPlusCircle } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
+import { XCircleIcon, PlusCircleIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default ({ event }: { event: WebhookEvent }) => {
     if (!event) return <></>;
@@ -41,13 +41,13 @@ export default ({ event }: { event: WebhookEvent }) => {
                     onClick={() => doToggle(event)}
                 >
                     {event.enabled ? (
-                        <FontAwesomeIcon
-                            icon={faXmarkCircle}
+                        <Icon
+                            icon={XCircleIcon}
                             className={'text-red-400 hover:text-red-300 transition duration-250'}
                         />
                     ) : (
-                        <FontAwesomeIcon
-                            icon={faPlusCircle}
+                        <Icon
+                            icon={PlusCircleIcon}
                             className={'text-green-400 hover:text-green-300 transition duration-250'}
                         />
                     )}

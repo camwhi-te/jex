@@ -3,17 +3,6 @@ import { Link, NavLink } from 'react-router-dom';
 import AdminContentBlock from '@/elements/AdminContentBlock';
 import { Button } from '@/elements/button';
 import { RealFilters, useGetUsers, Context as UsersContext } from '@/api/routes/admin/users';
-import {
-    faIdBadge,
-    faLock,
-    faLockOpen,
-    faPlus,
-    faUser,
-    faUserCheck,
-    faUserGear,
-    faUserSlash,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useContext } from 'react';
 import AdminTable, {
     ContentWrapper,
@@ -28,8 +17,20 @@ import AdminTable, {
 } from '@/elements/AdminTable';
 import Pill from '@/elements/Pill';
 import { SubNavigation, SubNavigationLink } from '../../SubNavigation';
-import { UsersIcon, UserPlusIcon } from '@heroicons/react/24/outline';
+import {
+    UsersIcon,
+    UserPlusIcon,
+    IdentificationIcon,
+    LockClosedIcon,
+    LockOpenIcon,
+    PlusIcon,
+    UserIcon,
+    CheckBadgeIcon,
+    WrenchScrewdriverIcon,
+    UserMinusIcon,
+} from '@heroicons/react/24/outline';
 import { colors } from '@/lib/theme';
+import Icon from '@/elements/Icon';
 
 function UsersContainer() {
     const { data: users, error, isValidating } = useGetUsers();
@@ -66,7 +67,7 @@ function UsersContainer() {
                 <div css={tw`flex ml-auto pl-4`}>
                     <Link to={'/admin/users/new'}>
                         <Button>
-                            <FontAwesomeIcon icon={faPlus} className={'mr-2 my-auto'} /> New User
+                            <Icon icon={PlusIcon} className={'mr-2 my-auto'} /> New User
                         </Button>
                     </Link>
                 </div>
@@ -141,8 +142,8 @@ function UsersContainer() {
                                                 <td css={tw`px-6 text-sm text-neutral-200 text-left whitespace-nowrap`}>
                                                     {user.isUsingTwoFactor ? (
                                                         <Pill type={'success'}>
-                                                            <FontAwesomeIcon
-                                                                icon={faLock}
+                                                            <Icon
+                                                                icon={LockClosedIcon}
                                                                 className={'my-auto mr-1'}
                                                                 size={'sm'}
                                                             />{' '}
@@ -150,8 +151,8 @@ function UsersContainer() {
                                                         </Pill>
                                                     ) : (
                                                         <Pill type={'danger'}>
-                                                            <FontAwesomeIcon
-                                                                icon={faLockOpen}
+                                                            <Icon
+                                                                icon={LockOpenIcon}
                                                                 className={'my-auto mr-1'}
                                                                 size={'sm'}
                                                             />{' '}
@@ -162,8 +163,8 @@ function UsersContainer() {
                                                 <td className={'px-6 py-4 whitespace-nowrap text-sm text-neutral-50'}>
                                                     {user.state === 'suspended' ? (
                                                         <Pill type={'warn'}>
-                                                            <FontAwesomeIcon
-                                                                icon={faUserSlash}
+                                                            <Icon
+                                                                icon={UserMinusIcon}
                                                                 className={'my-auto mr-1'}
                                                                 size={'sm'}
                                                             />{' '}
@@ -171,8 +172,8 @@ function UsersContainer() {
                                                         </Pill>
                                                     ) : (
                                                         <Pill type={'success'}>
-                                                            <FontAwesomeIcon
-                                                                icon={faUserCheck}
+                                                            <Icon
+                                                                icon={CheckBadgeIcon}
                                                                 className={'my-auto mr-1'}
                                                                 size={'sm'}
                                                             />{' '}
@@ -184,8 +185,8 @@ function UsersContainer() {
                                                     {user.isRootAdmin || user.admin_role_id ? (
                                                         <>
                                                             <Pill type={'success'}>
-                                                                <FontAwesomeIcon
-                                                                    icon={faUserGear}
+                                                                <Icon
+                                                                    icon={WrenchScrewdriverIcon}
                                                                     className={'my-auto mr-1'}
                                                                     size={'sm'}
                                                                 />{' '}
@@ -193,8 +194,8 @@ function UsersContainer() {
                                                             </Pill>
                                                             {user.admin_role_id ? (
                                                                 <Pill type={'info'}>
-                                                                    <FontAwesomeIcon
-                                                                        icon={faIdBadge}
+                                                                    <Icon
+                                                                        icon={IdentificationIcon}
                                                                         className={'my-auto mr-1'}
                                                                         size={'sm'}
                                                                     />{' '}
@@ -202,8 +203,8 @@ function UsersContainer() {
                                                                 </Pill>
                                                             ) : (
                                                                 <Pill type={'warn'}>
-                                                                    <FontAwesomeIcon
-                                                                        icon={faIdBadge}
+                                                                    <Icon
+                                                                        icon={IdentificationIcon}
                                                                         className={'my-auto mr-1'}
                                                                         size={'sm'}
                                                                     />{' '}
@@ -213,8 +214,8 @@ function UsersContainer() {
                                                         </>
                                                     ) : (
                                                         <Pill type={'unknown'}>
-                                                            <FontAwesomeIcon
-                                                                icon={faUser}
+                                                            <Icon
+                                                                icon={UserIcon}
                                                                 className={'my-auto mr-1'}
                                                                 size={'sm'}
                                                             />{' '}

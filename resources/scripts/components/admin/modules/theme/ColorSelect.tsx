@@ -6,9 +6,8 @@ import Input from '@/elements/Input';
 import AdminBox from '@/elements/AdminBox';
 import Spinner from '@/elements/Spinner';
 import { updateColors } from '@/api/routes/admin/theme';
-import { CheckCircleIcon } from '@heroicons/react/24/outline';
+import { CheckCircleIcon, PaintBrushIcon } from '@heroicons/react/24/outline';
 import FlashMessageRender from '@/elements/FlashMessageRender';
-import { faPaintbrush } from '@fortawesome/free-solid-svg-icons';
 import { applyColor, resolveColor, THEME_COLORS, type ThemeColor } from '@/lib/theme';
 
 interface Props {
@@ -97,7 +96,7 @@ export default ({ setReload }: Props) => {
     };
 
     return (
-        <AdminBox title={'Color Selection'} icon={faPaintbrush}>
+        <AdminBox title={'Color Selection'} icon={PaintBrushIcon}>
             <FlashMessageRender byKey={'theme:colors'} className={'my-2'} />
             {loading && <Spinner className={'absolute top-0 right-0 m-3.5'} size={'small'} />}
             {success && <CheckCircleIcon className={'w-5 h-5 absolute top-0 right-0 m-3.5 text-green-500'} />}

@@ -4,10 +4,10 @@ import SpinnerOverlay from '@/elements/SpinnerOverlay';
 import Tooltip from '@/elements/tooltip/Tooltip';
 import { useFlashKey } from '@/plugins/useFlash';
 import { Dialog } from '@/elements/dialog';
-import { faCheckCircle, faExclamationTriangle, faExternalLink } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useStoreState } from 'easy-peasy';
 import { useEffect, useState } from 'react';
+import { CheckCircleIcon, ExclamationTriangleIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 export default () => {
     const [key, setKey] = useState<string>();
@@ -48,7 +48,7 @@ export default () => {
                     className={'text-blue-400'}
                 >
                     AI Studio
-                    <FontAwesomeIcon icon={faExternalLink} className={'mb-1.5 ml-0.5 h-2 w-2'} />
+                    <Icon icon={ArrowTopRightOnSquareIcon} className={'mb-1.5 ml-0.5 h-2 w-2'} />
                 </a>
                 &nbsp;and obtain an API key to use.
             </p>
@@ -56,13 +56,10 @@ export default () => {
                 <Input placeholder={'Enter API key here...'} onChange={e => setKey(e.currentTarget.value)} />
                 {!key || key.length < 30 || key.length > 60 ? (
                     <Tooltip placement={'right'} content={'You must enter a valid Google AI key to continue.'}>
-                        <FontAwesomeIcon
-                            icon={faExclamationTriangle}
-                            className={'absolute top-1/3 right-4 text-yellow-500'}
-                        />
+                        <Icon icon={ExclamationTriangleIcon} className={'absolute top-1/3 right-4 text-yellow-500'} />
                     </Tooltip>
                 ) : (
-                    <FontAwesomeIcon icon={faCheckCircle} className={'absolute top-1/3 right-4 text-green-500'} />
+                    <Icon icon={CheckCircleIcon} className={'absolute top-1/3 right-4 text-green-500'} />
                 )}
             </div>
         </Dialog>

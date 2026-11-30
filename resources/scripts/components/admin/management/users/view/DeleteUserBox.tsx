@@ -1,13 +1,13 @@
 import tw from 'twin.macro';
 import AdminBox from '@/elements/AdminBox';
 import { Button } from '@/elements/button';
-import { faUserSlash } from '@fortawesome/free-solid-svg-icons';
 import { Dialog } from '@/elements/dialog';
 import { useState } from 'react';
 import useFlash from '@/plugins/useFlash';
 import { Context } from '@admin/management/users/UserRouter';
 import { deleteUser } from '@/api/routes/admin/users';
 import { useNavigate } from 'react-router-dom';
+import { UserMinusIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const navigate = useNavigate();
@@ -39,7 +39,7 @@ export default () => {
                 Are you sure you wish to delete this user? They will not be able to access the Panel anymore!
             </Dialog.Confirm>
             <div css={tw`h-auto flex flex-col`}>
-                <AdminBox icon={faUserSlash} title={'Delete User'} css={tw`relative w-full`}>
+                <AdminBox icon={UserMinusIcon} title={'Delete User'} css={tw`relative w-full`}>
                     <Button.Danger size={Button.Sizes.Large} css={tw`w-full`} onClick={() => setVisible(true)}>
                         Delete User
                     </Button.Danger>

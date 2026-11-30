@@ -1,8 +1,6 @@
 import { memo, useCallback, useState } from 'react';
 import isEqual from 'react-fast-compare';
 import tw from 'twin.macro';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faNetworkWired } from '@fortawesome/free-solid-svg-icons';
 import InputSpinner from '@/elements/InputSpinner';
 import { Textarea } from '@/elements/Input';
 import Can from '@/elements/Can';
@@ -18,6 +16,8 @@ import CopyOnClick from '@/elements/CopyOnClick';
 import DeleteAllocationButton from '@server/network/DeleteAllocationButton';
 import { ip } from '@/lib/formatters';
 import Code from '@/elements/Code';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
+import Icon from '@/elements/Icon';
 
 const Label = styled.label`
     ${tw`uppercase text-xs mt-1 text-neutral-400 block px-1 select-none transition-colors duration-150`}
@@ -61,7 +61,7 @@ const AllocationRow = ({ allocation }: Props) => {
         <GreyRowBox $hoverable={false} className={'mt-2 flex-wrap md:flex-nowrap'}>
             <div className={'flex w-full items-center md:w-auto'}>
                 <div className={'pl-4 pr-6 text-neutral-400'}>
-                    <FontAwesomeIcon icon={faNetworkWired} />
+                    <Icon icon={GlobeAltIcon} />
                 </div>
                 <div className={'mr-4 flex-1 md:w-40'}>
                     {allocation.alias ? (

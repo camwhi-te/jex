@@ -2,11 +2,11 @@ import useFlash from '@/plugins/useFlash';
 import Label from '@/elements/Label';
 import Select from '@/elements/Select';
 import AdminBox from '@/elements/AdminBox';
-import { faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import { useStoreState } from '@/state/hooks';
 import { Alert } from '@/elements/alert';
 import useStatus from '@/plugins/useStatus';
 import { updateModule } from '@/api/routes/admin/auth';
+import { UserPlusIcon } from '@heroicons/react/24/outline';
 
 export default () => {
     const { status, setStatus } = useStatus();
@@ -28,7 +28,7 @@ export default () => {
     };
 
     return (
-        <AdminBox title={'Registration Module'} icon={faUserPlus} byKey={'auth:registration'} status={status}>
+        <AdminBox title={'Registration Module'} icon={UserPlusIcon} byKey={'auth:registration'} status={status}>
             <div>
                 <Label>Allow User Registration</Label>
                 <Select
