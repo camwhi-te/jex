@@ -26,7 +26,7 @@ function AdminRouter() {
 
     const activityEnabled: boolean = settings.activity.enabled.admin;
 
-    const categories = ['general', 'modules', 'appearance', 'management', 'services'] as const;
+    const categories = ['general', 'modules', 'management', 'services'] as const;
     const [collapsed, setCollapsed] = usePersistedState<boolean>(`sidebar_admin_${user.uuid}`, false);
 
     const canAccess = (route: (typeof routes.admin)[number]): boolean =>

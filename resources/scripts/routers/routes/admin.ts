@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import * as Icon from '@heroicons/react/24/outline';
-import { route, type AdminRouteDefinition } from '@/routers/routes/utils';
+import { redirectTo, route, type AdminRouteDefinition } from '@/routers/routes/utils';
 
 import ServerPresetContainer from '@/components/admin/management/servers/presets/ServerPresetContainer';
 import ServerPresetViewContainer from '@/components/admin/management/servers/presets/ServerPresetViewContainer';
@@ -16,8 +16,7 @@ const BillingRouter = lazy(() => import('@/components/admin/modules/billing/Bill
 const TicketRouter = lazy(() => import('@/components/admin/modules/tickets/TicketRouter'));
 const AIRouter = lazy(() => import('@/components/admin/modules/ai/AIRouter'));
 const WebhookRouter = lazy(() => import('@/components/admin/general/settings/webhooks/WebhookRouter'));
-const ThemeContainer = lazy(() => import('@/components/admin/modules/theme/ThemeContainer'));
-const AlertRouter = lazy(() => import('@/components/admin/modules/alert/AlertRouter'));
+const AppearanceRouter = lazy(() => import('@/components/admin/modules/appearance/AppearanceRouter'));
 
 const NodeRouter = lazy(() => import('@/components/admin/management/nodes/NodeRouter'));
 const NodesContainer = lazy(() => import('@/components/admin/management/nodes/NodesContainer'));
@@ -25,8 +24,6 @@ const NewNodeContainer = lazy(() => import('@/components/admin/management/nodes/
 
 const DatabaseEditContainer = lazy(() => import('@/components/admin/management/databases/DatabaseEditContainer'));
 const DatabasesContainer = lazy(() => import('@/components/admin/management/databases/DatabasesContainer'));
-
-const LinksContainer = lazy(() => import('@/components/admin/modules/links/LinksContainer'));
 
 const ServersContainer = lazy(() => import('@/components/admin/management/servers/ServersContainer'));
 const NewServerContainer = lazy(() => import('@/components/admin/management/servers/NewServerContainer'));
@@ -108,27 +105,16 @@ const admin: AdminRouteDefinition[] = [
         permission: 'ai.read',
     }),
 
-    /**
-     * Admin - Appearance Routes
-     */
-    route('theme', ThemeContainer, {
-        name: 'Theme',
-        icon: Icon.PencilSquareIcon,
-        category: 'appearance',
-        permission: 'theme.read',
+    route('appearance/*', AppearanceRouter, {
+        name: 'Appearance',
+        icon: Icon.PaintBrushIcon,
+        category: 'modules',
+        permission: ['theme.read', 'links.read', 'alerts.read'],
     }),
-    route('links/*', LinksContainer, {
-        name: 'Links',
-        icon: Icon.LinkIcon,
-        category: 'appearance',
-        permission: 'links.read',
-    }),
-    route('alerts/*', AlertRouter, {
-        name: 'Alerts',
-        icon: Icon.ShieldExclamationIcon,
-        category: 'appearance',
-        permission: 'alerts.read',
-    }),
+    // These pages now live as tabs under Appearance; keep old links working.
+    route('theme', redirectTo('/admin/appearance')),
+    route('links/*', redirectTo('/admin/appearance/links')),
+    route('alerts/*', redirectTo('/admin/appearance/alerts')),
 
     /**
      * Admin - Management Routes

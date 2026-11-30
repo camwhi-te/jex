@@ -17,7 +17,7 @@ export interface ServerRouteDefinition extends RouteDefinition {
 }
 
 export interface AdminRouteDefinition extends RouteDefinition {
-    category?: 'general' | 'modules' | 'appearance' | 'management' | 'services';
+    category?: 'general' | 'modules' | 'management' | 'services';
     advanced?: boolean;
     permission?: string | string[];
 }
