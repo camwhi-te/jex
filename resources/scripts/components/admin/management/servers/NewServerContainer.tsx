@@ -55,19 +55,52 @@ function InternalForm() {
         setFieldValue('image', Object.values(egg.dockerImages)[0] ?? '');
     }, [egg]);
 
-    const loadOptions = async (inputValue: string, callback: (options: Option[]) => void) => {
+    // Unassigned allocations on the selected node, shown before the user types anything.
+    const [allocationOptions, setAllocationOptions] = useState<Option[] | null>(null);
+    const [allocation, setAllocation] = useState<Option | null>(null);
+
+    const fetchAllocationOptions = (nodeId: number, search = ''): Promise<Option[]> =>
+        getAllocations(nodeId, { search, server_id: '0' }, [], { sort: 'ip,port', perPage: 100 }).then(allocations =>
+            allocations.map(a => ({ value: a.id.toString(), label: a.getDisplayText() })),
+        );
+
+    // When the node changes, preselect its first free allocation so it doesn't have to be picked manually.
+    useEffect(() => {
+        setAllocation(null);
+        setAllocationOptions(null);
+        setFieldValue('allocation.default', 0);
+
+        if (!node) return;
+
+        let cancelled = false;
+        fetchAllocationOptions(node.id)
+            .then(options => {
+                if (cancelled) return;
+
+                const first = options[0] ?? null;
+                setAllocationOptions(options);
+                setAllocation(first);
+                setFieldValue('allocation.default', first ? Number(first.value) : 0);
+            })
+            .catch(error => {
+                console.error(error);
+                if (!cancelled) setAllocationOptions([]);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [node?.id]);
+
+    const loadOptions = (inputValue: string, callback: (options: Option[]) => void) => {
         if (!node) {
-            callback([] as Option[]);
+            callback([]);
             return;
         }
 
-        const allocations = await getAllocations(node.id, { search: inputValue, server_id: '0' });
-
-        callback(
-            allocations.map(a => {
-                return { value: a.id.toString(), label: a.getDisplayText() };
-            }),
-        );
+        fetchAllocationOptions(node.id, inputValue)
+            .then(callback)
+            .catch(() => callback([]));
     };
 
     return (
@@ -94,10 +127,29 @@ function InternalForm() {
                                 <Label htmlFor={'allocation.default'}>Primary Allocation</Label>
                                 {!node ? (
                                     <Alert type={'info'}>Select a node to view allocations.</Alert>
+                                ) : allocationOptions !== null && allocationOptions.length === 0 ? (
+                                    <Alert type={'warning'}>
+                                        This node has no free allocations. Create some on the node&apos;s allocations
+                                        page first.
+                                    </Alert>
                                 ) : (
                                     <AsyncSelectField
+                                        key={node.id}
                                         id={'allocation.default'}
                                         name={'allocation.default'}
+                                        placeholder={
+                                            allocationOptions === null
+                                                ? 'Loading allocations...'
+                                                : 'Select an allocation...'
+                                        }
+                                        description={
+                                            'Defaults to the first free allocation. Type to search by IP, port or alias.'
+                                        }
+                                        isLoading={allocationOptions === null}
+                                        value={allocation}
+                                        defaultOptions={allocationOptions ?? []}
+                                        noOptionsMessage={() => 'No free allocations match'}
+                                        onChange={o => setAllocation(o as Option)}
                                         loadOptions={loadOptions}
                                     />
                                 )}

@@ -119,6 +119,7 @@ export const SelectStyle: StylesConfig<T, any, any> = {
     menuPortal: base => {
         return {
             ...base,
+            zIndex: 9999,
         };
     },
 
@@ -172,7 +173,8 @@ export const SelectStyle: StylesConfig<T, any, any> = {
     singleValue: base => {
         return {
             ...base,
-            color: '#00000',
+            color: theme`colors.neutral.200`,
+            fontSize: '0.875rem',
         };
     },
 
@@ -181,6 +183,15 @@ export const SelectStyle: StylesConfig<T, any, any> = {
             ...base,
         };
     },
+};
+
+/**
+ * Render the dropdown menu into document.body. Selects usually live inside an AdminBox,
+ * which clips its content (overflow: hidden + isolation), hiding the menu otherwise.
+ */
+const portalProps = {
+    menuPortalTarget: typeof document !== 'undefined' ? document.body : null,
+    menuPlacement: 'auto' as const,
 };
 
 export interface Option {
@@ -239,6 +250,7 @@ const SelectField = forwardRef<HTMLElement, SelectFieldProps>(function Select2(
                             {...field}
                             {...props}
                             styles={SelectStyle}
+                            {...portalProps}
                             options={options}
                             value={(options ? options.find(o => o.value === field.value) : '') as any}
                             onChange={o => onChange(o, name, setFieldValue)}
@@ -249,6 +261,7 @@ const SelectField = forwardRef<HTMLElement, SelectFieldProps>(function Select2(
                             {...field}
                             {...props}
                             styles={SelectStyle}
+                            {...portalProps}
                             options={options}
                             value={(options ? options.find(o => o.value === field.value) : '') as any}
                             onChange={o => onChange(o, name, setFieldValue)}
@@ -281,11 +294,19 @@ interface AsyncSelectFieldProps {
 
     className?: string;
 
+    /** Controlled selection; leave undefined to let react-select manage it. */
+    value?: Option | Option[] | null;
+    /** Options shown before the user types, or true to call loadOptions('') on mount. */
+    defaultOptions?: Array<Option> | boolean;
+    isLoading?: boolean;
+    noOptionsMessage?: (obj: { inputValue: string }) => string | null;
+    onChange?: (value: Option | Option[] | null) => void;
+
     loadOptions(inputValue: string, callback: (options: Array<Option>) => void): void;
 }
 
 const AsyncSelectField = forwardRef<HTMLElement, AsyncSelectFieldProps>(function AsyncSelect2(
-    { id, name, label, description, validate, className, isMulti, ...props },
+    { id, name, label, description, validate, className, isMulti, onChange: onChangeCallback, ...props },
     ref,
 ) {
     const onChange = (
@@ -293,6 +314,8 @@ const AsyncSelectField = forwardRef<HTMLElement, AsyncSelectFieldProps>(function
         name: string,
         setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void,
     ) => {
+        onChangeCallback?.(options);
+
         if (isMulti) {
             setFieldValue(
                 name,
@@ -314,6 +337,7 @@ const AsyncSelectField = forwardRef<HTMLElement, AsyncSelectFieldProps>(function
                         id={id}
                         name={name}
                         styles={SelectStyle}
+                        {...portalProps}
                         onChange={o => onChange(o, name, setFieldValue)}
                         isMulti={isMulti}
                     />

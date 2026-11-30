@@ -211,14 +211,19 @@ export const getNodeAllocationEntries = (
     id: string | number,
     filters: NodeAllocationFilters = {},
     include: string[] = [],
+    query: { sort?: string; perPage?: number } = {},
 ): Promise<AllocationEntry[]> => {
-    const params = {};
+    const params: Record<string, string | number> = {};
     if (filters !== null) {
         Object.keys(filters).forEach(key => {
-            // @ts-expect-error todo
-            params['filter[' + key + ']'] = filters[key];
+            const value = filters[key as keyof NodeAllocationFilters];
+            if (value !== undefined && value !== '') {
+                params['filter[' + key + ']'] = value;
+            }
         });
     }
+    if (query.sort) params['sort'] = query.sort;
+    if (query.perPage) params['per_page'] = query.perPage;
 
     return new Promise((resolve, reject) => {
         http.get(`/api/application/nodes/${id}/allocations`, { params: { include: include.join(','), ...params } })
